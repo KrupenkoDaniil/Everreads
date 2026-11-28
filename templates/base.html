@@ -6,6 +6,13 @@
     <title>{% block title %}Everreads{% endblock %}</title>
   </head>
   <body>
+    <header>
+      <form action="{% url 'catalog:index' %}" method="get" role="search">
+        <label for="catalog-query">Поиск по каталогу</label>
+        <input id="catalog-query" name="q" type="search" value="{{ query|default:'' }}"
+          placeholder="Название, автор или ISBN">
+      </form>
+    </header>
     <main>
       {% block content %}{% endblock %}
     </main>

@@ -88,8 +88,7 @@ Everreads/
 │           ├── core/
 │           │   ├── domain/
 │           │   ├── ports/
-│           │   │   ├── repositories.py
-│           │   │   └── catalog_reader.py
+│           │   │   └── repositories.py
 │           │   └── services/
 │           │       ├── commands.py
 │           │       └── queries.py

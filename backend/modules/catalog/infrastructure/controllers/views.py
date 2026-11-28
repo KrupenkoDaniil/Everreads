@@ -10,8 +10,9 @@ class CatalogController:
         self.queries = queries
 
     def index(self, request: HttpRequest) -> HttpResponse:
-        editions = self.queries.list_editions()
-        return render(request, "catalog/index.html", {"editions": editions})
+        query = request.GET.get("q", "").strip()
+        editions = self.queries.list_editions(query)
+        return render(request, "catalog/index.html", {"editions": editions, "query": query})
 
     def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:
         edition = self.queries.get_edition(EditionId(edition_id))

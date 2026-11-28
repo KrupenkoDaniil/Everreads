@@ -39,6 +39,28 @@ class CatalogViewTests(TestCase):
                 self.assertContains(detail, f"<dd>{item.publication_year}</dd>")
                 self.assertEqual(detail.context["edition"].edition_id, item.pk)
 
+    def test_guest_can_search_catalog(self):
+        title = "Ведьмак. Последнее желание"
+        first = EditionModel.objects.create(title=title, isbn="9785171000019")
+        second = EditionModel.objects.create(title=title, isbn="9785171000064")
+        first.authors.add(AuthorModel.objects.create(name="Анджей Сапковский"))
+        url = reverse("catalog:index")
+
+        cases = (
+            ("САПКОВСКИЙ ведьмак", [first.pk]),
+            ("ведьмак 9785171000064", [second.pk]),
+            ("ведьмак отсутствующий", []),
+            ("   ", [first.pk, second.pk]),
+        )
+        for query, expected in cases:
+            with self.subTest(query=query):
+                response = self.client.get(url, {"q": query})
+
+                self.assertContains(response, f'value="{query.strip()}"')
+                self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+                if not expected:
+                    self.assertContains(response, "По запросу ничего не найдено.")
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

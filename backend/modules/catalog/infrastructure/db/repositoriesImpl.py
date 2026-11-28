@@ -4,14 +4,30 @@ from ...models import Edition as EditionModel
 
 
 class DjangoEditionRepository:
-    def list_editions(self) -> list[Edition]:
+    def list_editions(self, *, terms: tuple[str, ...] = ()) -> list[Edition]:
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
-        return [self._to_domain(row) for row in rows]
+        return [
+            self._to_domain(row)
+            for row in rows
+            if not terms or self._matches_terms(row, terms)
+        ]
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         row = EditionModel.objects.prefetch_related("authors").filter(pk=edition_id).first()
         return self._to_domain(row) if row is not None else None
 
+    # Find matches with words from input query     
+    @staticmethod
+    def _matches_terms(row: EditionModel, terms: tuple[str, ...]) -> bool:
+        fields = (
+            row.title.casefold(),
+            row.isbn.casefold(),
+            *(author.name.casefold() for author in row.authors.all()),
+        )
+        # If term is found in any field, return True for that term. If all terms are found, return True.
+        return all(any(term in field for field in fields) for term in terms) 
+
+    # Map database row to domain object
     @staticmethod
     def _to_domain(row: EditionModel) -> Edition:
         return Edition(
