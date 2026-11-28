@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" data-everreads-theme="forest-edition">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка издания · Everreads</title>
+  <link rel="stylesheet" href="../Concepts/backgrounds/everforest.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header><div class="wrap top">
+    <a class="brand" href="catalog.html"><img src="../Concepts/logos/marks/shelf.png" alt="">Everreads</a>
+    <nav aria-label="Основная навигация"><a class="active" href="catalog.html">Каталог</a><button data-action="Моя библиотека">Моя библиотека</button></nav>
+    <form class="search" action="catalog.html" role="search">
+      <label class="search-field">
+        <img src="../Concepts/icons/search.svg" alt="">
+        <input type="search" name="q" enterkeyhint="search" aria-label="Поиск по каталогу" placeholder="Название, автор или ISBN">
+      </label>
+    </form>
+    <div class="account"><button data-action="Корзина"><img src="../Concepts/icons/shopping-basket.svg" alt="">Корзина</button><button class="login" data-action="Войти">Войти</button></div>
+  </div></header>
+  <main id="main" class="wrap edition" tabindex="-1">
+    <article id="book"></article>
+  </main><dialog aria-labelledby="action-title" aria-describedby="action-description"><h2 id="action-title"></h2><p id="action-description">Для этого действия нужен вход в аккаунт. Вход будет доступен в полной версии сайта.</p><button autofocus>Закрыть</button></dialog>
+</body></html>

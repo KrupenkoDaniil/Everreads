@@ -1,0 +1,41 @@
+[data-everreads-theme="forest-edition"] {
+  --paper: #fdf6e3;
+  --card-bg: #fffbef;
+  --soft: #f4f0d9;
+  --line: #e0dcc7;
+  --ink: #2d353b;
+  --quiet: #5c6a72;
+  --key: #425047;
+  --on-key: #fffbef;
+  --wash: #eaedc8;
+  --star: #795400;
+  --error: #9b403d;
+}
+
+[data-everreads-theme="book-index"] {
+  --paper: #fffbef;
+  --card-bg: #fffbef;
+  --soft: #f8f5e4;
+  --line: #e0dcc7;
+  --ink: #2d353b;
+  --quiet: #5c6a72;
+  --key: #425047;
+  --on-key: #fffbef;
+  --wash: #f0f2d4;
+  --star: #795400;
+  --error: #9b403d;
+}
+
+[data-everreads-theme="twilight-shelf"] {
+  --paper: #2d353b;
+  --card-bg: #343f44;
+  --soft: #232a2e;
+  --line: #4f585e;
+  --ink: #fdf6e3;
+  --quiet: #d3c6aa;
+  --key: #a7c080;
+  --on-key: #232a2e;
+  --wash: #425047;
+  --star: #dbbc7f;
+  --error: #e67e80;
+}
