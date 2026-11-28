@@ -72,5 +72,5 @@ class CatalogQueries:
     def list_languages(self) -> list[str]:
         return list(self.repository.list_languages())
 
-    def list_authors(self) -> list[Author]:
-        return list(self.authors.list_authors())
+    def list_authors(self, *, author_ids: tuple[AuthorId, ...] | None = None) -> list[Author]:
+        return list(self.authors.list_authors(author_ids=author_ids))

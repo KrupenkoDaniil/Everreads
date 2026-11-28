@@ -1,3 +1,5 @@
+from django.templatetags.static import static
+
 from ...core.domain.author import Author, AuthorId
 from ...core.domain.edition import Edition, EditionId, Genre
 from ...models import Author as AuthorModel
@@ -83,10 +85,13 @@ class DjangoEditionRepository:
             language=row.language or None,
             page_count=row.page_count,
             annotation=row.annotation or None,
+            cover_url=static(row.cover_path) if row.cover_path else None,
         )
 
 
 class DjangoAuthorRepository:
-    def list_authors(self) -> list[Author]:
-        rows = AuthorModel.objects.order_by("name", "pk").values_list("pk", "name")
-        return [Author(AuthorId(pk), name) for pk, name in rows]
+    def list_authors(self, *, author_ids: tuple[AuthorId, ...] | None = None) -> list[Author]:
+        rows = AuthorModel.objects.order_by("name", "pk")
+        if author_ids is not None:
+            rows = rows.filter(pk__in=author_ids)
+        return [Author(AuthorId(pk), name) for pk, name in rows.values_list("pk", "name")]

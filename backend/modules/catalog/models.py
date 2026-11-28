@@ -18,5 +18,6 @@ class Edition(models.Model):
     publication_year = models.IntegerField(null=True, blank=True)
     page_count = models.PositiveIntegerField(null=True, blank=True)
     annotation = models.TextField(blank=True, default="")
+    cover_path = models.TextField(blank=True, default="")
     authors = models.ManyToManyField(Author, blank=True)
     genres = models.ManyToManyField(Genre, blank=True)

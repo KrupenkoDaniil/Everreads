@@ -4,6 +4,8 @@
 
 {% block content %}
   <h1>{{ edition.title }}</h1>
+  {% if author_names %}<p class="edition-authors">{{ author_names }}</p>{% endif %}
+  {% include "catalog/_cover.html" with cover_width=240 cover_height=360 %}
   <dl>
     <dt>ISBN</dt>
     <dd>{{ edition.isbn }}</dd>

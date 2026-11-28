@@ -1,0 +1,7 @@
+<div class="edition-cover">
+  {% if edition.cover_url %}
+    <img src="{{ edition.cover_url }}" alt="" width="{{ cover_width }}" height="{{ cover_height }}">
+  {% else %}
+    <span>Без обложки</span>
+  {% endif %}
+</div>

@@ -13,9 +13,10 @@ class CatalogController:
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
+        authors = self.queries.list_authors()
         catalog_filter = CatalogFilterForm(
             request.GET,
-            authors=self.queries.list_authors(),
+            authors=authors,
             publishers=self.queries.list_publishers(),
             genres=self.queries.list_genres(),
             languages=self.queries.list_languages(),
@@ -35,8 +36,13 @@ class CatalogController:
                 languages=tuple(active_filters["language"]),
                 order=active_filters["sort"],
             )
+        author_names_by_id = {author.author_id: author.name for author in authors}
         context = {
             "editions": editions,
+            "editions_with_authors": [
+                (edition, self._format_author_names(edition.author_ids, author_names_by_id))
+                for edition in editions
+            ],
             "query": query,
             "catalog_filter": catalog_filter,
             "active_filters": active_filters,
@@ -48,4 +54,18 @@ class CatalogController:
         edition = self.queries.get_edition(EditionId(edition_id))
         if edition is None:
             raise Http404("Издание не найдено")
-        return render(request, "catalog/detail.html", {"edition": edition})
+        authors = self.queries.list_authors(author_ids=edition.author_ids)
+        author_names_by_id = {author.author_id: author.name for author in authors}
+        context = {
+            "edition": edition,
+            "author_names": self._format_author_names(edition.author_ids, author_names_by_id),
+        }
+        return render(request, "catalog/detail.html", context)
+
+    @staticmethod
+    def _format_author_names(author_ids: tuple[AuthorId, ...], author_names_by_id: dict[AuthorId, str]) -> str:
+        return ", ".join(
+            author_names_by_id[author_id]
+            for author_id in author_ids
+            if author_id in author_names_by_id
+        )

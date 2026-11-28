@@ -279,6 +279,34 @@ class CatalogViewTests(TestCase):
         self.assertNotContains(empty, "<dt>Объём</dt>")
         self.assertNotContains(empty, "<h2>Аннотация</h2>")
 
+    def test_catalog_and_detail_show_authors_and_cover_state(self):
+        book = EditionModel.objects.create(
+            title="Пикник на обочине",
+            isbn="9785171000033",
+            cover_path="catalog/covers/roadside-picnic.png",
+        )
+        first = AuthorModel.objects.create(name="Аркадий Стругацкий")
+        second = AuthorModel.objects.create(name="Борис Стругацкий")
+        book.authors.add(first, second)
+        incomplete = EditionModel.objects.create(title="Другая книга", isbn="9785171000064")
+
+        catalog = self.client.get(reverse("catalog:index"))
+        self.assertTemplateUsed(catalog, "catalog/_cover.html")
+        self.assertContains(catalog, 'src="/static/catalog/covers/roadside-picnic.png"')
+        self.assertContains(catalog, 'class="edition-authors"', count=1)
+        self.assertContains(catalog, "Без обложки", count=1)
+
+        detail = self.client.get(reverse("catalog:detail", kwargs={"edition_id": book.pk}))
+        self.assertContains(detail, 'src="/static/catalog/covers/roadside-picnic.png"')
+        self.assertContains(detail, first.name)
+        self.assertContains(detail, second.name)
+        self.assertNotContains(detail, "Без обложки")
+
+        empty = self.client.get(reverse("catalog:detail", kwargs={"edition_id": incomplete.pk}))
+        self.assertContains(empty, "Без обложки")
+        self.assertNotContains(empty, "<img")
+        self.assertNotContains(empty, 'class="edition-authors"')
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

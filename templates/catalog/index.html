@@ -37,11 +37,13 @@
     <p>Исправьте параметры каталога, чтобы увидеть издания.</p>
   {% elif editions %}
     <ul>
-      {% for edition in editions %}
+      {% for edition, author_names in editions_with_authors %}
         <li>
           <a href="{% url 'catalog:detail' edition_id=edition.edition_id %}">
+            {% include "catalog/_cover.html" with cover_width=96 cover_height=144 %}
             {{ edition.title }}{% if edition.publication_year is not None %} ({{ edition.publication_year }}){% endif %}
           </a>
+          {% if author_names %}<p class="edition-authors">{{ author_names }}</p>{% endif %}
         </li>
       {% endfor %}
     </ul>
