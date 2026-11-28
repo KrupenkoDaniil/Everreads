@@ -13,7 +13,11 @@ class CatalogController:
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
-        catalog_filter = CatalogFilterForm(request.GET, authors=self.queries.list_authors())
+        catalog_filter = CatalogFilterForm(
+            request.GET,
+            authors=self.queries.list_authors(),
+            publishers=self.queries.list_publishers(),
+        )
         active_filters = {}
         editions = []
         if catalog_filter.is_valid():
@@ -24,6 +28,7 @@ class CatalogController:
                 year_to=active_filters["to"],
                 author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
                 isbn=active_filters["isbn"],
+                publishers=tuple(active_filters["publisher"]),
                 order=active_filters["sort"],
             )
         context = {

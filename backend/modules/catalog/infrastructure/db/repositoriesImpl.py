@@ -13,6 +13,7 @@ class DjangoEditionRepository:
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
+        publishers: tuple[str, ...] = (),
     ) -> list[Edition]:
         
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
@@ -25,6 +26,8 @@ class DjangoEditionRepository:
             rows = rows.filter(authors__in=author_ids).distinct() # Filter by author IDs and remove repetitions
         if isbn:
             rows = rows.filter(isbn__contains=isbn)
+        if publishers:
+            rows = rows.filter(publisher__in=publishers)
 
         return [
             self._to_domain(row)
@@ -35,6 +38,10 @@ class DjangoEditionRepository:
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         row = EditionModel.objects.prefetch_related("authors").filter(pk=edition_id).first()
         return self._to_domain(row) if row is not None else None
+
+    def list_publishers(self) -> list[str]:
+        rows = EditionModel.objects.exclude(publisher="").order_by("publisher")
+        return list(rows.values_list("publisher", flat=True).distinct())
 
     # Find matches with words from input query     
     @staticmethod
@@ -56,6 +63,7 @@ class DjangoEditionRepository:
             isbn=row.isbn,
             publication_year=row.publication_year,
             author_ids=tuple(AuthorId(author.pk) for author in row.authors.all()),
+            publisher=row.publisher or None,
         )
 
 

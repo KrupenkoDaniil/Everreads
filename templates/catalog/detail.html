@@ -7,6 +7,10 @@
   <dl>
     <dt>ISBN</dt>
     <dd>{{ edition.isbn }}</dd>
+    {% if edition.publisher %}
+      <dt>Издательство</dt>
+      <dd>{{ edition.publisher }}</dd>
+    {% endif %}
     {% if edition.publication_year is not None %}
       <dt>Год издания</dt>
       <dd>{{ edition.publication_year }}</dd>

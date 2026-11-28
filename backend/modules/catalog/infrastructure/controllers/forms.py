@@ -15,7 +15,13 @@ It is used in the controller to validate the data from the request and then pass
 
 
 class CatalogFilterForm(forms.Form):
-    def __init__(self, data: QueryDict | None = None, *, authors: Iterable[Author]) -> None:
+    def __init__(
+        self,
+        data: QueryDict | None = None,
+        *,
+        authors: Iterable[Author],
+        publishers: Iterable[str],
+    ) -> None:
         super().__init__(data)
         self.fields["from"] = forms.IntegerField(label="От", required=False)
         self.fields["to"] = forms.IntegerField(label="До", required=False)
@@ -27,6 +33,12 @@ class CatalogFilterForm(forms.Form):
             widget=forms.CheckboxSelectMultiple,
         )
         self.fields["isbn"] = forms.CharField(label="ISBN", required=False)
+        self.fields["publisher"] = forms.MultipleChoiceField(
+            label="Издательство",
+            choices=[(publisher, publisher) for publisher in publishers],
+            required=False,
+            widget=forms.CheckboxSelectMultiple,
+        )
         self.fields["sort"] = forms.TypedChoiceField(
             label="Сортировка",
             choices=[

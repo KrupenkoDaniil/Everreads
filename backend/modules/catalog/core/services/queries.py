@@ -34,6 +34,7 @@ class CatalogQueries:
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
+        publishers: tuple[str, ...] = (),
         order: CatalogSort = CatalogSort.TITLE_ASC,
     ) -> list[Edition]:
         terms = tuple(query.casefold().split())
@@ -43,6 +44,7 @@ class CatalogQueries:
             year_to=year_to,
             author_ids=author_ids,
             isbn=isbn,
+            publishers=publishers,
         )
         if order in (CatalogSort.YEAR_ASC, CatalogSort.YEAR_DESC):
             direction = -1 if order == CatalogSort.YEAR_DESC else 1
@@ -56,6 +58,9 @@ class CatalogQueries:
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         return self.repository.get_edition(edition_id)
+
+    def list_publishers(self) -> list[str]:
+        return list(self.repository.list_publishers())
 
     def list_authors(self) -> list[Author]:
         return list(self.authors.list_authors())

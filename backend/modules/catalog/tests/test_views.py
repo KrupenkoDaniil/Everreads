@@ -184,6 +184,36 @@ class CatalogViewTests(TestCase):
         self.assertContains(response, "Исправьте параметры каталога")
         self.assertIn("sort", response.context["catalog_filter"].errors)
 
+    def test_publisher_filter_combines_with_search_and_year(self):
+        first = EditionModel.objects.create(
+            title="Ведьмак", isbn="9785171000019", publication_year=2022, publisher="АСТ"
+        )
+        second = EditionModel.objects.create(
+            title="Ведьмак", isbn="9785171000064", publication_year=2025, publisher="Азбука"
+        )
+        unknown = EditionModel.objects.create(title="Ведьмак", isbn="9785171000026", publication_year=2025)
+        EditionModel.objects.create(title="Другая книга", isbn="9785171000033", publication_year=2025, publisher="АСТ")
+        url = reverse("catalog:index")
+
+        cases = (
+            ({}, [first.pk, second.pk, unknown.pk]),
+            ({"publisher": ["АСТ", "Азбука"]}, [first.pk, second.pk]),
+            ({"publisher": ["АСТ", "Азбука"], "from": 2024}, [second.pk]),
+        )
+        for filters, expected in cases:
+            with self.subTest(filters=filters):
+                response = self.client.get(url, {"q": "Ведьмак", **filters})
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+                options = response.context["catalog_filter"].fields["publisher"].choices
+                self.assertEqual(set(options), {("АСТ", "АСТ"), ("Азбука", "Азбука")})
+
+        detail = self.client.get(reverse("catalog:detail", kwargs={"edition_id": second.pk}))
+        self.assertContains(detail, "<dd>Азбука</dd>")
+        detail_without_publisher = self.client.get(reverse("catalog:detail", kwargs={"edition_id": unknown.pk}))
+        self.assertNotContains(detail_without_publisher, "<dt>Издательство</dt>")
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

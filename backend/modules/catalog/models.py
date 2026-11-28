@@ -9,5 +9,6 @@ class Author(models.Model):
 class Edition(models.Model):
     title = models.TextField()
     isbn = models.TextField(unique=True)
+    publisher = models.TextField(blank=True, default="")
     publication_year = models.IntegerField(null=True, blank=True)
     authors = models.ManyToManyField(Author, blank=True)
