@@ -2,7 +2,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 
 from ...core.domain.author import AuthorId
-from ...core.domain.edition import EditionId
+from ...core.domain.edition import EditionId, Genre
 from ...core.services.queries import CatalogQueries
 from .forms import CatalogFilterForm
 
@@ -17,6 +17,7 @@ class CatalogController:
             request.GET,
             authors=self.queries.list_authors(),
             publishers=self.queries.list_publishers(),
+            genres=self.queries.list_genres(),
         )
         active_filters = {}
         editions = []
@@ -29,6 +30,7 @@ class CatalogController:
                 author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
                 isbn=active_filters["isbn"],
                 publishers=tuple(active_filters["publisher"]),
+                genres=tuple(Genre(value) for value in active_filters["genre"]),
                 order=active_filters["sort"],
             )
         context = {

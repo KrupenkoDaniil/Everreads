@@ -22,6 +22,9 @@
           {% for publisher in active_filters.publisher %}
             <input type="hidden" name="publisher" value="{{ publisher }}">
           {% endfor %}
+          {% for genre in active_filters.genre %}
+            <input type="hidden" name="genre" value="{{ genre }}">
+          {% endfor %}
         {% endif %}
       </form>
     </header>

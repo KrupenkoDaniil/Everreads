@@ -1,7 +1,8 @@
 from ...core.domain.author import Author, AuthorId
-from ...core.domain.edition import Edition, EditionId
+from ...core.domain.edition import Edition, EditionId, Genre
 from ...models import Author as AuthorModel
 from ...models import Edition as EditionModel
+from ...models import Genre as GenreModel
 
 
 class DjangoEditionRepository:
@@ -14,9 +15,10 @@ class DjangoEditionRepository:
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
         publishers: tuple[str, ...] = (),
+        genres: tuple[Genre, ...] = (),
     ) -> list[Edition]:
         
-        rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
+        rows = EditionModel.objects.order_by("pk").prefetch_related("authors", "genres")
 
         if year_from is not None:
             rows = rows.filter(publication_year__gte=year_from)
@@ -28,6 +30,8 @@ class DjangoEditionRepository:
             rows = rows.filter(isbn__contains=isbn)
         if publishers:
             rows = rows.filter(publisher__in=publishers)
+        if genres:
+            rows = rows.filter(genres__name__in=genres).distinct()
 
         return [
             self._to_domain(row)
@@ -36,12 +40,16 @@ class DjangoEditionRepository:
         ]
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
-        row = EditionModel.objects.prefetch_related("authors").filter(pk=edition_id).first()
+        row = EditionModel.objects.prefetch_related("authors", "genres").filter(pk=edition_id).first()
         return self._to_domain(row) if row is not None else None
 
     def list_publishers(self) -> list[str]:
         rows = EditionModel.objects.exclude(publisher="").order_by("publisher")
         return list(rows.values_list("publisher", flat=True).distinct())
+
+    def list_genres(self) -> list[Genre]:
+        names = GenreModel.objects.order_by("name").values_list("name", flat=True)
+        return [Genre(name) for name in names]
 
     # Find matches with words from input query     
     @staticmethod
@@ -63,6 +71,7 @@ class DjangoEditionRepository:
             isbn=row.isbn,
             publication_year=row.publication_year,
             author_ids=tuple(AuthorId(author.pk) for author in row.authors.all()),
+            genres=tuple(Genre(genre.name) for genre in row.genres.all()),
             publisher=row.publisher or None,
         )
 

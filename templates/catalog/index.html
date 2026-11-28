@@ -8,6 +8,9 @@
   <form action="{{ catalog_url }}" method="get" aria-label="Фильтры каталога">
     <!-- Hidden input to preserve search query when filtering -->
     {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %} 
+    {% if catalog_filter.genre.field.choices or catalog_filter.genre.errors %}
+      {{ catalog_filter.genre.as_field_group }}
+    {% endif %}
     <fieldset>
       <legend>Год издания</legend>
       <div>{{ catalog_filter.from.as_field_group }}</div>
@@ -24,7 +27,7 @@
     <div>{{ catalog_filter.sort.as_field_group }}</div>
     <button type="submit">Применить</button>
     {% if has_filters %}
-      <a href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None %}">Сбросить фильтры</a>
+      <a href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None genre=None %}">Сбросить фильтры</a>
     {% endif %}
   </form>
   {% if catalog_filter.errors %}

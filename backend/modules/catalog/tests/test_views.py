@@ -4,6 +4,7 @@ from django.urls import reverse
 from ..core.domain.edition import Edition
 from ..models import Author as AuthorModel
 from ..models import Edition as EditionModel
+from ..models import Genre as GenreModel
 
 
 class CatalogViewTests(TestCase):
@@ -213,6 +214,31 @@ class CatalogViewTests(TestCase):
         self.assertContains(detail, "<dd>Азбука</dd>")
         detail_without_publisher = self.client.get(reverse("catalog:detail", kwargs={"edition_id": unknown.pk}))
         self.assertNotContains(detail_without_publisher, "<dt>Издательство</dt>")
+
+    def test_multiple_genres_filter_editions_without_duplicates(self):
+        fantasy = GenreModel.objects.create(name="Фэнтези")
+        science_fiction = GenreModel.objects.create(name="Фантастика")
+        shared = EditionModel.objects.create(title="Ведьмак", isbn="9785171000064", publication_year=2025)
+        shared.genres.add(fantasy, science_fiction)
+        single = EditionModel.objects.create(title="Ведьмак", isbn="9785171000026", publication_year=2025)
+        single.genres.add(fantasy)
+        older = EditionModel.objects.create(title="Ведьмак", isbn="9785171000019", publication_year=2022)
+        older.genres.add(science_fiction)
+        EditionModel.objects.create(title="Ведьмак", isbn="9785171000033", publication_year=2025)
+
+        response = self.client.get(
+            reverse("catalog:index"),
+            {"q": "Ведьмак", "from": 2025, "genre": [fantasy.name, science_fiction.name]},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([edition.edition_id for edition in response.context["editions"]], [shared.pk, single.pk])
+        self.assertEqual(set(response.context["editions"][0].genres), {fantasy.name, science_fiction.name})
+
+        detail = self.client.get(reverse("catalog:detail", kwargs={"edition_id": shared.pk}))
+        self.assertContains(detail, "<dt>Жанры</dt>")
+        self.assertContains(detail, fantasy.name)
+        self.assertContains(detail, science_fiction.name)
 
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})

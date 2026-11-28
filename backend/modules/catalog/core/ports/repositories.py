@@ -2,7 +2,7 @@ from collections.abc import Iterable
 from typing import Protocol
 
 from ..domain.author import Author, AuthorId
-from ..domain.edition import Edition, EditionId
+from ..domain.edition import Edition, EditionId, Genre
 
 
 class EditionRepository(Protocol):
@@ -16,11 +16,14 @@ class EditionRepository(Protocol):
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
         publishers: tuple[str, ...] = (),
+        genres: tuple[Genre, ...] = (),
     ) -> Iterable[Edition]: ...
 
     def get_edition(self, edition_id: EditionId) -> Edition | None: ...
 
     def list_publishers(self) -> Iterable[str]: ...
+
+    def list_genres(self) -> Iterable[Genre]: ...
 
 
 class AuthorRepository(Protocol):

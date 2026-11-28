@@ -2,7 +2,7 @@ from enum import StrEnum
 from unicodedata import normalize
 
 from ..domain.author import Author, AuthorId
-from ..domain.edition import Edition, EditionId
+from ..domain.edition import Edition, EditionId, Genre
 from ..ports.repositories import AuthorRepository, EditionRepository
 
 
@@ -35,6 +35,7 @@ class CatalogQueries:
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
         publishers: tuple[str, ...] = (),
+        genres: tuple[Genre, ...] = (),
         order: CatalogSort = CatalogSort.TITLE_ASC,
     ) -> list[Edition]:
         terms = tuple(query.casefold().split())
@@ -45,6 +46,7 @@ class CatalogQueries:
             author_ids=author_ids,
             isbn=isbn,
             publishers=publishers,
+            genres=genres,
         )
         if order in (CatalogSort.YEAR_ASC, CatalogSort.YEAR_DESC):
             direction = -1 if order == CatalogSort.YEAR_DESC else 1
@@ -61,6 +63,9 @@ class CatalogQueries:
 
     def list_publishers(self) -> list[str]:
         return list(self.repository.list_publishers())
+
+    def list_genres(self) -> list[Genre]:
+        return list(self.repository.list_genres())
 
     def list_authors(self) -> list[Author]:
         return list(self.authors.list_authors())

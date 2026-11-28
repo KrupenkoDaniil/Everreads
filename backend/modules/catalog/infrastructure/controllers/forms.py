@@ -6,6 +6,7 @@ from django import forms
 from django.http import QueryDict
 
 from ...core.domain.author import Author
+from ...core.domain.edition import Genre
 from ...core.services.queries import CatalogSort
 
 """
@@ -21,6 +22,7 @@ class CatalogFilterForm(forms.Form):
         *,
         authors: Iterable[Author],
         publishers: Iterable[str],
+        genres: Iterable[Genre],
     ) -> None:
         super().__init__(data)
         self.fields["from"] = forms.IntegerField(label="От", required=False)
@@ -36,6 +38,12 @@ class CatalogFilterForm(forms.Form):
         self.fields["publisher"] = forms.MultipleChoiceField(
             label="Издательство",
             choices=[(publisher, publisher) for publisher in publishers],
+            required=False,
+            widget=forms.CheckboxSelectMultiple,
+        )
+        self.fields["genre"] = forms.MultipleChoiceField(
+            label="Жанры",
+            choices=[(genre, genre) for genre in genres],
             required=False,
             widget=forms.CheckboxSelectMultiple,
         )
