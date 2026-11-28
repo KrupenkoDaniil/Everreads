@@ -23,6 +23,7 @@ class CatalogFilterForm(forms.Form):
         authors: Iterable[Author],
         publishers: Iterable[str],
         genres: Iterable[Genre],
+        languages: Iterable[str],
     ) -> None:
         super().__init__(data)
         self.fields["from"] = forms.IntegerField(label="От", required=False)
@@ -44,6 +45,12 @@ class CatalogFilterForm(forms.Form):
         self.fields["genre"] = forms.MultipleChoiceField(
             label="Жанры",
             choices=[(genre, genre) for genre in genres],
+            required=False,
+            widget=forms.CheckboxSelectMultiple,
+        )
+        self.fields["language"] = forms.MultipleChoiceField(
+            label="Язык издания",
+            choices=[(language, language) for language in languages],
             required=False,
             widget=forms.CheckboxSelectMultiple,
         )

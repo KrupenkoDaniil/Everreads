@@ -16,6 +16,7 @@ class DjangoEditionRepository:
         isbn: str = "",
         publishers: tuple[str, ...] = (),
         genres: tuple[Genre, ...] = (),
+        languages: tuple[str, ...] = (),
     ) -> list[Edition]:
         
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors", "genres")
@@ -32,9 +33,11 @@ class DjangoEditionRepository:
             rows = rows.filter(publisher__in=publishers)
         if genres:
             rows = rows.filter(genres__name__in=genres).distinct()
+        if languages:
+            rows = rows.filter(language__in=languages)
 
         return [
-            self._to_domain(row)
+            self._to_domain(row) # map for service to work with domain objects
             for row in rows
             if not terms or self._matches_terms(row, terms)
         ]
@@ -50,6 +53,10 @@ class DjangoEditionRepository:
     def list_genres(self) -> list[Genre]:
         names = GenreModel.objects.order_by("name").values_list("name", flat=True)
         return [Genre(name) for name in names]
+
+    def list_languages(self) -> list[str]:
+        rows = EditionModel.objects.exclude(language="").order_by("language")
+        return list(rows.values_list("language", flat=True).distinct())
 
     # Find matches with words from input query     
     @staticmethod
@@ -73,6 +80,9 @@ class DjangoEditionRepository:
             author_ids=tuple(AuthorId(author.pk) for author in row.authors.all()),
             genres=tuple(Genre(genre.name) for genre in row.genres.all()),
             publisher=row.publisher or None,
+            language=row.language or None,
+            page_count=row.page_count,
+            annotation=row.annotation or None,
         )
 
 

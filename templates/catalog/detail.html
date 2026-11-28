@@ -19,5 +19,19 @@
       <dt>Год издания</dt>
       <dd>{{ edition.publication_year }}</dd>
     {% endif %}
+    {% if edition.language %}
+      <dt>Язык</dt>
+      <dd>{{ edition.language }}</dd>
+    {% endif %}
+    {% if edition.page_count is not None %}
+      <dt>Объём</dt>
+      <dd>{{ edition.page_count }} стр.</dd>
+    {% endif %}
   </dl>
+  {% if edition.annotation %}
+    <section>
+      <h2>Аннотация</h2>
+      {{ edition.annotation|linebreaks }}
+    </section>
+  {% endif %}
 {% endblock %}

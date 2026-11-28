@@ -17,6 +17,7 @@ class EditionRepository(Protocol):
         isbn: str = "",
         publishers: tuple[str, ...] = (),
         genres: tuple[Genre, ...] = (),
+        languages: tuple[str, ...] = (),
     ) -> Iterable[Edition]: ...
 
     def get_edition(self, edition_id: EditionId) -> Edition | None: ...
@@ -24,6 +25,8 @@ class EditionRepository(Protocol):
     def list_publishers(self) -> Iterable[str]: ...
 
     def list_genres(self) -> Iterable[Genre]: ...
+
+    def list_languages(self) -> Iterable[str]: ...
 
 
 class AuthorRepository(Protocol):

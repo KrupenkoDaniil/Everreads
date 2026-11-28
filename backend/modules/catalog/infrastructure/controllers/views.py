@@ -18,6 +18,7 @@ class CatalogController:
             authors=self.queries.list_authors(),
             publishers=self.queries.list_publishers(),
             genres=self.queries.list_genres(),
+            languages=self.queries.list_languages(),
         )
         active_filters = {}
         editions = []
@@ -31,6 +32,7 @@ class CatalogController:
                 isbn=active_filters["isbn"],
                 publishers=tuple(active_filters["publisher"]),
                 genres=tuple(Genre(value) for value in active_filters["genre"]),
+                languages=tuple(active_filters["language"]),
                 order=active_filters["sort"],
             )
         context = {

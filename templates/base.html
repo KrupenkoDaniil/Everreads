@@ -25,6 +25,9 @@
           {% for genre in active_filters.genre %}
             <input type="hidden" name="genre" value="{{ genre }}">
           {% endfor %}
+          {% for language in active_filters.language %}
+            <input type="hidden" name="language" value="{{ language }}">
+          {% endfor %}
         {% endif %}
       </form>
     </header>

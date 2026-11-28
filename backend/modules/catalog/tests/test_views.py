@@ -240,6 +240,45 @@ class CatalogViewTests(TestCase):
         self.assertContains(detail, fantasy.name)
         self.assertContains(detail, science_fiction.name)
 
+    def test_language_filter_and_card_use_saved_details(self):
+        russian = EditionModel.objects.create(
+            title="Ведьмак",
+            isbn="9785171000019",
+            publication_year=2022,
+            language="Русский",
+            page_count=352,
+            annotation="Первый абзац.\n\nВторой <абзац>.",
+        )
+        english = EditionModel.objects.create(
+            title="Ведьмак", isbn="9785171000064", publication_year=2025, language="Английский"
+        )
+        unknown = EditionModel.objects.create(title="Ведьмак", isbn="9785171000033")
+        url = reverse("catalog:index")
+        cases = (
+            ({}, [russian.pk, english.pk, unknown.pk]),
+            ({"language": ["Английский", "Русский"]}, [russian.pk, english.pk]),
+            ({"language": ["Английский", "Русский"], "from": 2024}, [english.pk]),
+        )
+        for filters, expected in cases:
+            with self.subTest(filters=filters):
+                response = self.client.get(url, {"q": "Ведьмак", **filters})
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+                options = response.context["catalog_filter"].fields["language"].choices
+                self.assertEqual(set(options), {("Английский", "Английский"), ("Русский", "Русский")})
+
+        detail = self.client.get(reverse("catalog:detail", kwargs={"edition_id": russian.pk}))
+        self.assertContains(detail, "<dd>Русский</dd>")
+        self.assertContains(detail, "<dd>352 стр.</dd>")
+        self.assertContains(detail, "<p>Первый абзац.</p>")
+        self.assertContains(detail, "<p>Второй &lt;абзац&gt;.</p>")
+
+        empty = self.client.get(reverse("catalog:detail", kwargs={"edition_id": unknown.pk}))
+        self.assertNotContains(empty, "<dt>Язык</dt>")
+        self.assertNotContains(empty, "<dt>Объём</dt>")
+        self.assertNotContains(empty, "<h2>Аннотация</h2>")
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

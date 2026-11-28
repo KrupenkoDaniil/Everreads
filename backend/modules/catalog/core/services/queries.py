@@ -36,6 +36,7 @@ class CatalogQueries:
         isbn: str = "",
         publishers: tuple[str, ...] = (),
         genres: tuple[Genre, ...] = (),
+        languages: tuple[str, ...] = (),
         order: CatalogSort = CatalogSort.TITLE_ASC,
     ) -> list[Edition]:
         terms = tuple(query.casefold().split())
@@ -47,6 +48,7 @@ class CatalogQueries:
             isbn=isbn,
             publishers=publishers,
             genres=genres,
+            languages=languages,
         )
         if order in (CatalogSort.YEAR_ASC, CatalogSort.YEAR_DESC):
             direction = -1 if order == CatalogSort.YEAR_DESC else 1
@@ -66,6 +68,9 @@ class CatalogQueries:
 
     def list_genres(self) -> list[Genre]:
         return list(self.repository.list_genres())
+
+    def list_languages(self) -> list[str]:
+        return list(self.repository.list_languages())
 
     def list_authors(self) -> list[Author]:
         return list(self.authors.list_authors())

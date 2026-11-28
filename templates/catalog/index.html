@@ -24,10 +24,13 @@
     {% if catalog_filter.publisher.field.choices or catalog_filter.publisher.errors %}
       {{ catalog_filter.publisher.as_field_group }}
     {% endif %}
+    {% if catalog_filter.language.field.choices or catalog_filter.language.errors %}
+      {{ catalog_filter.language.as_field_group }}
+    {% endif %}
     <div>{{ catalog_filter.sort.as_field_group }}</div>
     <button type="submit">Применить</button>
     {% if has_filters %}
-      <a href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None genre=None %}">Сбросить фильтры</a>
+      <a href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None genre=None language=None %}">Сбросить фильтры</a>
     {% endif %}
   </form>
   {% if catalog_filter.errors %}
