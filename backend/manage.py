@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Django's command-line utility for administrative tasks."""
+"""Lets you run Django commands from the command line, such as starting the development server, running migrations, and creating new apps."""
 import os
 import sys
 

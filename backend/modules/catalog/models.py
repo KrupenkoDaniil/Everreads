@@ -1,5 +1,6 @@
 from django.db import models
 
+# Define ORM models for the catalog application in a Django project. These models represent the structure of the database tables and their relationships.
 
 class Author(models.Model):
     name = models.TextField()
