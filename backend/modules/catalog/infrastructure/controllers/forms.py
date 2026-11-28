@@ -6,6 +6,7 @@ from django import forms
 from django.http import QueryDict
 
 from ...core.domain.author import Author
+from ...core.services.queries import CatalogSort
 
 """
 Form Model description for filtering catalog. HTML form sends data from browser, this class sets what values form expects and how to validate them. 
@@ -26,6 +27,19 @@ class CatalogFilterForm(forms.Form):
             widget=forms.CheckboxSelectMultiple,
         )
         self.fields["isbn"] = forms.CharField(label="ISBN", required=False)
+        self.fields["sort"] = forms.TypedChoiceField(
+            label="Сортировка",
+            choices=[
+                (CatalogSort.TITLE_ASC, "Название А–Я"),
+                (CatalogSort.TITLE_DESC, "Название Я–А"),
+                (CatalogSort.YEAR_DESC, "Сначала новые"),
+                (CatalogSort.YEAR_ASC, "Сначала ранние"),
+            ],
+            coerce=CatalogSort,
+            initial=CatalogSort.TITLE_ASC,
+            empty_value=CatalogSort.TITLE_ASC,
+            required=False,
+        )
 
     def clean_isbn(self) -> str:
         return re.sub(r"[-\s]", "", self.cleaned_data["isbn"])

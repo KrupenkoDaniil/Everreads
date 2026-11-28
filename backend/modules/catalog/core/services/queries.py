@@ -1,6 +1,24 @@
+from enum import StrEnum
+from unicodedata import normalize
+
 from ..domain.author import Author, AuthorId
 from ..domain.edition import Edition, EditionId
 from ..ports.repositories import AuthorRepository, EditionRepository
+
+
+class CatalogSort(StrEnum):
+    TITLE_ASC = "titleAsc"
+    TITLE_DESC = "titleDesc"
+    YEAR_ASC = "yearAsc"
+    YEAR_DESC = "yearDesc"
+
+
+_RUSSIAN_ALPHABET = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+_TITLE_COLLATION = str.maketrans(_RUSSIAN_ALPHABET, "".join(sorted(_RUSSIAN_ALPHABET)))
+
+
+def _title_key(edition: Edition) -> str:
+    return normalize("NFC", edition.title.casefold()).translate(_TITLE_COLLATION)
 
 
 class CatalogQueries:
@@ -16,6 +34,7 @@ class CatalogQueries:
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
         isbn: str = "",
+        order: CatalogSort = CatalogSort.TITLE_ASC,
     ) -> list[Edition]:
         terms = tuple(query.casefold().split())
         editions = self.repository.list_editions(
@@ -25,7 +44,15 @@ class CatalogQueries:
             author_ids=author_ids,
             isbn=isbn,
         )
-        return sorted(editions, key=lambda edition: edition.title.casefold())
+        if order in (CatalogSort.YEAR_ASC, CatalogSort.YEAR_DESC):
+            direction = -1 if order == CatalogSort.YEAR_DESC else 1
+
+            def year_key(edition: Edition) -> tuple[bool, int, str]:
+                year = edition.publication_year
+                return (year is None, 0 if year is None else direction * year, _title_key(edition))
+
+            return sorted(editions, key=year_key)
+        return sorted(editions, key=_title_key, reverse=order == CatalogSort.TITLE_DESC)
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         return self.repository.get_edition(edition_id)

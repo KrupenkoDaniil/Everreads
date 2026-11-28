@@ -92,7 +92,7 @@ class CatalogViewTests(TestCase):
             with self.subTest(years=years):
                 response = self.client.get(url, years)
 
-                self.assertContains(response, "Исправьте значения фильтра")
+                self.assertContains(response, "Исправьте параметры каталога")
                 self.assertIn(invalid_field, response.context["catalog_filter"].errors)
 
     def test_author_filter_combines_alternatives_without_duplicate_editions(self):
@@ -124,7 +124,7 @@ class CatalogViewTests(TestCase):
     def test_unknown_author_filter_shows_field_error(self):
         response = self.client.get(reverse("catalog:index"), {"author": "99999"})
 
-        self.assertContains(response, "Исправьте значения фильтра")
+        self.assertContains(response, "Исправьте параметры каталога")
         self.assertIn("author", response.context["catalog_filter"].errors)
 
     def test_isbn_filter_combines_with_search_and_accepts_separators(self):
@@ -142,6 +142,47 @@ class CatalogViewTests(TestCase):
 
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+
+    def test_guest_can_sort_editions_by_title_and_year(self):
+        early = EditionModel.objects.create(title="Жук", isbn="9785171000019", publication_year=2022)
+        spruce = EditionModel.objects.create(title="Ёлка", isbn="9785171000064", publication_year=2025)
+        fir = EditionModel.objects.create(title="ель", isbn="9785171000026", publication_year=2025)
+        undated = EditionModel.objects.create(title="Астра", isbn="9785171000033")
+        url = reverse("catalog:index")
+
+        cases = (
+            ("", [undated, fir, spruce, early]),
+            ("titleAsc", [undated, fir, spruce, early]),
+            ("titleDesc", [early, spruce, fir, undated]),
+            ("yearAsc", [early, fir, spruce, undated]),
+            ("yearDesc", [fir, spruce, early, undated]),
+        )
+        for order, expected in cases:
+            with self.subTest(order=order):
+                response = self.client.get(url, {"sort": order})
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    [edition.edition_id for edition in response.context["editions"]],
+                    [edition.pk for edition in expected],
+                )
+                self.assertNotContains(response, "Сбросить фильтры")
+
+    def test_sorting_keeps_search_and_filters(self):
+        older = EditionModel.objects.create(title="Sample", isbn="9785171000019", publication_year=2022)
+        later = EditionModel.objects.create(title="Sample", isbn="9785171000064", publication_year=2025)
+        EditionModel.objects.create(title="Sample", isbn="9785171000026", publication_year=2020)
+
+        response = self.client.get(reverse("catalog:index"), {"q": "Sample", "from": "2022", "sort": "yearDesc"})
+
+        self.assertEqual([edition.edition_id for edition in response.context["editions"]], [later.pk, older.pk])
+        self.assertContains(response, 'href="/catalog/?q=Sample&amp;sort=yearDesc"')
+
+    def test_unknown_sort_shows_field_error(self):
+        response = self.client.get(reverse("catalog:index"), {"sort": "unexpected"})
+
+        self.assertContains(response, "Исправьте параметры каталога")
+        self.assertIn("sort", response.context["catalog_filter"].errors)
 
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})

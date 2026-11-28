@@ -24,12 +24,14 @@ class CatalogController:
                 year_to=active_filters["to"],
                 author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
                 isbn=active_filters["isbn"],
+                order=active_filters["sort"],
             )
         context = {
             "editions": editions,
             "query": query,
             "catalog_filter": catalog_filter,
             "active_filters": active_filters,
+            "has_filters": any(field != "sort" for field in catalog_filter.changed_data),
         }
         return render(request, "catalog/index.html", context)
 
