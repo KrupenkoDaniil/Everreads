@@ -15,10 +15,15 @@ class CatalogQueries:
         year_from: int | None = None,
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
+        isbn: str = "",
     ) -> list[Edition]:
         terms = tuple(query.casefold().split())
         editions = self.repository.list_editions(
-            terms=terms, year_from=year_from, year_to=year_to, author_ids=author_ids
+            terms=terms,
+            year_from=year_from,
+            year_to=year_to,
+            author_ids=author_ids,
+            isbn=isbn,
         )
         return sorted(editions, key=lambda edition: edition.title.casefold())
 

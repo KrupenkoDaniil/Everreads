@@ -127,6 +127,22 @@ class CatalogViewTests(TestCase):
         self.assertContains(response, "Исправьте значения фильтра")
         self.assertIn("author", response.context["catalog_filter"].errors)
 
+    def test_isbn_filter_combines_with_search_and_accepts_separators(self):
+        target = EditionModel.objects.create(title="Ведьмак", isbn="9785171000064", publication_year=2025)
+        EditionModel.objects.create(title="Ведьмак 00064", isbn="9785171000019", publication_year=2025)
+        url = reverse("catalog:index")
+        cases = (
+            ({"isbn": "00064"}, [target.pk]),
+            ({"isbn": "978-5 171-00006-4", "q": "Ведьмак", "from": "2025"}, [target.pk]),
+            ({"isbn": "00064", "q": "Ведьмак", "to": "2024"}, []),
+        )
+        for filters, expected in cases:
+            with self.subTest(filters=filters):
+                response = self.client.get(url, filters)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

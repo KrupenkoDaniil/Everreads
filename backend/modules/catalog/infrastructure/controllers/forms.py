@@ -1,3 +1,4 @@
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -24,6 +25,10 @@ class CatalogFilterForm(forms.Form):
             required=False,
             widget=forms.CheckboxSelectMultiple,
         )
+        self.fields["isbn"] = forms.CharField(label="ISBN", required=False)
+
+    def clean_isbn(self) -> str:
+        return re.sub(r"[-\s]", "", self.cleaned_data["isbn"])
 
     def clean(self) -> dict[str, Any]:
         values = super().clean()

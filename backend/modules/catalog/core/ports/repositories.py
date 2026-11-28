@@ -14,6 +14,7 @@ class EditionRepository(Protocol):
         year_from: int | None = None, 
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
+        isbn: str = "",
     ) -> Iterable[Edition]: ...
 
     def get_edition(self, edition_id: EditionId) -> Edition | None: ...

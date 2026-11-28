@@ -12,6 +12,7 @@ class DjangoEditionRepository:
         year_from: int | None = None,
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
+        isbn: str = "",
     ) -> list[Edition]:
         
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
@@ -22,6 +23,8 @@ class DjangoEditionRepository:
             rows = rows.filter(publication_year__lte=year_to)
         if author_ids:
             rows = rows.filter(authors__in=author_ids).distinct() # Filter by author IDs and remove repetitions
+        if isbn:
+            rows = rows.filter(isbn__contains=isbn)
 
         return [
             self._to_domain(row)

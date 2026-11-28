@@ -23,6 +23,7 @@ class CatalogController:
                 year_from=active_filters["from"],
                 year_to=active_filters["to"],
                 author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
+                isbn=active_filters["isbn"],
             )
         context = {
             "editions": editions,

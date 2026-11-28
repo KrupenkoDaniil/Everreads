@@ -18,6 +18,7 @@
           {% for author_id in active_filters.author %}
             <input type="hidden" name="author" value="{{ author_id }}">
           {% endfor %}
+          {% if active_filters.isbn %}<input type="hidden" name="isbn" value="{{ active_filters.isbn }}">{% endif %}
         {% endif %}
       </form>
     </header>
