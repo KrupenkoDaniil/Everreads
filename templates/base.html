@@ -11,6 +11,11 @@
         <label for="catalog-query">Поиск по каталогу</label>
         <input id="catalog-query" name="q" type="search" value="{{ query|default:'' }}"
           placeholder="Название, автор или ISBN">
+        <!-- Hidden inputs to preserve filters when search -->
+        {% if active_years %}
+          {% if active_years.from is not None %}<input type="hidden" name="from" value="{{ active_years.from }}">{% endif %}
+          {% if active_years.to is not None %}<input type="hidden" name="to" value="{{ active_years.to }}">{% endif %}
+        {% endif %}
       </form>
     </header>
     <main>

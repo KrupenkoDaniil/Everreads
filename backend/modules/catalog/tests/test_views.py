@@ -61,6 +61,40 @@ class CatalogViewTests(TestCase):
                 if not expected:
                     self.assertContains(response, "По запросу ничего не найдено.")
 
+    def test_guest_can_combine_search_with_year_filter(self):
+        title = "Ведьмак. Последнее желание"
+        early = EditionModel.objects.create(title=title, isbn="9785171000019", publication_year=2022)
+        late = EditionModel.objects.create(title=title, isbn="9785171000064", publication_year=2025)
+        unknown = EditionModel.objects.create(title=title, isbn="9785171000026")
+        EditionModel.objects.create(title="Другая книга", isbn="9785171000033", publication_year=2025)
+        url = reverse("catalog:index")
+
+        cases = (
+            ({"from": "2025", "to": "2025"}, [late.pk]),
+            ({"from": "2024"}, [late.pk]),
+            ({"to": "2022"}, [early.pk]),
+            ({}, [early.pk, late.pk, unknown.pk]),
+        )
+        for years, expected in cases:
+            with self.subTest(years=years):
+                response = self.client.get(url, {"q": "Ведьмак", **years})
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual([edition.edition_id for edition in response.context["editions"]], expected)
+
+    def test_invalid_year_filter_shows_field_error(self):
+        url = reverse("catalog:index")
+        cases = (
+            ({"from": "текст"}, "from"),
+            ({"from": "2025", "to": "2022"}, "to"),
+        )
+        for years, invalid_field in cases:
+            with self.subTest(years=years):
+                response = self.client.get(url, years)
+
+                self.assertContains(response, "Исправьте значения фильтра")
+                self.assertIn(invalid_field, response.context["year_filter"].errors)
+
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})
 

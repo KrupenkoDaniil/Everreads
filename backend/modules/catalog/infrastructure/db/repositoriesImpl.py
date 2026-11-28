@@ -4,8 +4,21 @@ from ...models import Edition as EditionModel
 
 
 class DjangoEditionRepository:
-    def list_editions(self, *, terms: tuple[str, ...] = ()) -> list[Edition]:
+    def list_editions(
+        self,
+        *,
+        terms: tuple[str, ...] = (),
+        year_from: int | None = None,
+        year_to: int | None = None,
+    ) -> list[Edition]:
+        
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
+
+        if year_from is not None:
+            rows = rows.filter(publication_year__gte=year_from)
+        if year_to is not None:
+            rows = rows.filter(publication_year__lte=year_to)
+
         return [
             self._to_domain(row)
             for row in rows

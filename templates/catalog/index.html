@@ -4,7 +4,22 @@
 
 {% block content %}
   <h1>Каталог книг</h1>
-  {% if editions %}
+  {% url 'catalog:index' as catalog_url %}
+  <form action="{{ catalog_url }}" method="get" aria-label="Фильтр по году издания">
+    <!-- Hidden input to preserve search query when filtering -->
+    {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %} 
+    <fieldset>
+      <legend>Год издания</legend>
+      {{ year_filter.as_p }} <!-- Form model is transformed into HTML -->
+    </fieldset>
+    <button type="submit">Применить</button>
+    {% if year_filter.has_changed %}
+      <a href="{{ catalog_url }}{% if query %}?q={{ query|urlencode }}{% endif %}">Сбросить фильтр по годам</a>
+    {% endif %}
+  </form>
+  {% if year_filter.errors %}
+    <p>Исправьте значения фильтра, чтобы увидеть издания.</p>
+  {% elif editions %}
     <ul>
       {% for edition in editions %}
         <li>
@@ -14,6 +29,8 @@
         </li>
       {% endfor %}
     </ul>
+  {% elif year_filter.has_changed %}
+    <p>Нет изданий, подходящих под выбранные условия.</p>
   {% elif query %}
     <p>По запросу ничего не найдено.</p>
   {% else %}
