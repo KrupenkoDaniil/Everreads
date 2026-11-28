@@ -8,7 +8,9 @@
     <ul>
       {% for edition in editions %}
         <li>
-          {{ edition.title }}{% if edition.publication_year is not None %} ({{ edition.publication_year }}){% endif %}
+          <a href="{% url 'catalog:detail' edition_id=edition.edition_id %}">
+            {{ edition.title }}{% if edition.publication_year is not None %} ({{ edition.publication_year }}){% endif %}
+          </a>
         </li>
       {% endfor %}
     </ul>

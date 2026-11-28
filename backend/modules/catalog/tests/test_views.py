@@ -27,3 +27,21 @@ class CatalogViewTests(TestCase):
         self.assertEqual([edition.edition_id for edition in editions], [first.pk, second.pk])
         self.assertEqual(editions[0].author_ids, (author.pk,))
         self.assertEqual(editions[1].author_ids, ())
+
+        for item in (first, second):
+            with self.subTest(edition_id=item.pk):
+                url = reverse("catalog:detail", kwargs={"edition_id": item.pk})
+                self.assertContains(response, f'href="{url}"')
+
+                detail = self.client.get(url)
+                self.assertTemplateUsed(detail, "catalog/detail.html")
+                self.assertContains(detail, item.isbn)
+                self.assertContains(detail, f"<dd>{item.publication_year}</dd>")
+                self.assertEqual(detail.context["edition"].edition_id, item.pk)
+
+    def test_missing_edition_returns_404(self):
+        url = reverse("catalog:detail", kwargs={"edition_id": 99999})
+
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, 404)

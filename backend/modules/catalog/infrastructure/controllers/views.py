@@ -1,10 +1,20 @@
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 
-from ...core.services.queries import list_editions
-from ..db.repositoriesImpl import DjangoEditionRepository
+from ...core.domain.edition import EditionId
+from ...core.services.queries import CatalogQueries
 
 
-def index(request: HttpRequest) -> HttpResponse:
-    editions = list_editions(DjangoEditionRepository())
-    return render(request, "catalog/index.html", {"editions": editions})
+class CatalogController:
+    def __init__(self, queries: CatalogQueries) -> None:
+        self.queries = queries
+
+    def index(self, request: HttpRequest) -> HttpResponse:
+        editions = self.queries.list_editions()
+        return render(request, "catalog/index.html", {"editions": editions})
+
+    def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:
+        edition = self.queries.get_edition(EditionId(edition_id))
+        if edition is None:
+            raise Http404("Издание не найдено")
+        return render(request, "catalog/detail.html", {"edition": edition})

@@ -1,6 +1,13 @@
-from ..domain.edition import Edition
+from ..domain.edition import Edition, EditionId
 from ..ports.repositories import EditionRepository
 
 
-def list_editions(repository: EditionRepository) -> list[Edition]:
-    return sorted(repository.list_editions(), key=lambda edition: edition.title.casefold())
+class CatalogQueries:
+    def __init__(self, repository: EditionRepository) -> None:
+        self.repository = repository
+
+    def list_editions(self) -> list[Edition]:
+        return sorted(self.repository.list_editions(), key=lambda edition: edition.title.casefold())
+
+    def get_edition(self, edition_id: EditionId) -> Edition | None:
+        return self.repository.get_edition(edition_id)
