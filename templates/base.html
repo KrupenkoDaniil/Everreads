@@ -12,9 +12,12 @@
         <input id="catalog-query" name="q" type="search" value="{{ query|default:'' }}"
           placeholder="Название, автор или ISBN">
         <!-- Hidden inputs to preserve filters when search -->
-        {% if active_years %}
-          {% if active_years.from is not None %}<input type="hidden" name="from" value="{{ active_years.from }}">{% endif %}
-          {% if active_years.to is not None %}<input type="hidden" name="to" value="{{ active_years.to }}">{% endif %}
+        {% if active_filters %}
+          {% if active_filters.from is not None %}<input type="hidden" name="from" value="{{ active_filters.from }}">{% endif %}
+          {% if active_filters.to is not None %}<input type="hidden" name="to" value="{{ active_filters.to }}">{% endif %}
+          {% for author_id in active_filters.author %}
+            <input type="hidden" name="author" value="{{ author_id }}">
+          {% endfor %}
         {% endif %}
       </form>
     </header>

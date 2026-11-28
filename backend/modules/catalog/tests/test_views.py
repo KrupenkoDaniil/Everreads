@@ -93,7 +93,39 @@ class CatalogViewTests(TestCase):
                 response = self.client.get(url, years)
 
                 self.assertContains(response, "Исправьте значения фильтра")
-                self.assertIn(invalid_field, response.context["year_filter"].errors)
+                self.assertIn(invalid_field, response.context["catalog_filter"].errors)
+
+    def test_author_filter_combines_alternatives_without_duplicate_editions(self):
+        first = AuthorModel.objects.create(name="Первый автор")
+        second = AuthorModel.objects.create(name="Второй автор")
+        title = "Ведьмак. Последнее желание"
+        shared = EditionModel.objects.create(title=title, isbn="9785171000019", publication_year=2025)
+        shared.authors.add(first, second)
+        solo = EditionModel.objects.create(title=title, isbn="9785171000064", publication_year=2025)
+        solo.authors.add(second)
+        older = EditionModel.objects.create(title=title, isbn="9785171000026", publication_year=2022)
+        older.authors.add(first)
+        unrelated = EditionModel.objects.create(
+            title="Другая книга", isbn="9785171000033", publication_year=2025
+        )
+        unrelated.authors.add(first)
+        EditionModel.objects.create(title=title, isbn="9785171000040", publication_year=2025)
+
+        response = self.client.get(
+            reverse("catalog:index"), {"q": "Ведьмак", "from": "2025", "author": [first.pk, second.pk]}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([edition.edition_id for edition in response.context["editions"]], [shared.pk, solo.pk])
+        self.assertEqual(response.context["active_filters"]["author"], [first.pk, second.pk])
+        for author in (first, second):
+            self.assertContains(response, f'type="hidden" name="author" value="{author.pk}"')
+
+    def test_unknown_author_filter_shows_field_error(self):
+        response = self.client.get(reverse("catalog:index"), {"author": "99999"})
+
+        self.assertContains(response, "Исправьте значения фильтра")
+        self.assertIn("author", response.context["catalog_filter"].errors)
 
     def test_missing_edition_returns_404(self):
         url = reverse("catalog:detail", kwargs={"edition_id": 99999})

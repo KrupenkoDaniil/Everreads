@@ -1,9 +1,10 @@
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 
+from ...core.domain.author import AuthorId
 from ...core.domain.edition import EditionId
 from ...core.services.queries import CatalogQueries
-from .forms import CatalogYearFilterForm
+from .forms import CatalogFilterForm
 
 
 class CatalogController:
@@ -12,19 +13,22 @@ class CatalogController:
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
-        year_filter = CatalogYearFilterForm(request.GET)
-        active_years = {}
+        catalog_filter = CatalogFilterForm(request.GET, authors=self.queries.list_authors())
+        active_filters = {}
         editions = []
-        if year_filter.is_valid():
-            active_years = year_filter.cleaned_data
+        if catalog_filter.is_valid():
+            active_filters = catalog_filter.cleaned_data
             editions = self.queries.list_editions(
-                query, year_from=active_years["from"], year_to=active_years["to"]
+                query,
+                year_from=active_filters["from"],
+                year_to=active_filters["to"],
+                author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
             )
         context = {
             "editions": editions,
             "query": query,
-            "year_filter": year_filter,
-            "active_years": active_years,
+            "catalog_filter": catalog_filter,
+            "active_filters": active_filters,
         }
         return render(request, "catalog/index.html", context)
 

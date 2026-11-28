@@ -1,5 +1,6 @@
-from ...core.domain.author import AuthorId
+from ...core.domain.author import Author, AuthorId
 from ...core.domain.edition import Edition, EditionId
+from ...models import Author as AuthorModel
 from ...models import Edition as EditionModel
 
 
@@ -10,6 +11,7 @@ class DjangoEditionRepository:
         terms: tuple[str, ...] = (),
         year_from: int | None = None,
         year_to: int | None = None,
+        author_ids: tuple[AuthorId, ...] = (),
     ) -> list[Edition]:
         
         rows = EditionModel.objects.order_by("pk").prefetch_related("authors")
@@ -18,6 +20,8 @@ class DjangoEditionRepository:
             rows = rows.filter(publication_year__gte=year_from)
         if year_to is not None:
             rows = rows.filter(publication_year__lte=year_to)
+        if author_ids:
+            rows = rows.filter(authors__in=author_ids).distinct() # Filter by author IDs and remove repetitions
 
         return [
             self._to_domain(row)
@@ -50,3 +54,9 @@ class DjangoEditionRepository:
             publication_year=row.publication_year,
             author_ids=tuple(AuthorId(author.pk) for author in row.authors.all()),
         )
+
+
+class DjangoAuthorRepository:
+    def list_authors(self) -> list[Author]:
+        rows = AuthorModel.objects.order_by("name", "pk").values_list("pk", "name")
+        return [Author(AuthorId(pk), name) for pk, name in rows]

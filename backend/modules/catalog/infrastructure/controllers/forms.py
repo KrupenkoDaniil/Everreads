@@ -1,18 +1,31 @@
+from collections.abc import Iterable
+from typing import Any
+
 from django import forms
 from django.http import QueryDict
 
+from ...core.domain.author import Author
+
 """
 Form Model description for filtering catalog. HTML form sends data from browser, this class sets what values form expects and how to validate them. 
-It is used in the controller to validate the data from the request and then pass it to the repository for filtering.
+It is used in the controller to validate the data from the request and then pass it to the catalog service for filtering.
 """
 
-class CatalogYearFilterForm(forms.Form):
-    def __init__(self, data: QueryDict | None = None) -> None:
+
+class CatalogFilterForm(forms.Form):
+    def __init__(self, data: QueryDict | None = None, *, authors: Iterable[Author]) -> None:
         super().__init__(data)
         self.fields["from"] = forms.IntegerField(label="От", required=False)
         self.fields["to"] = forms.IntegerField(label="До", required=False)
+        self.fields["author"] = forms.TypedMultipleChoiceField(
+            label="Авторы",
+            choices=[(author.author_id, author.name) for author in authors],
+            coerce=int,
+            required=False,
+            widget=forms.CheckboxSelectMultiple,
+        )
 
-    def clean(self) -> dict[str, int | None]:
+    def clean(self) -> dict[str, Any]:
         values = super().clean()
         year_from = values.get("from")
         year_to = values.get("to")

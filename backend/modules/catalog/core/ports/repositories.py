@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 from typing import Protocol
 
+from ..domain.author import Author, AuthorId
 from ..domain.edition import Edition, EditionId
 
 
@@ -12,6 +13,11 @@ class EditionRepository(Protocol):
         # filters
         year_from: int | None = None, 
         year_to: int | None = None,
+        author_ids: tuple[AuthorId, ...] = (),
     ) -> Iterable[Edition]: ...
 
     def get_edition(self, edition_id: EditionId) -> Edition | None: ...
+
+
+class AuthorRepository(Protocol):
+    def list_authors(self) -> Iterable[Author]: ...
