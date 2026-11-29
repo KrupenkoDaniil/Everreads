@@ -4,7 +4,7 @@ from django.http import HttpRequest
 
 from ..core.services.commands import sign_in
 from ..models import Account
-from .db.repositoriesImpl import DjangoAccountRepository
+from .db.account_impl import DjangoAccountRepository
 
 
 class DjangoAccountAuthBackend(ModelBackend):

@@ -12,3 +12,11 @@ class Account(AbstractUser):
             models.UniqueConstraint(Lower("email"), name="accounts_account_email_unique"),
             models.CheckConstraint(condition=~models.Q(email=""), name="accounts_account_email_present"),
         ]
+
+
+class RegistrationRequest(models.Model):
+    username = models.CharField(max_length=150, unique=True)
+    email = models.EmailField()
+    password_hash = models.CharField(max_length=128)
+    token_digest = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField(db_index=True)

@@ -97,6 +97,10 @@ LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'catalog:index'
 LOGOUT_REDIRECT_URL = 'catalog:index'
 
+if DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+    DEFAULT_FROM_EMAIL = 'Everreads <noreply@everreads.local>'
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',

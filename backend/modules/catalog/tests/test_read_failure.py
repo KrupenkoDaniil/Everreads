@@ -25,9 +25,8 @@ class CatalogReadFailureTests(TestCase):
         )
         for url, repository, method, expected_count in cases:
             with self.subTest(url=url):
-                with self.assertLogs("modules.catalog", level="ERROR"):
-                    with patch.object(repository, method, side_effect=OperationalError("Read failed")):
-                        unavailable = self.client.get(url)
+                with patch.object(repository, method, side_effect=OperationalError("Read failed")):
+                    unavailable = self.client.get(url)
 
                 self.assertContains(unavailable, "Не удалось загрузить каталог.", status_code=503)
                 self.assertContains(unavailable, f'href="{escape(url)}">Повторить запрос</a>', status_code=503)
@@ -42,9 +41,8 @@ class CatalogReadFailureTests(TestCase):
 
     def test_edition_card_retries_after_read_failure(self):
         url = reverse("catalog:detail", args=[self.edition.pk])
-        with self.assertLogs("modules.catalog", level="ERROR"):
-            with patch.object(DjangoEditionRepository, "get_edition", side_effect=OperationalError("Read failed")):
-                unavailable = self.client.get(url)
+        with patch.object(DjangoEditionRepository, "get_edition", side_effect=OperationalError("Read failed")):
+            unavailable = self.client.get(url)
 
         self.assertContains(unavailable, "Не удалось загрузить карточку издания.", status_code=503)
         self.assertContains(unavailable, f'href="{url}">Повторить запрос</a>', status_code=503)

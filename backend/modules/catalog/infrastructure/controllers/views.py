@@ -1,5 +1,3 @@
-import logging
-
 from django.db import DatabaseError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
@@ -8,9 +6,6 @@ from ...core.domain.author import AuthorId
 from ...core.domain.edition import EditionId, Genre
 from ...core.services.queries import CatalogQueries
 from .forms import CatalogFilterForm
-
-
-logger = logging.getLogger(__name__)
 
 
 class CatalogController:
@@ -78,7 +73,6 @@ class CatalogController:
 
     @staticmethod
     def _render_unavailable(request: HttpRequest, message: str) -> HttpResponse:
-        logger.exception(message)
         return render(
             request,
             "catalog/unavailable.html",

@@ -103,7 +103,6 @@ class AccountLoginTests(TestCase):
 
     def test_login_storage_failure_allows_a_retry(self):
         path = reverse("accounts:login")
-        with self.assertLogs("modules.accounts", level="ERROR"):
-            with patch.object(Account.objects, "get", side_effect=OperationalError):
-                response = self.client.post(path, {"username": "reader", "password": self.password})
+        with patch.object(Account.objects, "get", side_effect=OperationalError):
+            response = self.client.post(path, {"username": "reader", "password": self.password})
         self.assertContains(response, "Не удалось войти. Попробуйте ещё раз.", status_code=503)

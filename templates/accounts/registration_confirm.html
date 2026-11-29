@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Подтверждение email — Everreads{% endblock %}
+
+{% block content %}
+  <section class="login-page wrap">
+    <h1>Подтверждение email</h1>
+    {% if can_confirm %}
+      <form class="login-form" method="post">
+        {% csrf_token %}
+        <button class="primary" type="submit">Подтвердить email</button>
+      </form>
+    {% elif unavailable %}
+      <p role="alert">Не удалось подтвердить email. Откройте ссылку из письма ещё раз.</p>
+    {% else %}
+      <p>По этой ссылке нельзя завершить регистрацию.</p>
+      <p><a class="link" href="{% url 'accounts:register' %}">Открыть форму регистрации</a></p>
+    {% endif %}
+  </section>
+{% endblock %}
