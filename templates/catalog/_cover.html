@@ -1,7 +1,8 @@
-<div class="edition-cover">
+{% load static %}
+<div class="edition-cover plate">
   {% if edition.cover_url %}
     <img src="{{ edition.cover_url }}" alt="" width="{{ cover_width }}" height="{{ cover_height }}">
   {% else %}
-    <span>Без обложки</span>
+    <div class="missing"><img src="{% static 'site/shelf.png' %}" alt=""><span>Без обложки</span></div>
   {% endif %}
 </div>

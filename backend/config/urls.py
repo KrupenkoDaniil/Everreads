@@ -9,6 +9,7 @@ from .wiring import catalog_controller
 # Here we define root URLs for each app in the project. 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("accounts/", include("modules.accounts.infrastructure.controllers.urls")),
     path(
         "catalog/",
         include((catalog_urls.build_urlpatterns(catalog_controller), catalog_urls.app_name)),

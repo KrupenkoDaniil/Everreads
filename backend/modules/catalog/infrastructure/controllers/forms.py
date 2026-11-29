@@ -56,6 +56,7 @@ class CatalogFilterForm(forms.Form):
         )
         self.fields["sort"] = forms.TypedChoiceField(
             label="Сортировка",
+            label_suffix="",
             choices=[
                 (CatalogSort.TITLE_ASC, "Название А–Я"),
                 (CatalogSort.TITLE_DESC, "Название Я–А"),

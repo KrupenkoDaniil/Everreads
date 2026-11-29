@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Настройки аккаунта — Everreads{% endblock %}
+
+{% block content %}
+  <section class="settings-page wrap">
+    <h1>Настройки аккаунта</h1>
+    <dl class="settings-list">
+      <div><dt>Логин</dt><dd>{{ user.get_username }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+    </dl>
+  </section>
+{% endblock %}

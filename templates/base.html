@@ -1,16 +1,28 @@
+{% load static %}
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-everreads-theme="forest-edition">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Everreads{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'site/everreads.css' %}">
+    {% if user.is_authenticated %}<script defer src="{% static 'site/profile-menu.js' %}"></script>{% endif %}
+    {% block scripts %}{% endblock %}
   </head>
   <body>
-    <header>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="site-header"><div class="wrap top">
+      <a class="brand" href="{% url 'catalog:index' %}"><img src="{% static 'site/shelf.png' %}" alt="">Everreads</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="{% url 'catalog:index' %}" {% if request.resolver_match.app_name == 'catalog' %}class="active"{% endif %}>Каталог</a>
+        <button type="button" disabled>Моя библиотека</button>
+      </nav>
       <form action="{% url 'catalog:index' %}" method="get" role="search">
-        <label for="catalog-query">Поиск по каталогу</label>
-        <input id="catalog-query" name="q" type="search" value="{{ query|default:'' }}"
-          placeholder="Название, автор или ISBN">
+        <label class="search-field">
+          <img src="{% static 'site/search.svg' %}" alt="">
+          <input id="catalog-query" name="q" type="search" value="{{ query|default:'' }}"
+            aria-label="Поиск по каталогу" enterkeyhint="search" placeholder="Название, автор или ISBN">
+        </label>
         <!-- Hidden inputs to preserve filters when search -->
         {% if active_filters %}
           {% if active_filters.from is not None %}<input type="hidden" name="from" value="{{ active_filters.from }}">{% endif %}
@@ -30,8 +42,28 @@
           {% endfor %}
         {% endif %}
       </form>
-    </header>
-    <main>
+      <div class="account">
+        <button type="button" class="basket" aria-label="Корзина" disabled><img src="{% static 'site/shopping-basket.svg' %}" alt=""><span>Корзина</span></button>
+        {% if user.is_authenticated %}
+          <details class="profile">
+            <summary class="profile-avatar" aria-label="Меню аккаунта {{ user.get_username }}">
+              <span aria-hidden="true">{{ user.get_username|first|upper }}</span>
+            </summary>
+            <div class="profile-menu">
+              <p class="profile-name">{{ user.get_username }}</p>
+              <a href="{% url 'accounts:settings' %}">Настройки</a>
+              <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+              </form>
+            </div>
+          </details>
+        {% elif request.resolver_match.view_name != 'accounts:login' %}
+          <a class="login" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">Войти</a>
+        {% endif %}
+      </div>
+    </div></header>
+    <main id="main" tabindex="-1">
       {% block content %}{% endblock %}
     </main>
   </body>

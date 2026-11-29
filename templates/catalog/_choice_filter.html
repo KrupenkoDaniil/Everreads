@@ -1,0 +1,6 @@
+{% if field.field.choices or field.errors %}
+  <details class="facet choice-facet" {% if initially_open or field.value or field.errors %}open{% endif %}>
+    <summary>{{ field.label }}</summary>
+    {{ field.as_field_group }}
+  </details>
+{% endif %}

@@ -3,37 +3,32 @@
 {% block title %}{{ edition.title }} — Everreads{% endblock %}
 
 {% block content %}
-  <h1>{{ edition.title }}</h1>
-  {% if author_names %}<p class="edition-authors">{{ author_names }}</p>{% endif %}
-  {% include "catalog/_cover.html" with cover_width=240 cover_height=360 %}
-  <dl>
-    <dt>ISBN</dt>
-    <dd>{{ edition.isbn }}</dd>
-    {% if edition.publisher %}
-      <dt>Издательство</dt>
-      <dd>{{ edition.publisher }}</dd>
-    {% endif %}
-    {% if edition.genres %}
-      <dt>Жанры</dt>
-      <dd>{{ edition.genres|join:", " }}</dd>
-    {% endif %}
-    {% if edition.publication_year is not None %}
-      <dt>Год издания</dt>
-      <dd>{{ edition.publication_year }}</dd>
-    {% endif %}
-    {% if edition.language %}
-      <dt>Язык</dt>
-      <dd>{{ edition.language }}</dd>
-    {% endif %}
-    {% if edition.page_count is not None %}
-      <dt>Объём</dt>
-      <dd>{{ edition.page_count }} стр.</dd>
-    {% endif %}
-  </dl>
-  {% if edition.annotation %}
-    <section>
-      <h2>Аннотация</h2>
-      {{ edition.annotation|linebreaks }}
-    </section>
-  {% endif %}
+  <article class="wrap book-layout">
+    {% include "catalog/_cover.html" with cover_width=240 cover_height=360 %}
+    <div class="info">
+      {% if edition.genres or edition.publication_year is not None %}
+        <p class="meta">{{ edition.genres|join:", " }}{% if edition.genres and edition.publication_year is not None %} · {% endif %}{% if edition.publication_year is not None %}{{ edition.publication_year }}{% endif %}</p>
+      {% endif %}
+      <h1>{{ edition.title }}</h1>
+      {% if author_names %}<p class="edition-authors author">{{ author_names }}</p>{% endif %}
+      <p class="stats">Нет оценок</p>
+      <div class="actions">
+        <button class="primary" type="button" disabled>Добавить в библиотеку</button>
+        <button class="secondary" type="button" disabled>В корзину</button>
+      </div>
+      {% if edition.annotation %}
+        <section><h2>Аннотация</h2>{{ edition.annotation|linebreaks }}</section>
+      {% endif %}
+      <section><h2>Об издании</h2>
+        <dl>
+          <dt>ISBN</dt><dd>{{ edition.isbn }}</dd>
+          {% if edition.publisher %}<dt>Издательство</dt><dd>{{ edition.publisher }}</dd>{% endif %}
+          {% if edition.genres %}<dt>Жанры</dt><dd>{{ edition.genres|join:", " }}</dd>{% endif %}
+          {% if edition.publication_year is not None %}<dt>Год издания</dt><dd>{{ edition.publication_year }}</dd>{% endif %}
+          {% if edition.language %}<dt>Язык</dt><dd>{{ edition.language }}</dd>{% endif %}
+          {% if edition.page_count is not None %}<dt>Объём</dt><dd>{{ edition.page_count }} стр.</dd>{% endif %}
+        </dl>
+      </section>
+    </div>
+  </article>
 {% endblock %}

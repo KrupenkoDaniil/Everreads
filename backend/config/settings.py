@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'modules.accounts.apps.AccountsConfig',
     'modules.catalog.apps.CatalogConfig',
 ]
 
@@ -88,6 +89,12 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
+
+AUTH_USER_MODEL = 'accounts.Account'
+AUTHENTICATION_BACKENDS = ['modules.accounts.infrastructure.authentication.AccountBackend']
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'catalog:index'
+LOGOUT_REDIRECT_URL = 'catalog:index'
 
 AUTH_PASSWORD_VALIDATORS = [
     {
