@@ -143,6 +143,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .card-actions button:disabled, .actions button:disabled { opacity: .68; }
 .catalog-empty { padding: clamp(16px, 3vw, 28px); background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; }
 .catalog-empty p { color: var(--quiet); margin-top: 5px; }
+.catalog-unavailable { max-width: 720px; padding-block: clamp(30px, 7vw, 78px); }
+.catalog-unavailable h1 { margin-bottom: 18px; font-size: clamp(27px, 4.4vw, 46px); }
 
 .book-layout { display: grid; grid-template-columns: clamp(190px, 26%, 320px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 3.5vw, 52px); padding-block: 30px 60px; }
 .book-layout .plate:has(> img) { display: block; border-radius: 0; background: none; aspect-ratio: auto; }
