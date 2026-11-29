@@ -91,6 +91,7 @@ DATABASES = {
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
 AUTH_USER_MODEL = 'accounts.Account'
+# AccountBackend is the session-compatible path to DjangoAccountAuthBackend.
 AUTHENTICATION_BACKENDS = ['modules.accounts.infrastructure.authentication.AccountBackend']
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'catalog:index'
