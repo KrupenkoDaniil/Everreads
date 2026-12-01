@@ -43,11 +43,11 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .brand { gap: 9px; font-size: 25px; font-weight: 750; letter-spacing: -.055em; }
 .brand img { width: 30px; height: 31px; object-fit: contain; mix-blend-mode: multiply; }
 .site-nav { gap: clamp(12px, 2.2vw, 26px); font-size: 15px; }
-.site-nav button:disabled, .basket:disabled { color: var(--quiet); }
+.site-nav button:disabled { color: var(--quiet); }
 .active { text-decoration: underline; text-decoration-color: var(--key); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .account { gap: 16px; justify-content: end; font-size: 15px; }
 .account form { margin: 0; }
-.basket { gap: 6px; }
+.basket { gap: 6px; min-height: 44px; }
 .basket img { width: 18px; }
 .login { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; padding: 6px 16px; border: 1px solid #a8ac97; border-radius: 24px; }
 .profile { position: relative; }
@@ -155,11 +155,32 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .info .author { font-size: 19px; }
 .info .stats { margin-top: 8px; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 26px; }
+.basket-state { display: inline-flex; align-items: center; background: var(--soft); color: var(--key); }
+.info [role="alert"], .basket-page [role="alert"] { color: var(--error); }
 .info section { border-top: 1px solid var(--line); padding-block: 19px; }
 .info section h2 { margin-bottom: 11px; font-size: 23px; }
 .info section p + p { margin-top: 8px; }
 .info dl { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr; gap: 7px 14px; margin: 0; }
 .info dd { margin: 0; }
+
+.basket-page { max-width: 880px; padding-block: clamp(28px, 6vw, 64px); }
+.basket-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+.basket-heading h1 { font-size: clamp(36px, 5vw, 61px); }
+.basket-items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.basket-item {
+  display: grid; grid-template-columns: clamp(70px, 12vw, 88px) minmax(0, 1fr) auto;
+  align-items: center; gap: 12px clamp(14px, 3vw, 28px); padding-block: 16px; border-bottom: 1px solid var(--line);
+}
+.basket-item .missing { padding: 4px; }
+.basket-item .missing img { width: 28px; }
+.basket-item .missing span { font-size: 11px; }
+.basket-book { overflow-wrap: anywhere; }
+.basket-book h2 { font-size: clamp(18px, 2.5vw, 24px); }
+.basket-book .author { margin-top: 6px; }
+.basket-remove { min-height: 44px; }
+.basket-remove:hover { background: var(--soft); }
+.basket-notice { padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--card-bg); }
+.basket-notice p { margin-bottom: 10px; }
 
 .login-page, .settings-page { max-width: 480px; padding-block: clamp(30px, 7vw, 78px); }
 .login-page h1, .settings-page h1 { margin-bottom: 25px; font-size: clamp(31px, 4.8vw, 49px); }
@@ -203,6 +224,9 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   .book-layout .plate { width: min(64%, 270px); margin: 0 auto 20px; }
 }
 @media (max-width: 440px) {
+  .basket-item { grid-template-columns: 70px minmax(0, 1fr); }
+  .basket-item .plate { grid-row: span 2; }
+  .basket-item form { grid-column: 2; }
   .card h3, .byline, .card-year, .card-actions { margin-inline: 8px; }
   .card-actions button { padding-inline: 7px; }
   .purchase-row { gap: 3px; }

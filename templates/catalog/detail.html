@@ -6,7 +6,7 @@
   <article class="wrap book-layout">
     {% include "catalog/_cover.html" with cover_width=240 cover_height=360 %}
     <div class="info">
-      {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+      {% for message in messages %}<p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>{% endfor %}
       {% if edition.genres or edition.publication_year is not None %}
         <p class="meta">{{ edition.genres|join:", " }}{% if edition.genres and edition.publication_year is not None %} · {% endif %}{% if edition.publication_year is not None %}{{ edition.publication_year }}{% endif %}</p>
       {% endif %}
@@ -15,8 +15,16 @@
       <p class="stats">Нет оценок</p>
       <div class="actions">
         <button class="primary" type="button" disabled>Добавить в библиотеку</button>
-        <button class="secondary" type="button" disabled>В корзину</button>
+        {% if in_basket %}
+          <a class="secondary basket-state" href="{% url 'basket:index' %}">В корзине</a>
+        {% else %}
+          <form method="post" action="{% url 'basket:add' edition_id=edition.edition_id %}">
+            {% csrf_token %}
+            <button class="secondary" type="submit">Добавить в корзину</button>
+          </form>
+        {% endif %}
       </div>
+      {% if basket_unavailable %}<p role="alert">Не удалось проверить состояние корзины.</p>{% endif %}
       {% if edition.annotation %}
         <section><h2>Аннотация</h2>{{ edition.annotation|linebreaks }}</section>
       {% endif %}

@@ -1,6 +1,10 @@
+from collections.abc import Callable
+
 from django.db import DatabaseError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+
+from modules.accounts.core.domain.account import AccountId
 
 from ...core.domain.author import AuthorId
 from ...core.domain.edition import EditionId, Genre
@@ -9,8 +13,9 @@ from ..forms import CatalogFilterForm
 
 
 class CatalogView:
-    def __init__(self, service: CatalogService) -> None:
+    def __init__(self, service: CatalogService, basket_contains: Callable[[AccountId, EditionId], bool]) -> None:
         self.service = service
+        self.basket_contains = basket_contains
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
@@ -69,6 +74,11 @@ class CatalogView:
             "edition": edition,
             "author_names": self._format_author_names(edition.author_ids, author_names_by_id),
         }
+        if request.user.is_authenticated:
+            try:
+                context["in_basket"] = self.basket_contains(AccountId(request.user.pk), edition.edition_id)
+            except DatabaseError:
+                context["basket_unavailable"] = True
         return render(request, "catalog/detail.html", context)
 
     @staticmethod

@@ -61,6 +61,10 @@ class DjangoEditionRepository:
         row = EditionModel.objects.prefetch_related("authors", "genres").filter(pk=edition_id).first()
         return self._to_domain(row) if row is not None else None
 
+    def get_editions(self, edition_ids: tuple[EditionId, ...]) -> list[Edition]:
+        rows = EditionModel.objects.filter(pk__in=edition_ids).prefetch_related("authors", "genres")
+        return [self._to_domain(row) for row in rows]
+
     def find_by_isbn(self, isbn: str) -> EditionId | None:
         rows = EditionModel.objects.order_by("pk").values_list("pk", flat=True)
         edition_id = rows.filter(isbn=isbn).first()

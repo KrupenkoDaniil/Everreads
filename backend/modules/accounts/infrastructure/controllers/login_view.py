@@ -7,6 +7,15 @@ from ..forms import AccountLoginForm
 class AccountLoginView(LoginView):
     authentication_form = AccountLoginForm
     template_name = "accounts/login.html"
+    after_login = None
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        if self.after_login is not None:
+            continuation = self.after_login(self.request, response.url)
+            if continuation is not None:
+                return continuation
+        return response
 
     def post(self, request, *args, **kwargs):
         try:

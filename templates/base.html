@@ -43,7 +43,9 @@
         {% endif %}
       </form>
       <div class="account">
-        <button type="button" class="basket" aria-label="Корзина" disabled><img src="{% static 'site/shopping-basket.svg' %}" alt=""><span>Корзина</span></button>
+        <a class="basket{% if request.resolver_match.app_name == 'basket' %} active{% endif %}" href="{% url 'basket:index' %}" {% if request.resolver_match.view_name == 'basket:index' %}aria-current="page"{% endif %}>
+          <img src="{% static 'site/shopping-basket.svg' %}" alt=""><span>Корзина</span>
+        </a>
         {% if user.is_authenticated %}
           <details class="profile">
             <summary class="profile-avatar" aria-label="Меню аккаунта {{ user.get_username }}">

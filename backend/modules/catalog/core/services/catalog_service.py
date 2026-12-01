@@ -56,6 +56,9 @@ class CatalogService:
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         return self.repository.get_edition(edition_id)
 
+    def get_editions(self, edition_ids: tuple[EditionId, ...]) -> list[Edition]:
+        return list(self.repository.get_editions(edition_ids))
+
     def list_publishers(self) -> list[str]:
         return list(self.repository.list_publishers())
 

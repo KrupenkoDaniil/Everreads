@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — Everreads{% endblock %}
+
+{% block content %}
+  <section class="wrap basket-page" aria-labelledby="basket-title">
+    <div class="basket-heading">
+      <h1 id="basket-title">Корзина</h1>
+      <a class="link" href="{% url 'catalog:index' %}">К каталогу</a>
+    </div>
+    {% if basket_error %}
+      <div class="basket-notice">
+        <p role="alert">{{ basket_error }}</p>
+        {% if retry_edition_id is not None %}
+          <form method="post" action="{% url 'basket:remove' edition_id=retry_edition_id %}">
+            {% csrf_token %}
+            <button class="secondary" type="submit">Повторить удаление</button>
+          </form>
+        {% else %}
+          <a class="link" href="{% url 'basket:index' %}">Повторить загрузку</a>
+        {% endif %}
+      </div>
+    {% elif items %}
+      <ul class="basket-items" role="list">
+        {% for edition, author_names in items %}
+          <li class="basket-item">
+            {% include "catalog/_cover.html" with cover_width=88 cover_height=132 %}
+            <div class="basket-book">
+              <h2><a class="link" href="{% url 'catalog:detail' edition_id=edition.edition_id %}">{{ edition.title }}</a></h2>
+              {% if author_names %}<p class="author">{{ author_names }}</p>{% endif %}
+            </div>
+            <form method="post" action="{% url 'basket:remove' edition_id=edition.edition_id %}">
+              {% csrf_token %}
+              <button type="submit" class="secondary basket-remove" aria-label="Удалить из корзины: {{ edition.title }}">Удалить</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="basket-notice">Корзина пуста.</p>
+    {% endif %}
+  </section>
+{% endblock %}
