@@ -11,8 +11,8 @@ from django.views.decorators.cache import never_cache
 from django.views.generic import FormView
 
 from ...core.domain.account import AccountId
-from ...core.services.commands import PasswordResetEmailUnavailable, request_password_reset, reset_password
-from ..db.password_reset import DjangoPasswordResetCandidate, DjangoPasswordResetRepository
+from ...core.services.password_reset_service import request_password_reset, reset_password
+from ..db.password_reset_impl import DjangoPasswordResetCandidate, DjangoPasswordResetRepository
 from ..mail import send_password_reset
 
 
@@ -29,7 +29,7 @@ class AccountPasswordResetView(FormView):
                 repository=DjangoPasswordResetRepository(),
                 send_link=self._send_link, # define a method to send the reset link
             )
-        except (PasswordResetEmailUnavailable, DatabaseError):
+        except (OSError, DatabaseError):
             form.add_error(None, "Не удалось отправить ссылку. Попробуйте ещё раз.")
             return self.render_to_response(self.get_context_data(form=form), status=503)
         return super().form_valid(form)

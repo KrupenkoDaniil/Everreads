@@ -106,7 +106,7 @@ class PasswordResetTests(TestCase):
         form_url = self.client.get(self.request_link())["Location"]
         data = {"new_password1": self.new_password, "new_password2": self.new_password}
         with patch(
-            "modules.accounts.infrastructure.db.password_reset.DjangoPasswordResetCandidate.change_password",
+            "modules.accounts.infrastructure.db.password_reset_impl.DjangoPasswordResetCandidate.change_password",
             side_effect=OperationalError,
         ):
             response = self.client.post(form_url, data)

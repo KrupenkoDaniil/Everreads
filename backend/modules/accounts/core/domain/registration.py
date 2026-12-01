@@ -1,8 +1,15 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from typing import Literal
 
 
 REGISTRATION_LIFETIME = timedelta(hours=24)
+
+
+class RegistrationConflict(Exception):
+    def __init__(self, field: Literal["username", "email"]) -> None:
+        super().__init__(field)
+        self.field = field
 
 
 @dataclass(frozen=True)

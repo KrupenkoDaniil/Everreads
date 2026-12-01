@@ -5,9 +5,9 @@ from typing import Any
 from django import forms
 from django.http import QueryDict
 
-from ...core.domain.author import Author
-from ...core.domain.edition import Genre
-from ...core.services.queries import CatalogSort
+from ..core.catalog_sort import CatalogSort
+from ..core.domain.author import Author
+from ..core.domain.edition import Genre
 
 """
 Form Model description for filtering catalog. HTML form sends data from browser, this class sets what values form expects and how to validate them. 

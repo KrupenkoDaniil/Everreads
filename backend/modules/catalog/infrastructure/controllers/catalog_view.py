@@ -4,30 +4,30 @@ from django.shortcuts import render
 
 from ...core.domain.author import AuthorId
 from ...core.domain.edition import EditionId, Genre
-from ...core.services.queries import CatalogQueries
-from .forms import CatalogFilterForm
+from ...core.services.catalog_service import CatalogService
+from ..forms import CatalogFilterForm
 
 
-class CatalogController:
-    def __init__(self, queries: CatalogQueries) -> None:
-        self.queries = queries
+class CatalogView:
+    def __init__(self, service: CatalogService) -> None:
+        self.service = service
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
         try:
-            authors = self.queries.list_authors()
+            authors = self.service.list_authors()
             catalog_filter = CatalogFilterForm(
                 request.GET,
                 authors=authors,
-                publishers=self.queries.list_publishers(),
-                genres=self.queries.list_genres(),
-                languages=self.queries.list_languages(),
+                publishers=self.service.list_publishers(),
+                genres=self.service.list_genres(),
+                languages=self.service.list_languages(),
             )
             active_filters = {}
             editions = []
             if catalog_filter.is_valid():
                 active_filters = catalog_filter.cleaned_data
-                editions = self.queries.list_editions(
+                editions = self.service.list_editions(
                     query,
                     year_from=active_filters["from"],
                     year_to=active_filters["to"],
@@ -57,10 +57,10 @@ class CatalogController:
 
     def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:
         try:
-            edition = self.queries.get_edition(EditionId(edition_id))
+            edition = self.service.get_edition(EditionId(edition_id))
             if edition is None:
                 raise Http404("Издание не найдено")
-            authors = self.queries.list_authors(author_ids=edition.author_ids)
+            authors = self.service.list_authors(author_ids=edition.author_ids)
         except DatabaseError:
             return self._render_unavailable(request, "Не удалось загрузить карточку издания.")
 

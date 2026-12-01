@@ -1,16 +1,9 @@
-from enum import StrEnum
 from unicodedata import normalize
 
+from ..catalog_sort import CatalogSort
 from ..domain.author import Author, AuthorId
 from ..domain.edition import Edition, EditionId, Genre
-from ..ports.repositories import AuthorRepository, EditionRepository
-
-
-class CatalogSort(StrEnum):
-    TITLE_ASC = "titleAsc"
-    TITLE_DESC = "titleDesc"
-    YEAR_ASC = "yearAsc"
-    YEAR_DESC = "yearDesc"
+from ..ports.catalog_repo import AuthorRepository, EditionRepository
 
 
 _RUSSIAN_ALPHABET = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
@@ -21,7 +14,7 @@ def _title_key(edition: Edition) -> str:
     return normalize("NFC", edition.title.casefold()).translate(_TITLE_COLLATION)
 
 
-class CatalogQueries:
+class CatalogService:
     def __init__(self, repository: EditionRepository, authors: AuthorRepository) -> None:
         self.repository = repository
         self.authors = authors

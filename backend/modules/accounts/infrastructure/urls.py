@@ -3,9 +3,9 @@ from django.contrib.auth.views import LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 
-from .password_reset_view import AccountPasswordResetConfirmView, AccountPasswordResetView
-from .registration_view import RegistrationView, confirm_registration
-from .login_view import AccountLoginView
+from .controllers.login_view import AccountLoginView
+from .controllers.password_reset_view import AccountPasswordResetConfirmView, AccountPasswordResetView
+from .controllers.registration_view import RegistrationView, confirm_registration
 
 
 app_name = "accounts"

@@ -5,8 +5,7 @@ from django.db import transaction
 from django.db.models import Q
 
 from ...core.domain.account import Account, AccountId
-from ...core.domain.registration import Registration
-from ...core.ports.account_repositories import RegistrationConflict
+from ...core.domain.registration import Registration, RegistrationConflict
 from ...models import Account as AccountModel
 from ...models import RegistrationRequest
 

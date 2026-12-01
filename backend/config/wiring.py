@@ -1,9 +1,9 @@
-from modules.catalog.core.services.queries import CatalogQueries
-from modules.catalog.infrastructure.controllers.catalog_view import CatalogController
-from modules.catalog.infrastructure.db.repositoriesImpl import DjangoAuthorRepository, DjangoEditionRepository
+from modules.catalog.core.services.catalog_service import CatalogService
+from modules.catalog.infrastructure.controllers.catalog_view import CatalogView
+from modules.catalog.infrastructure.db.catalog_impl import DjangoAuthorRepository, DjangoEditionRepository
 
-# Connecting concrete adapters to application services. Will be used in the urls to map address to the controller.
+# Connect the catalog view to its service and repository adapters.
 
-catalog_controller = CatalogController(
-    CatalogQueries(DjangoEditionRepository(), DjangoAuthorRepository())
+catalog_view = CatalogView(
+    CatalogService(DjangoEditionRepository(), DjangoAuthorRepository())
 )

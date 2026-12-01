@@ -7,15 +7,15 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 from django.views.generic import FormView
 
-from ...core.ports.account_repositories import RegistrationConflict
-from ...core.services.commands import RegistrationCommands, RegistrationEmailUnavailable
+from ...core.domain.registration import RegistrationConflict
+from ...core.services.registration_service import RegistrationService
 from ..db.account_impl import DjangoRegistrationRepository
+from ..forms import RegistrationForm
 from ..mail import send_registration_confirmation
-from .forms import RegistrationForm
 
 
 # hash password with Django's default password hasher, which is currently PBKDF2 with SHA256
-registration = RegistrationCommands(DjangoRegistrationRepository(), make_password) 
+registration = RegistrationService(DjangoRegistrationRepository(), make_password)
 
 
 class RegistrationView(FormView):
@@ -33,8 +33,8 @@ class RegistrationView(FormView):
             }[error.field]
             form.add_error(error.field, message)
             return self.form_invalid(form)
-        except (RegistrationEmailUnavailable, DatabaseError) as error:
-            if isinstance(error, RegistrationEmailUnavailable):
+        except (OSError, DatabaseError) as error:
+            if isinstance(error, OSError):
                 form.add_error(None, "Не удалось отправить письмо. Попробуйте ещё раз.")
             else:
                 form.add_error(None, "Не удалось сохранить заявку. Попробуйте ещё раз.")

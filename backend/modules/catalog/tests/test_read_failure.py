@@ -5,7 +5,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
-from ..infrastructure.db.repositoriesImpl import DjangoAuthorRepository, DjangoEditionRepository
+from ..infrastructure.db.catalog_impl import DjangoAuthorRepository, DjangoEditionRepository
 from ..models import Edition
 
 

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Protocol
+from typing import Protocol
 
 from ..domain.account import Account, AccountId
 from ..domain.registration import Registration
@@ -14,12 +14,6 @@ class SignInCandidate(Protocol):
 
 class AccountRepository[CandidateT: SignInCandidate](Protocol):
     def find_for_sign_in(self, identifier: str) -> CandidateT | None: ...
-
-
-class RegistrationConflict(Exception):
-    def __init__(self, field: Literal["username", "email"]) -> None:
-        super().__init__(field)
-        self.field = field
 
 
 class RegistrationRepository(Protocol):

@@ -2,7 +2,7 @@ from django.contrib.auth.backends import BaseBackend, ModelBackend
 from django.contrib.auth.hashers import make_password
 from django.http import HttpRequest
 
-from ..core.services.commands import sign_in
+from ..core.services.sign_in_service import sign_in
 from ..models import Account
 from .db.account_impl import DjangoAccountRepository
 

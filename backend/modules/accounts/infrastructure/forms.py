@@ -4,7 +4,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
 
-from ...models import Account
+from ..models import Account
 
 
 class AccountLoginForm(AuthenticationForm):

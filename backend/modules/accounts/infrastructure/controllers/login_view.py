@@ -1,7 +1,7 @@
 from django.contrib.auth.views import LoginView
 from django.db import DatabaseError
 
-from .forms import AccountLoginForm
+from ..forms import AccountLoginForm
 
 
 class AccountLoginView(LoginView):
