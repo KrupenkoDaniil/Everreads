@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Моя библиотека — Everreads{% endblock %}
+{% block scripts %}<script defer src="{% static 'site/library.js' %}"></script>{% endblock %}
+
+{% block content %}
+  <section class="wrap library-page" aria-labelledby="library-title">
+    <h1 id="library-title">Моя библиотека</h1>
+    <h2>Хочу почитать</h2>
+    {% for message in messages %}
+      <p class="catalog-status" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+    {% endfor %}
+    {% if library_unavailable %}
+      <div class="catalog-empty">
+        <p role="alert">Не удалось загрузить библиотеку.</p>
+        <a class="link" href="{% url 'library:index' %}">Повторить загрузку</a>
+      </div>
+    {% elif entries %}
+      <ul class="library-editions" role="list">
+        {% for entry_id, edition in entries %}
+          <li>
+            <a class="link" href="{% url 'catalog:detail' edition_id=edition.edition_id %}">{{ edition.title }}</a>
+            <form method="post" action="{% url 'library:remove' entry_id=entry_id %}" data-confirm="Убрать «{{ edition.title }}» из библиотеки?">
+              {% csrf_token %}
+              <button class="secondary library-remove" type="submit" aria-label="Убрать из библиотеки: {{ edition.title }}">Убрать</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="catalog-empty">Здесь появятся книги, которые ты добавишь из каталога. <a class="link" href="{% url 'catalog:index' %}">К каталогу</a>.</p>
+    {% endif %}
+  </section>
+{% endblock %}

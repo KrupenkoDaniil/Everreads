@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'modules.accounts.apps.AccountsConfig',
     'modules.catalog.apps.CatalogConfig',
     'modules.basket.apps.BasketConfig',
+    'modules.library.apps.LibraryConfig',
 ]
 
 # Middleware is an intermediate layer that processes requests and responses in a Django application before they reach the view or after they leave the view.

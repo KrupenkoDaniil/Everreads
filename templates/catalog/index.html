@@ -59,6 +59,7 @@
         <p class="catalog-status" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
       {% endfor %}
       {% if basket_unavailable %}<p class="catalog-status" role="alert">Не удалось проверить состояние корзины.</p>{% endif %}
+      {% if library_unavailable %}<p class="catalog-status" role="alert">Не удалось проверить личную библиотеку.</p>{% endif %}
       {% if catalog_filter.errors %}
         <p class="catalog-empty">Исправьте параметры каталога, чтобы увидеть издания.</p>
       {% elif editions %}
@@ -84,7 +85,15 @@
                     </form>
                   {% endif %}
                 </div>
-                <button class="add" type="button" disabled>Добавить</button>
+                {% if edition.edition_id in library_edition_ids %}
+                  <a class="library-state" href="{% url 'library:index' %}" aria-label="В библиотеке: {{ edition.title }}">В библиотеке</a>
+                {% else %}
+                  <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
+                    <button class="add library-add" type="submit" aria-label="Добавить в библиотеку «{{ edition.title }}»">Добавить</button>
+                  </form>
+                {% endif %}
               </div>
             </article>
           {% endfor %}

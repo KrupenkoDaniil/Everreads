@@ -16,12 +16,17 @@ class CatalogView:
     def __init__(
         self,
         service: CatalogService,
+        *,
         basket_contains: Callable[[AccountId, EditionId], bool],
         basket_edition_ids: Callable[[AccountId], tuple[EditionId, ...]],
+        library_contains: Callable[[AccountId, EditionId], bool],
+        library_edition_ids: Callable[[AccountId], tuple[EditionId, ...]],
     ) -> None:
         self.service = service
         self.basket_contains = basket_contains
         self.basket_edition_ids = basket_edition_ids
+        self.library_contains = library_contains
+        self.library_edition_ids = library_edition_ids
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
@@ -61,15 +66,21 @@ class CatalogView:
             ],
             "query": query,
             "basket_edition_ids": set(),
+            "library_edition_ids": set(),
             "catalog_filter": catalog_filter,
             "active_filters": active_filters,
             "has_filters": any(field != "sort" for field in catalog_filter.changed_data),
         }
         if editions and request.user.is_authenticated:
+            account_id = AccountId(request.user.pk)
             try:
-                context["basket_edition_ids"] = set(self.basket_edition_ids(AccountId(request.user.pk)))
+                context["basket_edition_ids"] = set(self.basket_edition_ids(account_id))
             except DatabaseError:
                 context["basket_unavailable"] = True
+            try:
+                context["library_edition_ids"] = set(self.library_edition_ids(account_id))
+            except DatabaseError:
+                context["library_unavailable"] = True
         return render(request, "catalog/index.html", context)
 
     def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:
@@ -87,10 +98,15 @@ class CatalogView:
             "author_names": self._format_author_names(edition.author_ids, author_names_by_id),
         }
         if request.user.is_authenticated:
+            account_id = AccountId(request.user.pk)
             try:
-                context["in_basket"] = self.basket_contains(AccountId(request.user.pk), edition.edition_id)
+                context["in_basket"] = self.basket_contains(account_id, edition.edition_id)
             except DatabaseError:
                 context["basket_unavailable"] = True
+            try:
+                context["in_library"] = self.library_contains(account_id, edition.edition_id)
+            except DatabaseError:
+                context["library_unavailable"] = True
         return render(request, "catalog/detail.html", context)
 
     @staticmethod

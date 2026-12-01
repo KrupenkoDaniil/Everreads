@@ -14,7 +14,14 @@
       {% if author_names %}<p class="edition-authors author">{{ author_names }}</p>{% endif %}
       <p class="stats">Нет оценок</p>
       <div class="actions">
-        <button class="primary" type="button" disabled>Добавить в библиотеку</button>
+        {% if in_library %}
+          <a class="secondary library-state" href="{% url 'library:index' %}">В библиотеке</a>
+        {% else %}
+          <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}">
+            {% csrf_token %}
+            <button class="primary" type="submit">Добавить в библиотеку</button>
+          </form>
+        {% endif %}
         {% if in_basket %}
           <a class="secondary basket-state" href="{% url 'basket:index' %}">В корзине</a>
         {% else %}
@@ -24,6 +31,7 @@
           </form>
         {% endif %}
       </div>
+      {% if library_unavailable %}<p role="alert">Не удалось проверить личную библиотеку.</p>{% endif %}
       {% if basket_unavailable %}<p role="alert">Не удалось проверить состояние корзины.</p>{% endif %}
       {% if edition.annotation %}
         <section><h2>Аннотация</h2>{{ edition.annotation|linebreaks }}</section>

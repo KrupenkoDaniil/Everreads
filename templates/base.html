@@ -15,7 +15,7 @@
       <a class="brand" href="{% url 'catalog:index' %}"><img src="{% static 'site/shelf.png' %}" alt="">Everreads</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="{% url 'catalog:index' %}" {% if request.resolver_match.app_name == 'catalog' %}class="active"{% endif %}>Каталог</a>
-        <button type="button" disabled>Моя библиотека</button>
+        <a href="{% url 'library:index' %}" {% if request.resolver_match.app_name == 'library' %}class="active" aria-current="page"{% endif %}>Моя библиотека</a>
       </nav>
       <form action="{% url 'catalog:index' %}" method="get" role="search">
         <label class="search-field">
