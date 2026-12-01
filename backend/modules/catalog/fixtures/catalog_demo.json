@@ -17,7 +17,6 @@
       "isbn": "9780000000019",
       "publication_year": 2022,
       "language": "Русский",
-      "cover_path": "catalog/covers/the-witcher.png",
       "authors": [9001],
       "genres": [9001]
     }
@@ -30,7 +29,6 @@
       "isbn": "9780000000026",
       "publication_year": 2025,
       "language": "Русский",
-      "cover_path": "catalog/covers/the-witcher.png",
       "authors": [9001],
       "genres": [9001]
     }

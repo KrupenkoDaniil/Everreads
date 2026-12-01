@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Запрос по ISBN — Everreads{% endblock %}
+
+{% block content %}
+  <section class="login-page wrap">
+    <h1>Добавление по ISBN</h1>
+    <form class="login-form" method="post" action="{% url 'catalog:isbn_request' %}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div>{{ form.isbn.as_field_group }}</div>
+      <button class="primary" type="submit">Отправить запрос</button>
+    </form>
+  </section>
+{% endblock %}

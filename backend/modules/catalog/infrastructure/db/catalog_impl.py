@@ -1,10 +1,23 @@
-from django.templatetags.static import static
+from urllib.parse import urlsplit
+
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
+from django.db.models import TextField, Value
+from django.db.models.functions import Replace, Upper
 
 from ...core.domain.author import Author, AuthorId
 from ...core.domain.edition import Edition, EditionId, Genre
+from ...core.domain.isbn import isbn10_equivalent
 from ...models import Author as AuthorModel
 from ...models import Edition as EditionModel
 from ...models import Genre as GenreModel
+
+
+_validate_cover_url = URLValidator(schemes=("http", "https"))
+_cover_credits = {
+    "standardebooks.org": "Иллюстрация к произведению от Standard Ebooks",
+    "upload.wikimedia.org": "Иллюстрация к произведению из Wikimedia Commons",
+}
 
 
 class DjangoEditionRepository:
@@ -48,6 +61,19 @@ class DjangoEditionRepository:
         row = EditionModel.objects.prefetch_related("authors", "genres").filter(pk=edition_id).first()
         return self._to_domain(row) if row is not None else None
 
+    def find_by_isbn(self, isbn: str) -> EditionId | None:
+        rows = EditionModel.objects.order_by("pk").values_list("pk", flat=True)
+        edition_id = rows.filter(isbn=isbn).first()
+        if edition_id is None:
+            aliases = [isbn]
+            legacy_isbn = isbn10_equivalent(isbn)
+            if legacy_isbn is not None:
+                aliases.append(legacy_isbn)
+            without_hyphens = Replace(Upper("isbn"), Value("-"), Value(""), output_field=TextField())
+            compact = Replace(without_hyphens, Value(" "), Value(""), output_field=TextField())
+            edition_id = rows.alias(compact_isbn=compact).filter(compact_isbn__in=aliases).first()
+        return EditionId(edition_id) if edition_id is not None else None
+
     def list_publishers(self) -> list[str]:
         rows = EditionModel.objects.exclude(publisher="").order_by("publisher")
         return list(rows.values_list("publisher", flat=True).distinct())
@@ -74,6 +100,12 @@ class DjangoEditionRepository:
     # Map database row to domain object
     @staticmethod
     def _to_domain(row: EditionModel) -> Edition:
+        cover_url = row.cover_path.strip()
+        try:
+            _validate_cover_url(cover_url)
+        except ValidationError:
+            cover_url = None
+
         return Edition(
             edition_id=EditionId(row.pk),
             title=row.title,
@@ -85,7 +117,8 @@ class DjangoEditionRepository:
             language=row.language or None,
             page_count=row.page_count,
             annotation=row.annotation or None,
-            cover_url=static(row.cover_path) if row.cover_path else None,
+            cover_url=cover_url,
+            cover_credit=_cover_credits.get(urlsplit(cover_url).hostname) if cover_url else None,
         )
 
 

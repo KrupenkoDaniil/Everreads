@@ -5,7 +5,13 @@
 {% block scripts %}<script defer src="{% static 'site/catalog.js' %}"></script>{% endblock %}
 
 {% block content %}
-  <section class="hero"><div class="wrap hero-inner"><h1>Каталог книг</h1></div></section>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>Каталог книг</h1>
+      </div>
+    </div>
+  </section>
   {% url 'catalog:index' as catalog_url %}
   <form class="wrap layout" action="{{ catalog_url }}" method="get" aria-label="Фильтры каталога">
     {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
@@ -31,6 +37,7 @@
         <details class="facet isbn-facet" {% if catalog_filter.isbn.value or catalog_filter.isbn.errors %}open{% endif %}>
           <summary>ISBN</summary>
           {{ catalog_filter.isbn.as_field_group }}
+          <p class="isbn-request-link"><a class="link" href="{% url 'catalog:isbn_request' %}">Запросить добавление по ISBN</a></p>
         </details>
       </details>
     </aside>

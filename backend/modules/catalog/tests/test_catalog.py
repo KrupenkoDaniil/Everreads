@@ -345,13 +345,15 @@ class CatalogViewTests(TestCase):
         book = EditionModel.objects.create(
             title="Пикник на обочине",
             isbn="9785171000033",
-            cover_path="catalog/covers/roadside-picnic.png",
+            cover_path="https://covers.example.test/roadside-picnic.png",
         )
         first = AuthorModel.objects.create(name="Аркадий Стругацкий")
         second = AuthorModel.objects.create(name="Борис Стругацкий")
         book.authors.add(first, second)
-        incomplete = EditionModel.objects.create(title="Другая книга", isbn="9785171000064")
-        cover_src = 'src="/static/catalog/covers/roadside-picnic.png"'
+        incomplete = EditionModel.objects.create(
+            title="Другая книга", isbn="9785171000064", cover_path="catalog/covers/old.png"
+        )
+        cover_src = 'src="https://covers.example.test/roadside-picnic.png"'
 
         catalog = self.client.get(reverse("catalog:index"))
         self.assertTemplateUsed(catalog, "catalog/_cover.html")

@@ -1,0 +1,425 @@
+{
+  "cover_note": "Ссылки Standard Ebooks и Wikimedia Commons ведут на иллюстрации к произведению. Для «Героя нашего времени» и «Казаков» указаны обложки издательства.",
+  "editions": [
+    {
+      "isbn": "9780520346581",
+      "title": "Евгений Онегин",
+      "authors": [
+        "Александр Пушкин"
+      ],
+      "first_publication_year": 1833,
+      "edition_title": "Eugene Onegin",
+      "publisher": "University of California Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман в стихах"
+      ],
+      "annotation": "Провинциальная девушка Татьяна влюбляется в петербургского дворянина Онегина. Время меняет их роли, а одна дуэль навсегда меняет судьбы обоих.",
+      "metadata_url": "https://doi.org/10.1525/9780520346581",
+      "illustration_source": "https://standardebooks.org/ebooks/alexander-pushkin/eugene-onegin/henry-spalding",
+      "cover_url": "https://standardebooks.org/images/covers/alexander-pushkin_eugene-onegin_henry-spalding/03a046dbf7e34a987a363b00d768378820272775/cover.jpg"
+    },
+    {
+      "isbn": "9798238230580",
+      "title": "Пиковая дама",
+      "authors": [
+        "Александр Пушкин"
+      ],
+      "first_publication_year": 1834,
+      "edition_title": "The Queen of Spades",
+      "publisher": "Project Gutenberg",
+      "publication_year": 2007,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Повесть"
+      ],
+      "annotation": "Германн пытается узнать у старой графини тайну трёх выигрышных карт. Желание разбогатеть становится для него навязчивой идеей.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/23058",
+      "illustration_source": "https://commons.wikimedia.org/wiki/File:Queen_of_spades_by_A.B.Benois_(1911)_01.jpg",
+      "cover_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Queen_of_spades_by_A.B.Benois_%281911%29_01.jpg"
+    },
+    {
+      "isbn": "9780141934747",
+      "title": "Герой нашего времени",
+      "authors": [
+        "Михаил Лермонтов"
+      ],
+      "first_publication_year": 1840,
+      "edition_title": "A Hero of Our Time",
+      "publisher": "Penguin",
+      "publication_year": 2001,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Психологический роман"
+      ],
+      "annotation": "История офицера Печорина складывается из воспоминаний его попутчиков и страниц его собственного журнала. Действие происходит на Кавказе.",
+      "metadata_url": "https://www.penguin.co.uk/books/35372/a-hero-of-our-time-by-lermontov-mikhail/9780141934747",
+      "illustration_source": "https://www.penguin.co.uk/books/35372/a-hero-of-our-time-by-lermontov-mikhail/9780141934747",
+      "cover_url": "https://cdn.penguin.co.uk/dam-assets/books/9780141934747/9780141934747-jacket-large.jpg"
+    },
+    {
+      "isbn": "9781784601706",
+      "title": "Ревизор",
+      "authors": [
+        "Николай Гоголь"
+      ],
+      "first_publication_year": 1836,
+      "edition_title": "The Government Inspector",
+      "publisher": "Nick Hern Books",
+      "publication_year": null,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Драматургия"
+      ],
+      "annotation": "Чиновники уездного города принимают случайного проезжего за столичного ревизора и наперебой стараются заслужить его расположение.",
+      "metadata_url": "https://doi.org/10.5040/9781784601706",
+      "illustration_source": "https://standardebooks.org/ebooks/nikolai-gogol/the-inspector-general/thomas-seltzer",
+      "cover_url": "https://standardebooks.org/images/covers/nikolai-gogol_the-inspector-general_thomas-seltzer/054b82aedc1e0c440479b9966da06bb5ba79db88/cover.jpg"
+    },
+    {
+      "isbn": "9798238010816",
+      "title": "Мёртвые души",
+      "authors": [
+        "Николай Гоголь"
+      ],
+      "first_publication_year": 1842,
+      "edition_title": "Dead Souls",
+      "publisher": "Project Gutenberg",
+      "publication_year": 1997,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Сатира"
+      ],
+      "annotation": "Чичиков ездит по поместьям и предлагает помещикам купить крепостных, умерших со времени последней переписи. За необычной сделкой скрывается расчётливый план.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/1081",
+      "illustration_source": "https://standardebooks.org/ebooks/nikolai-gogol/dead-souls/c-j-hogarth",
+      "cover_url": "https://standardebooks.org/images/covers/nikolai-gogol_dead-souls_c-j-hogarth/9512c9dfa54b72bb54f3c78424ae3f10472321a7/cover.jpg"
+    },
+    {
+      "isbn": "9798238479354",
+      "title": "Отцы и дети",
+      "authors": [
+        "Иван Тургенев"
+      ],
+      "first_publication_year": 1862,
+      "edition_title": "Fathers and Sons",
+      "publisher": "Project Gutenberg",
+      "publication_year": 2015,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Аркадий Кирсанов приезжает в родовое имение с нигилистом Базаровым. Споры в доме Кирсановых и знакомство с Анной Одинцовой испытывают убеждения Базарова.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/47935",
+      "illustration_source": "https://standardebooks.org/ebooks/ivan-turgenev/fathers-and-children/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/ivan-turgenev_fathers-and-children_constance-garnett/7d7bbe687decba7f9fe7bd1e5b67b9cc1aed0747/cover.jpg"
+    },
+    {
+      "isbn": "9798238023021",
+      "title": "Бедные люди",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1846,
+      "edition_title": "Poor Folk",
+      "publisher": "Project Gutenberg",
+      "publication_year": 2000,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Бедный чиновник Макар Девушкин и Варенька Добросёлова пишут друг другу. В письмах они рассказывают о нужде, делятся надеждами и пытаются поддержать друг друга.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/2302",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/poor-folk/c-j-hogarth",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_poor-folk_c-j-hogarth/7cefcd0d6505ac9683631a212246507104e5c56f/cover.jpg"
+    },
+    {
+      "isbn": "9780191921681",
+      "title": "Записки из Мёртвого дома",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1860,
+      "edition_title": "Memoirs from the House of the Dead",
+      "publisher": "Oxford University Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Повесть"
+      ],
+      "annotation": "Бывший каторжник вспоминает жизнь в сибирском остроге, повседневный уклад тюрьмы и судьбы людей, с которыми отбывал наказание.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780199540518.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-house-of-the-dead/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_the-house-of-the-dead_constance-garnett/53d76d4daec7daa7e47333d3367f50a5a18dfbbf/cover.jpg"
+    },
+    {
+      "isbn": "9798238006000",
+      "title": "Записки из подполья",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1864,
+      "edition_title": "Notes from the Underground",
+      "publisher": "Project Gutenberg",
+      "publication_year": 1996,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Повесть"
+      ],
+      "annotation": "Отставной петербургский чиновник спорит с идеей, что человеческими поступками можно управлять с помощью разума, и вспоминает собственные унижения.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/600",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/notes-from-underground/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_notes-from-underground_constance-garnett/3ca4ec50764ebf6c08a96ffde8db01c4aaf66515/cover.jpg"
+    },
+    {
+      "isbn": "9780191919923",
+      "title": "Преступление и наказание",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1866,
+      "edition_title": "Crime and Punishment",
+      "publisher": "Oxford University Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Психологический роман"
+      ],
+      "annotation": "Бывший студент Родион Раскольников совершает убийство, чтобы испытать свою теорию. Встреча с Соней и разговоры со следователем заставляют его переосмыслить поступок.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780198709718.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/crime-and-punishment/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_crime-and-punishment_constance-garnett/79f3212ab29250fa73d7e66149549c9d736466df/cover.jpg"
+    },
+    {
+      "isbn": "9798238021973",
+      "title": "Игрок",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1866,
+      "edition_title": "The Gambler",
+      "publisher": "Project Gutenberg",
+      "publication_year": 2000,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Домашний учитель Алексей Иванович оказывается в курортном городе, где надежда на любовь и желание выиграть за рулеткой постепенно подчиняют себе его жизнь.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/2197",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-gambler/c-j-hogarth",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_the-gambler_c-j-hogarth/a06ed235356f9f40146c7a4fe8b1d997c0aa9810/cover.jpg"
+    },
+    {
+      "isbn": "9780191920653",
+      "title": "Идиот",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1868,
+      "edition_title": "The Idiot",
+      "publisher": "Oxford University Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Психологический роман"
+      ],
+      "annotation": "Князь Мышкин возвращается в Россию и знакомится с Настасьей Филипповной и Рогожиным. Его доверие и сострадание сталкиваются с соперничеством и расчётом.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780199536399.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-idiot/eva-m-martin",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_the-idiot_eva-m-martin/104c5d4a88500d3dcdb306a041f7021af86cea67/cover.jpg"
+    },
+    {
+      "isbn": "9780191921674",
+      "title": "Бесы",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1871,
+      "edition_title": "Devils",
+      "publisher": "Oxford University Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "В губернском городе тайный кружок во главе с Петром Верховенским вовлекает его участников в интриги, которые заканчиваются насилием.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780199540495.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/demons/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_demons_constance-garnett/e0a083e2753883ab02da83efd82d671e57cc24e8/cover.jpg"
+    },
+    {
+      "isbn": "9798238280547",
+      "title": "Братья Карамазовы",
+      "authors": [
+        "Фёдор Достоевский"
+      ],
+      "first_publication_year": 1879,
+      "edition_title": "The Brothers Karamazov",
+      "publisher": "Project Gutenberg",
+      "publication_year": 2009,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Убийство Фёдора Карамазова превращает семейную вражду в уголовное дело. Судьбы Дмитрия, Ивана и Алёши раскрываются через их разные взгляды на веру и ответственность.",
+      "metadata_url": "https://www.gutenberg.org/ebooks/28054",
+      "illustration_source": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/fyodor-dostoevsky_the-brothers-karamazov_constance-garnett/780fd307fad5956e4585a8dcb7b43d2279c4a5d0/cover.jpg"
+    },
+    {
+      "isbn": "9780307757173",
+      "title": "Казаки",
+      "authors": [
+        "Лев Толстой"
+      ],
+      "first_publication_year": 1863,
+      "edition_title": "The Cossacks",
+      "publisher": "Modern Library",
+      "publication_year": 2010,
+      "language": "Английский",
+      "page_count": 192,
+      "genres": [
+        "Русская классика",
+        "Повесть"
+      ],
+      "annotation": "Молодой дворянин Оленин уезжает на Кавказ. Жизнь в казачьей станице и любовь к Марьяне заставляют его по-новому взглянуть на привычки и ценности московского общества.",
+      "metadata_url": "https://www.penguin.com.au/books/the-cossacks-9780307757173",
+      "illustration_source": "https://www.penguin.com.au/books/the-cossacks-9780307757173",
+      "cover_url": "https://cdn2.penguin.com.au/covers/400/9780307757173.jpg"
+    },
+    {
+      "isbn": "9780191920356",
+      "title": "Война и мир",
+      "authors": [
+        "Лев Толстой"
+      ],
+      "first_publication_year": 1865,
+      "edition_title": "War and Peace",
+      "publisher": "Oxford University Press",
+      "publication_year": 2010,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Исторический роман"
+      ],
+      "annotation": "Жизни Ростовых, Болконских и Пьера Безухова переплетаются на фоне войн с Наполеоном. Семейные истории проходят через Аустерлиц, Бородино и пожар Москвы.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780199232765.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude",
+      "cover_url": "https://standardebooks.org/images/covers/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude/aa13b9bf94f89e35da9cce5b478b68c9804c31a8/cover.jpg"
+    },
+    {
+      "isbn": "9780191920080",
+      "title": "Анна Каренина",
+      "authors": [
+        "Лев Толстой"
+      ],
+      "first_publication_year": 1875,
+      "edition_title": "Anna Karenina",
+      "publisher": "Oxford University Press",
+      "publication_year": 2016,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Связь Анны с Вронским разрушает её привычную жизнь. Параллельно Константин Левин ищет смысл в работе, семье и вере.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780198748847.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/leo-tolstoy/anna-karenina/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/leo-tolstoy_anna-karenina_constance-garnett/9e787a2783c64ef44fd342db9f186c1f4b8b5112/cover.jpg"
+    },
+    {
+      "isbn": "9780191923203",
+      "title": "Воскресение",
+      "authors": [
+        "Лев Толстой"
+      ],
+      "first_publication_year": 1899,
+      "edition_title": "Resurrection",
+      "publisher": "Oxford University Press",
+      "publication_year": 2020,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Роман"
+      ],
+      "annotation": "Присяжный Нехлюдов узнаёт в обвиняемой Катюшу Маслову, которую когда-то оставил. Он пытается добиться пересмотра приговора и исправить причинённый ей вред.",
+      "metadata_url": "https://doi.org/10.1093/owc/9780199555765.001.0001",
+      "illustration_source": "https://standardebooks.org/ebooks/leo-tolstoy/resurrection/louise-maude",
+      "cover_url": "https://standardebooks.org/images/covers/leo-tolstoy_resurrection_louise-maude/0df8a4ca77d463da11bcbfe8b65c3270cb7601d5/cover.jpg"
+    },
+    {
+      "isbn": "9781636701271",
+      "title": "Чайка",
+      "authors": [
+        "Антон Чехов"
+      ],
+      "first_publication_year": 1896,
+      "edition_title": "The Seagull",
+      "publisher": "Theatre Communications Group",
+      "publication_year": null,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Драматургия"
+      ],
+      "annotation": "В загородной усадьбе молодой автор Треплев ставит пьесу с Ниной в главной роли. Их мечты о сцене и любви переплетаются с отношениями актрисы Аркадиной и писателя Тригорина.",
+      "metadata_url": "https://doi.org/10.5040/9781636701271",
+      "illustration_source": "https://standardebooks.org/ebooks/anton-chekhov/the-seagull/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/anton-chekhov_the-seagull_constance-garnett/035444c0d160dbb1fe92ea0b43d0cafe59fd1e62/cover.jpg"
+    },
+    {
+      "isbn": "9781350013490",
+      "title": "Дядя Ваня",
+      "authors": [
+        "Антон Чехов"
+      ],
+      "first_publication_year": 1897,
+      "edition_title": "Uncle Vanya",
+      "publisher": "Bloomsbury Publishing Plc",
+      "publication_year": null,
+      "language": "Английский",
+      "page_count": null,
+      "genres": [
+        "Русская классика",
+        "Драматургия"
+      ],
+      "annotation": "Приезд профессора с молодой женой меняет жизнь в поместье. Войницкий и Соня вынуждены пересмотреть, ради кого они столько лет работали.",
+      "metadata_url": "https://doi.org/10.5040/9781350013490",
+      "illustration_source": "https://standardebooks.org/ebooks/anton-chekhov/uncle-vanya/constance-garnett",
+      "cover_url": "https://standardebooks.org/images/covers/anton-chekhov_uncle-vanya_constance-garnett/f411ed2958d39eefad8e215f4d599884d89a6fc2/cover.jpg"
+    }
+  ]
+}

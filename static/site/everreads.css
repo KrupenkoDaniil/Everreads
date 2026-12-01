@@ -84,6 +84,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .hero { background: #f3eed9; border-bottom: 1px solid var(--line); }
 .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 116px; padding-block: 8px; }
 .hero-inner h1 { font-size: clamp(27px, 4.4vw, 58px); }
+.isbn-request-link { margin-top: 8px; }
 .hero-inner::after { content: ""; flex: 0 0 min(38%, 330px); height: 100px; background: url("forest-book-transparent.png") right center / contain no-repeat; opacity: .43; mix-blend-mode: multiply; }
 .layout { display: grid; grid-template-columns: clamp(192px, 18vw, 244px) minmax(0, 1fr); gap: clamp(22px, 3vw, 50px); padding-block: 32px 60px; }
 .catalog-sidebar { border-inline-end: 1px solid var(--line); padding-inline-end: 20px; }

@@ -25,9 +25,15 @@ def _has_non_blank_text(field: str):
 class Author(models.Model):
     name = models.TextField()
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class Genre(models.Model):
     name = models.TextField(unique=True)
+
+    def __str__(self) -> str:
+        return self.name
 
 
 class Edition(models.Model):
@@ -47,3 +53,27 @@ class Edition(models.Model):
             models.CheckConstraint(condition=_has_non_blank_text("title"), name="catalog_edition_title_not_blank"),
             models.CheckConstraint(condition=_has_non_blank_text("isbn"), name="catalog_edition_isbn_not_blank"),
         ]
+
+
+class IsbnRequest(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Принят"
+        REVIEW = "review", "Передан администратору"
+        ADDED = "added", "Добавлено"
+        REJECTED = "rejected", "Отклонён"
+
+    isbn = models.CharField(max_length=13)
+    requester_id = models.PositiveBigIntegerField()
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=12, choices=Status, default=Status.PENDING)
+    edition = models.ForeignKey(Edition, on_delete=models.SET_NULL, null=True, blank=True)
+    rejection_reason = models.TextField(blank=True)
+
+
+class IsbnRequestAttempt(models.Model):
+    request = models.ForeignKey(IsbnRequest, on_delete=models.CASCADE, related_name="attempts")
+    source = models.CharField(max_length=32)
+    checked_at = models.DateTimeField()
+    outcome = models.CharField(max_length=16)
+    http_status = models.PositiveSmallIntegerField(null=True, blank=True)
+    detail = models.TextField()
