@@ -1,4 +1,4 @@
-{% load static %}
+{% load static basket_tags %}
 <!doctype html>
 <html lang="ru" data-everreads-theme="forest-edition">
   <head>
@@ -43,8 +43,12 @@
         {% endif %}
       </form>
       <div class="account">
-        <a class="basket{% if request.resolver_match.app_name == 'basket' %} active{% endif %}" href="{% url 'basket:index' %}" {% if request.resolver_match.view_name == 'basket:index' %}aria-current="page"{% endif %}>
+        {% basket_item_count as basket_count %}
+        <a class="basket{% if request.resolver_match.app_name == 'basket' %} active{% endif %}" href="{% url 'basket:index' %}"
+          aria-label="Корзина{% if basket_count is not None %}, позиций: {{ basket_count }}{% endif %}"
+          {% if request.resolver_match.view_name == 'basket:index' %}aria-current="page"{% endif %}>
           <img src="{% static 'site/shopping-basket.svg' %}" alt=""><span>Корзина</span>
+          {% if basket_count is not None %}<span class="basket-count" aria-hidden="true">{{ basket_count }}</span>{% endif %}
         </a>
         {% if user.is_authenticated %}
           <details class="profile">

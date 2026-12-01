@@ -49,6 +49,11 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .account form { margin: 0; }
 .basket { gap: 6px; min-height: 44px; }
 .basket img { width: 18px; }
+.basket-count {
+  display: inline-grid; place-items: center; min-width: 22px; min-height: 22px; padding: 0 5px;
+  border-radius: 999px; background: var(--key); color: var(--card-bg); font-size: 12px;
+  font-weight: 700; font-variant-numeric: tabular-nums;
+}
 .login { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; padding: 6px 16px; border: 1px solid #a8ac97; border-radius: 24px; }
 .profile { position: relative; }
 .profile-avatar {
@@ -137,13 +142,16 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .byline { margin: 0 14px; font-size: 14px; overflow-wrap: anywhere; }
 .card-year { margin: 3px 14px 11px; font-size: 13px; }
 .card-actions { display: grid; gap: 8px; margin: auto 14px 14px; padding-top: 8px; border-top: 1px solid var(--line); }
-.purchase-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.purchase-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
 .card-score { font-size: 13px; }
-.card-actions button { min-height: 40px; padding: 6px 14px; border-radius: 6px; font-size: 14px; font-weight: 650; }
-.buy { background: var(--soft); border: 1px solid var(--line); color: var(--key); }
+.card-actions button, .card-actions a.buy { min-height: 40px; padding: 6px 14px; border-radius: 6px; font-size: 14px; font-weight: 650; }
+.buy { display: inline-flex; align-items: center; background: var(--soft); border: 1px solid var(--line); color: var(--key); }
+.buy:hover { border-color: var(--key); }
 .card-actions button:disabled, .actions button:disabled { opacity: .68; }
 .catalog-empty { padding: clamp(16px, 3vw, 28px); background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; }
 .catalog-empty p { color: var(--quiet); margin-top: 5px; }
+.catalog-status { margin-bottom: 12px; }
+.catalog-status[role="alert"] { color: var(--error); }
 .catalog-unavailable { max-width: 720px; padding-block: clamp(30px, 7vw, 78px); }
 .catalog-unavailable h1 { margin-bottom: 18px; font-size: clamp(27px, 4.4vw, 46px); }
 
@@ -155,7 +163,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .info .author { font-size: 19px; }
 .info .stats { margin-top: 8px; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 26px; }
-.basket-state { display: inline-flex; align-items: center; background: var(--soft); color: var(--key); }
+.basket-state { display: inline-flex; align-items: center; border-color: var(--key); background: var(--key); color: var(--card-bg); }
+.basket-state:hover { border-color: #314438; background: #314438; color: var(--card-bg); }
 .info [role="alert"], .basket-page [role="alert"] { color: var(--error); }
 .info section { border-top: 1px solid var(--line); padding-block: 19px; }
 .info section h2 { margin-bottom: 11px; font-size: 23px; }
@@ -228,7 +237,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   .basket-item .plate { grid-row: span 2; }
   .basket-item form { grid-column: 2; }
   .card h3, .byline, .card-year, .card-actions { margin-inline: 8px; }
-  .card-actions button { padding-inline: 7px; }
+  .card-actions button, .card-actions a.buy { padding-inline: 7px; }
   .purchase-row { gap: 3px; }
   .sort-controls { width: 100%; column-gap: 8px; }
   .sort-field { column-gap: 8px; }

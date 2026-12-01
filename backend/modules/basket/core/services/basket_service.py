@@ -11,7 +11,7 @@ class BasketService:
         self.catalog = catalog
 
     def get_items(self, account_id: AccountId) -> list[tuple[Edition, str]]:
-        edition_ids = self.repository.list_edition_ids(account_id)
+        edition_ids = self.list_edition_ids(account_id)
         if not edition_ids:
             return []
 
@@ -25,6 +25,9 @@ class BasketService:
                 names = ", ".join(author_names[author_id] for author_id in edition.author_ids if author_id in author_names)
                 items.append((edition, names))
         return items
+
+    def list_edition_ids(self, account_id: AccountId) -> tuple[EditionId, ...]:
+        return self.repository.list_edition_ids(account_id)
 
     def contains(self, account_id: AccountId, edition_id: EditionId) -> bool:
         return self.repository.contains(account_id, edition_id)

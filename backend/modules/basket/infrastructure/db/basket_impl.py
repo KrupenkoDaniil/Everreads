@@ -5,6 +5,9 @@ from ...models import BasketItem
 
 
 class DjangoBasketRepository:
+    def count(self, account_id: AccountId) -> int:
+        return BasketItem.objects.filter(account_id=account_id).count()
+
     def list_edition_ids(self, account_id: AccountId) -> tuple[EditionId, ...]:
         ids = BasketItem.objects.filter(account_id=account_id).order_by("-pk").values_list("edition_id", flat=True)
         return tuple(EditionId(edition_id) for edition_id in ids)

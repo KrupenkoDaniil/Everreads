@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.db import OperationalError
 from django.test import Client, TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from modules.catalog.models import Author, Edition
 
@@ -46,6 +47,7 @@ class BasketTests(TestCase):
         new_session = Client()
         new_session.force_login(self.reader)
         page = new_session.get(self.index)
+        self.assertContains(page, '<span class="basket-count" aria-hidden="true">2</span>', html=True)
         self.assertContains(page, "Александр Пушкин")
         self.assertContains(page, 'src="https://covers.example.test/onegin.jpg"')
         self.assertContains(page, f'href="{self.detail}"')
@@ -68,7 +70,9 @@ class BasketTests(TestCase):
         response = client.post(self.login, {**login, "password": self.password}, follow=True)
         self.assertRedirects(response, self.detail)
         self.assertTrue(BasketItem.objects.filter(account=self.reader, edition=self.edition).exists())
-        self.assertContains(response, "Книга в корзине.")
+        self.assertNotContains(response, "Книга в корзине.")
+        self.assertContains(response, 'class="secondary basket-state"')
+        self.assertContains(response, '<span class="basket-count" aria-hidden="true">1</span>', html=True)
 
     def test_login_redirect_and_get_cannot_create_a_basket_item_by_themselves(self):
         target = reverse("basket:index", query={"add": self.edition.pk})
@@ -78,6 +82,33 @@ class BasketTests(TestCase):
         self.assertRedirects(response, target)
         self.assertEqual(self.client.get(self.add).status_code, 405)
         self.assertFalse(BasketItem.objects.exists())
+
+    def test_catalog_buy_adds_selected_edition_and_preserves_search_and_filters(self):
+        self.client.force_login(self.reader)
+        target = reverse("catalog:index", query={"q": "Онегин", "isbn": self.edition.isbn, "sort": "yearDesc"})
+        catalog_query = urlsplit(target).query
+        catalog = self.client.get(target)
+        self.assertContains(catalog, f'action="{self.add}"')
+        self.assertContains(catalog, '<span class="basket-count" aria-hidden="true">0</span>', html=True)
+        self.assertContains(catalog, f'name="catalog_query" value="{escape(catalog_query)}"')
+
+        response = self.client.post(self.add, {"catalog_query": catalog_query}, follow=True)
+        self.assertRedirects(response, target)
+        self.assertNotContains(response, "Книга в корзине.")
+        self.assertContains(response, 'class="buy basket-state"')
+        self.assertContains(response, '<span class="basket-count" aria-hidden="true">1</span>', html=True)
+        self.assertNotContains(response, f'action="{self.add}"')
+        self.assertEqual(list(BasketItem.objects.values_list("edition_id", flat=True)), [self.edition.pk])
+
+    def test_guest_catalog_purchase_returns_to_results_after_login(self):
+        catalog_query = "isbn=" + self.edition.isbn
+        to_login = self.client.post(self.add, {"catalog_query": catalog_query})
+        next_url = parse_qs(urlsplit(to_login.url).query)["next"][0]
+        response = self.client.post(self.login, {
+            "username": self.reader.username, "password": self.password, "next": next_url,
+        })
+        self.assertRedirects(response, reverse("catalog:index", query={"isbn": self.edition.isbn}))
+        self.assertTrue(BasketItem.objects.filter(account=self.reader, edition=self.edition).exists())
 
     def test_only_owner_sees_and_removes_their_items(self):
         BasketItem.objects.create(account=self.reader, edition=self.edition)
@@ -94,7 +125,9 @@ class BasketTests(TestCase):
         self.assertRedirects(self.client.post(self.remove), self.index)
         self.assertRedirects(self.client.post(self.remove), self.index)
         self.assertEqual(list(BasketItem.objects.values_list("pk", flat=True)), [other_item.pk])
-        self.assertContains(self.client.get(self.index), "Корзина пуста.")
+        empty_basket = self.client.get(self.index)
+        self.assertContains(empty_basket, "Корзина пуста.")
+        self.assertContains(empty_basket, '<span class="basket-count" aria-hidden="true">0</span>', html=True)
         self.assertContains(self.client.get(self.detail), "Добавить в корзину")
 
     def test_missing_edition_returns_404(self):

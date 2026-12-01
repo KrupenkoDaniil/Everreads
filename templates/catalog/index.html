@@ -13,33 +13,35 @@
     </div>
   </section>
   {% url 'catalog:index' as catalog_url %}
-  <form class="wrap layout" action="{{ catalog_url }}" method="get" aria-label="Фильтры каталога">
-    {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+  <div class="wrap layout">
     <aside class="catalog-sidebar">
-      <details class="filters-panel" data-errors="{% if catalog_filter.errors %}true{% else %}false{% endif %}" open>
-        <summary>Фильтры{% if has_filters %} <small>применены</small>{% endif %}</summary>
-        <div class="filters-heading">
-          <h2>Фильтры</h2>
-          <a class="link filter-reset" href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None genre=None language=None %}" aria-label="Сбросить фильтры">Сбросить</a>
-        </div>
-        {% include "catalog/_choice_filter.html" with field=catalog_filter.genre initially_open=True %}
-        {% include "catalog/_choice_filter.html" with field=catalog_filter.author %}
-        <details class="facet" {% if catalog_filter.from.value or catalog_filter.to.value or catalog_filter.from.errors or catalog_filter.to.errors %}open{% endif %}>
-          <summary>Год издания</summary>
-          <fieldset class="year-options">
-            <legend class="visually-hidden">Диапазон годов издания</legend>
-            <div>{{ catalog_filter.from.as_field_group }}</div>
-            <div>{{ catalog_filter.to.as_field_group }}</div>
-          </fieldset>
+      <form id="catalog-filters" action="{{ catalog_url }}" method="get" aria-label="Фильтры каталога">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        <details class="filters-panel" data-errors="{% if catalog_filter.errors %}true{% else %}false{% endif %}" open>
+          <summary>Фильтры{% if has_filters %} <small>применены</small>{% endif %}</summary>
+          <div class="filters-heading">
+            <h2>Фильтры</h2>
+            <a class="link filter-reset" href="{{ catalog_url }}{% querystring from=None to=None author=None isbn=None publisher=None genre=None language=None %}" aria-label="Сбросить фильтры">Сбросить</a>
+          </div>
+          {% include "catalog/_choice_filter.html" with field=catalog_filter.genre initially_open=True %}
+          {% include "catalog/_choice_filter.html" with field=catalog_filter.author %}
+          <details class="facet" {% if catalog_filter.from.value or catalog_filter.to.value or catalog_filter.from.errors or catalog_filter.to.errors %}open{% endif %}>
+            <summary>Год издания</summary>
+            <fieldset class="year-options">
+              <legend class="visually-hidden">Диапазон годов издания</legend>
+              <div>{{ catalog_filter.from.as_field_group }}</div>
+              <div>{{ catalog_filter.to.as_field_group }}</div>
+            </fieldset>
+          </details>
+          {% include "catalog/_choice_filter.html" with field=catalog_filter.language %}
+          {% include "catalog/_choice_filter.html" with field=catalog_filter.publisher %}
+          <details class="facet isbn-facet" {% if catalog_filter.isbn.value or catalog_filter.isbn.errors %}open{% endif %}>
+            <summary>ISBN</summary>
+            {{ catalog_filter.isbn.as_field_group }}
+            <p class="isbn-request-link"><a class="link" href="{% url 'catalog:isbn_request' %}">Запросить добавление по ISBN</a></p>
+          </details>
         </details>
-        {% include "catalog/_choice_filter.html" with field=catalog_filter.language %}
-        {% include "catalog/_choice_filter.html" with field=catalog_filter.publisher %}
-        <details class="facet isbn-facet" {% if catalog_filter.isbn.value or catalog_filter.isbn.errors %}open{% endif %}>
-          <summary>ISBN</summary>
-          {{ catalog_filter.isbn.as_field_group }}
-          <p class="isbn-request-link"><a class="link" href="{% url 'catalog:isbn_request' %}">Запросить добавление по ISBN</a></p>
-        </details>
-      </details>
+      </form>
     </aside>
     <section class="results" aria-labelledby="results-heading">
       <div class="toolbar">
@@ -50,9 +52,13 @@
             {{ catalog_filter.sort }}
             {{ catalog_filter.sort.errors }}
           </div>
-          <button class="apply-filters" type="submit">Применить</button>
+          <button class="apply-filters" type="submit" form="catalog-filters">Применить</button>
         </div>
       </div>
+      {% for message in messages %}
+        <p class="catalog-status" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+      {% endfor %}
+      {% if basket_unavailable %}<p class="catalog-status" role="alert">Не удалось проверить состояние корзины.</p>{% endif %}
       {% if catalog_filter.errors %}
         <p class="catalog-empty">Исправьте параметры каталога, чтобы увидеть издания.</p>
       {% elif editions %}
@@ -66,7 +72,18 @@
               {% if author_names %}<p class="edition-authors byline">{{ author_names }}</p>{% endif %}
               {% if edition.publication_year is not None %}<p class="card-year">{{ edition.publication_year }}</p>{% endif %}
               <div class="card-actions">
-                <div class="purchase-row"><span class="card-score">Нет оценок</span><button class="buy" type="button" disabled>Купить</button></div>
+                <div class="purchase-row">
+                  <span class="card-score">Нет оценок</span>
+                  {% if edition.edition_id in basket_edition_ids %}
+                    <a class="buy basket-state" href="{% url 'basket:index' %}" aria-label="В корзине: {{ edition.title }}">В корзине</a>
+                  {% else %}
+                    <form method="post" action="{% url 'basket:add' edition_id=edition.edition_id %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
+                      <button class="buy" type="submit" aria-label="Купить «{{ edition.title }}»">Купить</button>
+                    </form>
+                  {% endif %}
+                </div>
                 <button class="add" type="button" disabled>Добавить</button>
               </div>
             </article>
@@ -80,5 +97,5 @@
         </div>
       {% endif %}
     </section>
-  </form>
+  </div>
 {% endblock %}

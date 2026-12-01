@@ -17,7 +17,7 @@ from modules.catalog.infrastructure.integrations.google_books import GoogleBooks
 catalog_service = CatalogService(DjangoEditionRepository(), DjangoAuthorRepository())
 basket_service = BasketService(DjangoBasketRepository(), catalog_service)
 basket_view = BasketView(basket_service)
-catalog_view = CatalogView(catalog_service, basket_service.contains)
+catalog_view = CatalogView(catalog_service, basket_service.contains, basket_service.list_edition_ids)
 account_login_view = AccountLoginView.as_view(after_login=basket_view.resume_after_login)
 
 # Connect the ISBN request view to its service and repository adapters.

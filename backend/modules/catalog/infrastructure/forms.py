@@ -57,6 +57,7 @@ class CatalogFilterForm(forms.Form):
         self.fields["sort"] = forms.TypedChoiceField(
             label="Сортировка",
             label_suffix="",
+            widget=forms.Select(attrs={"form": "catalog-filters"}),
             choices=[
                 (CatalogSort.TITLE_ASC, "Название А–Я"),
                 (CatalogSort.TITLE_DESC, "Название Я–А"),

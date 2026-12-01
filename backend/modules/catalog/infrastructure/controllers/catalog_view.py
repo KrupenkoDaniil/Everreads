@@ -13,9 +13,15 @@ from ..forms import CatalogFilterForm
 
 
 class CatalogView:
-    def __init__(self, service: CatalogService, basket_contains: Callable[[AccountId, EditionId], bool]) -> None:
+    def __init__(
+        self,
+        service: CatalogService,
+        basket_contains: Callable[[AccountId, EditionId], bool],
+        basket_edition_ids: Callable[[AccountId], tuple[EditionId, ...]],
+    ) -> None:
         self.service = service
         self.basket_contains = basket_contains
+        self.basket_edition_ids = basket_edition_ids
 
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
@@ -54,10 +60,16 @@ class CatalogView:
                 for edition in editions
             ],
             "query": query,
+            "basket_edition_ids": set(),
             "catalog_filter": catalog_filter,
             "active_filters": active_filters,
             "has_filters": any(field != "sort" for field in catalog_filter.changed_data),
         }
+        if editions and request.user.is_authenticated:
+            try:
+                context["basket_edition_ids"] = set(self.basket_edition_ids(AccountId(request.user.pk)))
+            except DatabaseError:
+                context["basket_unavailable"] = True
         return render(request, "catalog/index.html", context)
 
     def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:
