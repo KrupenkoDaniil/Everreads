@@ -1,6 +1,6 @@
 from django.urls import URLPattern, path
 
-from .views import CatalogController
+from .catalog_view import CatalogController
 
 app_name = "catalog"
 

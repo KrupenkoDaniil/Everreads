@@ -96,6 +96,7 @@ AUTHENTICATION_BACKENDS = ['modules.accounts.infrastructure.authentication.Accou
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'catalog:index'
 LOGOUT_REDIRECT_URL = 'catalog:index'
+PASSWORD_RESET_TIMEOUT = 24 * 60 * 60
 
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

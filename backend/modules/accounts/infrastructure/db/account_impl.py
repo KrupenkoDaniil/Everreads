@@ -27,17 +27,17 @@ class DjangoAccountRepository:
     def find_for_sign_in(self, identifier: str) -> DjangoSignInCandidate | None:
         email = AccountModel.objects.normalize_email(identifier)
         try:
-            user = AccountModel.objects.get(Q(username=identifier) | Q(email__iexact=email))
+            user = AccountModel.objects.get(Q(username=identifier) | Q(email__iexact=email)) # find by username or email (case-insensitive)
         except (AccountModel.DoesNotExist, AccountModel.MultipleObjectsReturned):
             return None
         return DjangoSignInCandidate(user) # wrapper to extract account from "user"
 
 
 class DjangoRegistrationRepository:
-    @transaction.atomic
+    @transaction.atomic # ensure that the registration request is created and expired requests are cleaned up in a single transaction
     def add(self, registration: Registration, *, now: datetime) -> None:
-        RegistrationRequest.objects.filter(expires_at__lte=now).delete()
-        if RegistrationRequest.objects.filter(username=registration.username).exists():
+        RegistrationRequest.objects.filter(expires_at__lte=now).delete() # cleanup expired requests
+        if RegistrationRequest.objects.filter(username=registration.username).exists(): # request already exists
             raise RegistrationConflict("username")
         self._require_available_identifiers(registration, now=now)
         RegistrationRequest.objects.create(
@@ -61,7 +61,7 @@ class DjangoRegistrationRepository:
 
     @transaction.atomic
     def create_account(self, registration: Registration, *, now: datetime) -> bool:
-        deleted, _ = RegistrationRequest.objects.filter(
+        deleted, _ = RegistrationRequest.objects.filter( # delete the registration request if it exists and is not expired
             token_digest=registration.token_digest, expires_at__gt=now
         ).delete()
         if not deleted: # if link expired or already used
@@ -72,6 +72,7 @@ class DjangoRegistrationRepository:
         )
         return True
 
+    # check if username/email are already taken by existing accounts or pending registrations
     @staticmethod
     def _require_available_identifiers(registration: Registration, *, now: datetime) -> None:
         username, email = registration.username, registration.email

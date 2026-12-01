@@ -3,10 +3,17 @@ from datetime import UTC, datetime
 from hashlib import sha256
 from secrets import token_urlsafe
 
+from ..domain.account import AccountId
 from ..domain.registration import Registration
-from ..ports.account_repositories import AccountRepository, RegistrationRepository, SignInCandidate
+from ..ports.account_repositories import (
+    AccountRepository,
+    PasswordResetCandidate,
+    PasswordResetRepository,
+    RegistrationRepository,
+    SignInCandidate,
+)
 
-
+# Not a class for simplicity, but could be refactored into one if needed for dependency injection or state management.
 def sign_in[CandidateT: SignInCandidate](
     identifier: str,
     password: str,
@@ -64,3 +71,22 @@ class RegistrationCommands:
     @staticmethod
     def _digest(proof: str) -> str: # Change initial token to a digest for secure storage and comparison
         return sha256(proof.encode()).hexdigest()
+
+
+class PasswordResetEmailUnavailable(Exception):
+    pass
+
+
+def request_password_reset(
+    email: str,
+    *,
+    repository: PasswordResetRepository,
+    send_link: Callable[[str, AccountId, str], None],
+) -> None:
+    candidate = repository.find_for_password_reset(email)
+    if candidate is not None:
+        send_link(candidate.email, candidate.account_id, candidate.make_reset_proof())
+
+
+def reset_password(candidate: PasswordResetCandidate, proof: str, password: str) -> bool:
+    return candidate.can_reset_password(proof) and candidate.change_password(password)
