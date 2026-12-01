@@ -12,14 +12,14 @@ class RegistrationService:
         self.repository = repository
         self.hash_password = hash_password
 
-    def submit(
+    def submit_registration(
         self, username: str, email: str, password: str, *, send_confirmation: Callable[[str, str], None]
     ) -> None:
         proof = token_urlsafe(32) # generate a secure random token for email confirmation
         password_hash = self.hash_password(password)
         now = datetime.now(UTC)
         registration = Registration.submit(username, email, password_hash, self._digest(proof), now)
-        self.repository.add(registration, now=now)
+        self.repository.add_request(registration, now=now)
         try:
             send_confirmation(email, proof)
         except OSError:
@@ -27,11 +27,11 @@ class RegistrationService:
             raise
 
     def can_confirm(self, proof: str) -> bool:
-        registration = self.repository.find(self._digest(proof))
+        registration = self.repository.find_request(self._digest(proof))
         return registration is not None and registration.can_confirm(datetime.now(UTC))
 
     def confirm(self, proof: str) -> bool:
-        registration = self.repository.find(self._digest(proof))
+        registration = self.repository.find_request(self._digest(proof))
         now = datetime.now(UTC)
         return (
             registration is not None

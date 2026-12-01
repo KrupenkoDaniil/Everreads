@@ -25,7 +25,7 @@ class RegistrationView(FormView):
 
     def form_valid(self, form):
         try:
-            registration.submit(**form.cleaned_data, send_confirmation=self._send_confirmation)
+            registration.submit_registration(**form.cleaned_data, send_confirmation=self._send_confirmation)
         except RegistrationConflict as error:
             message = {
                 "username": "Этот логин уже занят. Выберите другой.",
