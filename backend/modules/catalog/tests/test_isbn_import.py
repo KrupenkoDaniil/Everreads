@@ -77,14 +77,23 @@ class IsbnRequestTests(TestCase):
 
     def test_administrator_can_create_edition_and_link_request(self):
         ticket = IsbnRequest.objects.create(isbn=ISBN, requester_id=self.reader.pk, status=IsbnRequest.Status.REVIEW)
-        author = Author.objects.create(name="Александр Пушкин")
-        genre = Genre.objects.create(name="Русская классика")
         self.client.force_login(self.administrator)
+        author_url = reverse("admin:catalog_author_add")
+        genre_url = reverse("admin:catalog_genre_add")
+        author_popup = self.client.post(author_url, {"name": "Александр Пушкин", "_to_field": "id", "_popup": "1"})
+        genre_popup = self.client.post(genre_url, {"name": "Русская классика", "_to_field": "id", "_popup": "1"})
+        self.assertTemplateUsed(author_popup, "admin/popup_response.html")
+        self.assertTemplateUsed(genre_popup, "admin/popup_response.html")
+        author = Author.objects.get(name="Александр Пушкин")
+        genre = Genre.objects.get(name="Русская классика")
+
         add_url = reverse("admin:catalog_edition_add")
         detail = self.client.get(reverse("admin:catalog_isbnrequest_change", args=[ticket.pk]))
         self.assertContains(detail, f"{add_url}?isbn={ISBN}")
         self.assertContains(detail, "Посмотреть в Google Книгах")
         form = self.client.get(f"{add_url}?isbn={ISBN}")
+        self.assertContains(form, f'href="{author_url}?_to_field=id&amp;_popup=1"')
+        self.assertContains(form, f'href="{genre_url}?_to_field=id&amp;_popup=1"')
         self.assertContains(form, f'<option value="{author.pk}">{author.name}</option>', html=True)
         self.assertContains(form, f'<option value="{genre.pk}">{genre.name}</option>', html=True)
         response = self.client.post(add_url, {

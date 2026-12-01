@@ -8,7 +8,21 @@ from django.utils.html import format_html
 from .infrastructure.db.catalog_impl import DjangoEditionRepository
 from .infrastructure.db.isbn_impl import DjangoIsbnRequestRepository
 from .infrastructure.integrations.google_books import google_books_url
-from .models import Edition, IsbnRequest, IsbnRequestAttempt
+from .models import Author, Edition, Genre, IsbnRequest, IsbnRequestAttempt
+
+
+@admin.register(Author)
+class AuthorAdmin(admin.ModelAdmin):
+    list_display = ("name",)
+    search_fields = ("name",)
+    ordering = ("name",)
+
+
+@admin.register(Genre)
+class GenreAdmin(admin.ModelAdmin):
+    list_display = ("name",)
+    search_fields = ("name",)
+    ordering = ("name",)
 
 
 @admin.register(Edition)
