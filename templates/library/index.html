@@ -1,8 +1,6 @@
 {% extends "base.html" %}
-{% load static %}
 
 {% block title %}Моя библиотека — Everreads{% endblock %}
-{% block scripts %}<script defer src="{% static 'site/library.js' %}"></script>{% endblock %}
 
 {% block content %}
   <section class="wrap library-page" aria-labelledby="library-title">
@@ -21,7 +19,7 @@
         {% for entry_id, edition in entries %}
           <li>
             <a class="link" href="{% url 'catalog:detail' edition_id=edition.edition_id %}">{{ edition.title }}</a>
-            <form method="post" action="{% url 'library:remove' entry_id=entry_id %}" data-confirm="Убрать «{{ edition.title }}» из библиотеки?">
+            <form method="post" action="{% url 'library:remove' entry_id=entry_id %}">
               {% csrf_token %}
               <button class="secondary library-remove" type="submit" aria-label="Убрать из библиотеки: {{ edition.title }}">Убрать</button>
             </form>

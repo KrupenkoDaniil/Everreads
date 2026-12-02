@@ -1,15 +1,8 @@
-const libraryEditions = document.querySelector(".library-editions");
+(() => {
+  if (typeof fetch !== "function") return;
 
-libraryEditions?.addEventListener("submit", (event) => {
-  const confirmation = event.target.dataset.confirm;
-  if (confirmation && !window.confirm(confirmation)) {
-    event.preventDefault();
-  }
-});
-
-if (typeof fetch === "function") {
-  let signingIn = false;
   let pending = Promise.resolve();
+  let signingIn = false;
 
   async function addToLibrary(form, button, data) {
     let errorMessage = "Не удалось подтвердить добавление в библиотеку. Попробуйте ещё раз.";
@@ -55,13 +48,14 @@ if (typeof fetch === "function") {
     const form = event.target;
     if (!form.matches("[data-library-add]")) return;
     event.preventDefault();
-    if (signingIn || form.hasAttribute("aria-busy")) return;
+    if (signingIn || form.getAttribute("aria-busy") === "true") return;
 
     const button = form.querySelector("button[type='submit']");
     const data = new FormData(form);
     form.querySelector(".library-add-error")?.remove();
     form.setAttribute("aria-busy", "true");
     button.setAttribute("aria-disabled", "true");
+    // Wait for each response before sending another addition.
     pending = pending.then(() => addToLibrary(form, button, data));
   });
-}
+})();

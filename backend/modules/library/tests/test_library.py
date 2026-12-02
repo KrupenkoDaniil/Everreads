@@ -127,6 +127,7 @@ class LibraryTests(TestCase):
         owner.force_login(self.reader)
         page = owner.get(self.index)
         self.assertContains(page, f'action="{remove}"')
+        self.assertNotContains(page, "data-confirm")
         self.assertEqual(owner.get(remove).status_code, 405)
         self.assertEqual(owner.post(remove).status_code, 403)
         csrf = {"csrfmiddlewaretoken": owner.cookies["csrftoken"].value}
