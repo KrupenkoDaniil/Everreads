@@ -102,13 +102,29 @@ class BasketTests(TestCase):
 
     def test_guest_catalog_purchase_returns_to_results_after_login(self):
         catalog_query = "isbn=" + self.edition.isbn
-        to_login = self.client.post(self.add, {"catalog_query": catalog_query})
-        next_url = parse_qs(urlsplit(to_login.url).query)["next"][0]
+        to_login = self.client.post(self.add, {"catalog_query": catalog_query}, HTTP_ACCEPT="application/json")
+        self.assertEqual(to_login.status_code, 401)
+        login_url = urlsplit(to_login.json()["login_url"])
+        self.assertEqual(login_url.path, self.login)
+        next_url = parse_qs(login_url.query)["next"][0]
         response = self.client.post(self.login, {
             "username": self.reader.username, "password": self.password, "next": next_url,
         })
         self.assertRedirects(response, reverse("catalog:index", query={"isbn": self.edition.isbn}))
         self.assertTrue(BasketItem.objects.filter(account=self.reader, edition=self.edition).exists())
+
+    def test_ajax_add_returns_current_accounts_count_without_redirect(self):
+        BasketItem.objects.create(account=self.other_reader, edition=self.edition)
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.reader)
+        client.get(self.detail)
+        self.assertEqual(client.post(self.add, HTTP_ACCEPT="application/json").status_code, 403)
+        csrf = {"csrfmiddlewaretoken": client.cookies["csrftoken"].value}
+        for url, count in ((self.add, 1), (self.add, 1), (reverse("basket:add", args=[self.other_edition.pk]), 2)):
+            with self.subTest(url=url, count=count):
+                response = client.post(url, csrf, HTTP_ACCEPT="application/json")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {"basket_count": count})
 
     def test_only_owner_sees_and_removes_their_items(self):
         BasketItem.objects.create(account=self.reader, edition=self.edition)
@@ -132,7 +148,11 @@ class BasketTests(TestCase):
 
     def test_missing_edition_returns_404(self):
         self.client.force_login(self.reader)
-        self.assertEqual(self.client.post(reverse("basket:add", args=[99999])).status_code, 404)
+        url = reverse("basket:add", args=[99999])
+        self.assertEqual(self.client.post(url).status_code, 404)
+        response = self.client.post(url, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json(), {"error": "Издание не найдено."})
         self.assertFalse(BasketItem.objects.exists())
 
     def test_read_and_write_errors_offer_retry(self):
@@ -144,7 +164,10 @@ class BasketTests(TestCase):
 
         with patch.object(DjangoBasketRepository, "add", side_effect=OperationalError):
             page = self.client.post(self.add, follow=True)
+            response = self.client.post(self.add, HTTP_ACCEPT="application/json")
         self.assertContains(page, "Не удалось подтвердить добавление в корзину.")
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("Не удалось подтвердить добавление в корзину.", response.json()["error"])
         self.assertFalse(BasketItem.objects.exists())
 
         BasketItem.objects.create(account=self.reader, edition=self.edition)

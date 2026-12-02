@@ -10,6 +10,9 @@ class BasketService:
         self.repository = repository
         self.catalog = catalog
 
+    def count(self, account_id: AccountId) -> int:
+        return self.repository.count(account_id)
+
     def get_items(self, account_id: AccountId) -> list[tuple[Edition, str]]:
         edition_ids = self.list_edition_ids(account_id)
         if not edition_ids:

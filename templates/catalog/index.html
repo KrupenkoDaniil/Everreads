@@ -2,7 +2,10 @@
 {% load static %}
 
 {% block title %}Каталог книг — Everreads{% endblock %}
-{% block scripts %}<script defer src="{% static 'site/catalog.js' %}"></script>{% endblock %}
+{% block scripts %}
+  <script defer src="{% static 'site/catalog.js' %}"></script>
+  <script defer src="{% static 'site/basket.js' %}"></script>
+{% endblock %}
 
 {% block content %}
   <section class="hero">
@@ -78,7 +81,7 @@
                   {% if edition.edition_id in basket_edition_ids %}
                     <a class="buy basket-state" href="{% url 'basket:index' %}" aria-label="В корзине: {{ edition.title }}">В корзине</a>
                   {% else %}
-                    <form method="post" action="{% url 'basket:add' edition_id=edition.edition_id %}">
+                    <form method="post" action="{% url 'basket:add' edition_id=edition.edition_id %}" data-basket-add data-basket-title="{{ edition.title }}">
                       {% csrf_token %}
                       <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
                       <button class="buy" type="submit" aria-label="Купить «{{ edition.title }}»">Купить</button>

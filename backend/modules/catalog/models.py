@@ -22,18 +22,36 @@ def _has_non_blank_text(field: str):
     return ~Exact(trimmed, models.Value(""))
 
 
+class _ByNameManager(models.Manager):
+    def get_by_natural_key(self, name: str):
+        return self.filter(name=name).earliest("pk")
+
+
+class _ByIsbnManager(models.Manager):
+    def get_by_natural_key(self, isbn: str):
+        return self.get(isbn=isbn)
+
+
 class Author(models.Model):
     name = models.TextField()
+    objects = _ByNameManager()
 
     def __str__(self) -> str:
         return self.name
+
+    def natural_key(self) -> tuple[str]:
+        return (self.name,)
 
 
 class Genre(models.Model):
     name = models.TextField(unique=True)
+    objects = _ByNameManager()
 
     def __str__(self) -> str:
         return self.name
+
+    def natural_key(self) -> tuple[str]:
+        return (self.name,)
 
 
 class Edition(models.Model):
@@ -47,6 +65,10 @@ class Edition(models.Model):
     cover_path = models.TextField(blank=True, default="")
     authors = models.ManyToManyField(Author, blank=True)
     genres = models.ManyToManyField(Genre, blank=True)
+    objects = _ByIsbnManager()
+
+    def natural_key(self) -> tuple[str]:
+        return (self.isbn,)
 
     class Meta:
         constraints = [

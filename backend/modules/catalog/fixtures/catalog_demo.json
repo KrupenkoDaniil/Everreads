@@ -1,46 +1,1085 @@
 [
   {
     "model": "catalog.author",
-    "pk": 9001,
-    "fields": {"name": "Анджей Сапковский"}
+    "fields": {
+      "name": "Andy Baraghani"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Andy Weir"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Anne Lamott"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Bill Bryson"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Bram Stoker"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Fido Nesti"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Frances Hodgson Burnett"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Gabrielle Zevin"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "George Orwell"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "James Clear"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Jane Austen"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Naomi Novik"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Richard Osman"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Sun Tzu"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Tara Westover"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Truman Capote"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Александр Пушкин"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Аркадий Стругацкий"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Борис Стругацкий"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Виктор Драгунский"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Вячеслав Дубынин"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Дмитрий Глуховский"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Дэниел Киз"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Евгений Водолазкин"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Жюль Верн"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Майк Омер"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Максим Ильяхов"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Михаил Булгаков"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Николай Кун"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Сергей Лукьяненко"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Фредрик Бакман"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "fields": {
+      "name": "Ха-Джун Чанг"
+    }
   },
   {
     "model": "catalog.genre",
-    "pk": 9001,
-    "fields": {"name": "Фэнтези"}
+    "fields": {
+      "name": "Антиутопия"
+    }
   },
   {
-    "model": "catalog.edition",
-    "pk": 9001,
+    "model": "catalog.genre",
     "fields": {
-      "title": "Ведьмак. Последнее желание",
-      "isbn": "9780000000019",
-      "publication_year": 2022,
-      "language": "Русский",
-      "authors": [9001],
-      "genres": [9001]
+      "name": "Детектив"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Детская литература"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Документальная проза"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Исторический роман"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Классика"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Кулинария"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Любовный роман"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Мемуары"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Мифология"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Научная фантастика"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Научпоп"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Письмо и редактура"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Постапокалипсис"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Приключения"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Саморазвитие"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Современная проза"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Триллер"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Ужасы"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Философия"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Фэнтези"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "fields": {
+      "name": "Экономика"
     }
   },
   {
     "model": "catalog.edition",
-    "pk": 9002,
     "fields": {
-      "title": "Ведьмак. Последнее желание",
-      "isbn": "9780000000026",
-      "publication_year": 2025,
+      "title": "Мастер и Маргарита",
+      "isbn": "9785389263024",
+      "publisher": "Азбука",
       "language": "Русский",
-      "authors": [9001],
-      "genres": [9001]
-    }
-  },
-  {
-    "model": "catalog.edition",
-    "pk": 9003,
-    "fields": {
-      "title": "Путеводитель по северным городам, старым дорогам и забытым тропам для читателей, которые любят путешествовать с книгой",
-      "isbn": "9780000000033",
       "publication_year": 2024,
-      "language": "Русский"
+      "page_count": 510,
+      "annotation": "Воланд и его свита дают в московском театре сеанс чёрной магии, после которого зрители ещё долго пытаются объяснить увиденное. Маргарита ищет исчезнувшего возлюбленного, а главы из его романа переносят действие в Ершалаим, где Понтий Пилат решает судьбу Иешуа.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/70993177.webp",
+      "authors": [
+        [
+          "Михаил Булгаков"
+        ]
+      ],
+      "genres": [
+        [
+          "Классика"
+        ],
+        [
+          "Фэнтези"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Понедельник начинается в субботу",
+      "isbn": "9785171100032",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": 2019,
+      "page_count": 295,
+      "annotation": "По дороге в отпуск программист Саша Привалов подвозит двух попутчиков и знакомится с институтом, где магию изучают как точную науку. В трёх историях о жизни НИИЧАВО научный азарт соседствует со сказками и вполне земной бюрократией.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/40571365.webp",
+      "authors": [
+        [
+          "Аркадий Стругацкий"
+        ],
+        [
+          "Борис Стругацкий"
+        ]
+      ],
+      "genres": [
+        [
+          "Научная фантастика"
+        ],
+        [
+          "Фэнтези"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Лавр",
+      "isbn": "9785171201197",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": 2020,
+      "page_count": 449,
+      "annotation": "На Руси XV века молодой травник Арсений теряет Устину и посвящает жизнь врачеванию, надеясь помочь её душе. На пути из провинциального селения в Иерусалим он несколько раз меняет имя, но продолжает обращаться к любимой.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/51882308.webp",
+      "authors": [
+        [
+          "Евгений Водолазкин"
+        ]
+      ],
+      "genres": [
+        [
+          "Исторический роман"
+        ],
+        [
+          "Современная проза"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Внутри убийцы",
+      "isbn": "9785041055578",
+      "publisher": "Эксмо / Inspiria",
+      "language": "Русский",
+      "publication_year": 2019,
+      "page_count": 340,
+      "annotation": "В Чикаго убийца бальзамирует тела женщин и оставляет их в людных местах. Судебный психолог Зои Бентли вместе с агентом ФБР Тейтумом Греем ищет закономерность в этих сценах, когда в деле проступают знакомые ей с юности детали.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/47453330.webp",
+      "authors": [
+        [
+          "Майк Омер"
+        ]
+      ],
+      "genres": [
+        [
+          "Триллер"
+        ],
+        [
+          "Детектив"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Ясно, понятно. Как доносить мысли и убеждать людей с помощью слов",
+      "isbn": "9785961442434",
+      "publisher": "Альпина Диджитал",
+      "language": "Русский",
+      "publication_year": 2020,
+      "page_count": 456,
+      "annotation": "Почему грамотно написанное письмо всё равно вызывает вопросы? Максим Ильяхов разбирает, как читатель воспринимает текст, и показывает на примерах, когда помогают подробности, иллюстрация или другой порядок аргументов.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/63484771.webp",
+      "authors": [
+        [
+          "Максим Ильяхов"
+        ]
+      ],
+      "genres": [
+        [
+          "Письмо и редактура"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Метро 2033",
+      "isbn": "9785170913824",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": null,
+      "page_count": 650,
+      "annotation": "После ядерной войны станции московского метро стали отдельными поселениями. Когда на ВДНХ всё чаще появляются Чёрные, Артём отправляется в Полис за помощью. По пути ему предстоит разобраться, чего боятся люди по обе стороны станционных границ.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/128391.webp",
+      "authors": [
+        [
+          "Дмитрий Глуховский"
+        ]
+      ],
+      "genres": [
+        [
+          "Постапокалипсис"
+        ],
+        [
+          "Научная фантастика"
+        ],
+        [
+          "Приключения"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Цветы для Элджернона",
+      "isbn": "9785042094811",
+      "publisher": "Эксмо",
+      "language": "Русский",
+      "publication_year": 2024,
+      "page_count": 240,
+      "annotation": "Чарли Гордон соглашается на экспериментальную операцию, уже испытанную на мыши Элджерноне. В его отчётах видно, как вместе с речью меняется и взгляд на людей, которых он считал друзьями. За Элджерноном Чарли наблюдает особенно пристально: судьба мыши может подсказать, что ждёт его самого.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/70930030.webp",
+      "authors": [
+        [
+          "Дэниел Киз"
+        ]
+      ],
+      "genres": [
+        [
+          "Научная фантастика"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Мозг и его потребности. От питания до признания",
+      "isbn": "9785001393856",
+      "publisher": "Альпина Диджитал",
+      "language": "Русский",
+      "publication_year": 2020,
+      "page_count": 522,
+      "annotation": "Почему голод перехватывает внимание, а похвала побуждает повторить поступок? Вячеслав Дубынин разбирает системы мозга, связанные с питанием, безопасностью, любопытством и общением, и объясняет, как потребности конкурируют между собой.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/63171093.webp",
+      "authors": [
+        [
+          "Вячеслав Дубынин"
+        ]
+      ],
+      "genres": [
+        [
+          "Научпоп"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Вторая жизнь Уве",
+      "isbn": "9785906837240",
+      "publisher": "Синдбад",
+      "language": "Русский",
+      "publication_year": 2016,
+      "page_count": 325,
+      "annotation": "После смерти жены Уве держится за строгий распорядок и придирается к соседям. Когда новая соседка Парване и её семья неудачно паркуют прицеп, Уве оказывается втянут в их хлопоты. За бытовыми ссорами постепенно открывается история его брака.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/20690188.webp",
+      "authors": [
+        [
+          "Фредрик Бакман"
+        ]
+      ],
+      "genres": [
+        [
+          "Современная проза"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Последний Дозор",
+      "isbn": "9785170922680",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": null,
+      "page_count": 340,
+      "annotation": "В Эдинбурге погибает молодой человек, и обстоятельства указывают на вампира. Антон Городецкий приезжает помочь местному Дозору и обнаруживает, что за одним убийством скрывается общий замысел Иных, обычно стоящих по разные стороны договора.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/129837.webp",
+      "authors": [
+        [
+          "Сергей Лукьяненко"
+        ]
+      ],
+      "genres": [
+        [
+          "Фэнтези"
+        ],
+        [
+          "Детектив"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Капитанская дочка",
+      "isbn": "9785042099250",
+      "publisher": "Эксмо",
+      "language": "Русский",
+      "publication_year": 2024,
+      "page_count": 141,
+      "annotation": "В Белогорской крепости Пётр Гринёв влюбляется в Машу Миронову. Когда крепость захватывает Пугачёв, давняя встреча в метели приобретает для Гринёва новый смысл: от его решений зависят и верность присяге, и жизнь Маши.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/71111071.webp",
+      "authors": [
+        [
+          "Александр Пушкин"
+        ]
+      ],
+      "genres": [
+        [
+          "Исторический роман"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Денискины рассказы",
+      "isbn": "9785171204419",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": 2020,
+      "page_count": 270,
+      "annotation": "От лица московского школьника Дениски Кораблёва Виктор Драгунский рассказывает о дружбе с Мишкой, родительских запретах и детских открытиях. Комизм часто рождается в тот момент, когда Дениска вполне логично объясняет взрослым очередную проделку.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/54956963.webp",
+      "authors": [
+        [
+          "Виктор Драгунский"
+        ]
+      ],
+      "genres": [
+        [
+          "Детская литература"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Мифы и легенды Древней Греции. Боги, герои, эпос",
+      "isbn": "9785171729110",
+      "publisher": "АСТ",
+      "language": "Русский",
+      "publication_year": 2025,
+      "page_count": 470,
+      "annotation": "Николай Кун связывает в единое повествование мифы о происхождении мира, олимпийских богах и смертных героях. Истории о Геракле и походе аргонавтов подготавливают читателя к большим эпическим циклам, включая Троянскую войну.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/72238147.webp",
+      "authors": [
+        [
+          "Николай Кун"
+        ]
+      ],
+      "genres": [
+        [
+          "Мифология"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Дети капитана Гранта",
+      "isbn": "9785042184246",
+      "publisher": "Эксмо",
+      "language": "Русский",
+      "publication_year": 2025,
+      "page_count": 772,
+      "annotation": "В бутылке находят три испорченные водой записки о кораблекрушении. Прочесть удаётся широту, но не долготу. Дети капитана Гранта вместе с лордом и леди Гленарван отправляются вдоль 37-й параллели, каждый раз заново толкуя уцелевшие слова.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/71645560.webp",
+      "authors": [
+        [
+          "Жюль Верн"
+        ]
+      ],
+      "genres": [
+        [
+          "Приключения"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Как устроена экономика. Простое и доступное объяснение сложных понятий",
+      "isbn": "9785001952855",
+      "publisher": "Манн, Иванов и Фербер",
+      "language": "Русский",
+      "publication_year": 2022,
+      "page_count": 455,
+      "annotation": "Ха-Джун Чанг сопоставляет девять экономических школ и показывает, как выбор подхода меняет объяснение одних и тех же событий. Во второй части читатель применяет эти идеи к зарплатам, неравенству, финансам и международной торговле.",
+      "cover_path": "https://cdn.litres.ru/pub/c/cover_415/9361857.webp",
+      "authors": [
+        [
+          "Ха-Джун Чанг"
+        ]
+      ],
+      "genres": [
+        [
+          "Экономика"
+        ],
+        [
+          "Научпоп"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Pride and Prejudice",
+      "isbn": "9780593512876",
+      "publisher": "Penguin Classics",
+      "language": "Английский",
+      "publication_year": 2025,
+      "page_count": 384,
+      "annotation": "An entail leaves the Bennet sisters with little prospect of inheriting their home. As Elizabeth weighs Darcy’s reserve against Wickham’s easy charm, she has to reconsider whose account she trusts. This Penguin Classics Deluxe Edition marks the 250th anniversary of Austen’s birth.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780593512876.jpg",
+      "authors": [
+        [
+          "Jane Austen"
+        ]
+      ],
+      "genres": [
+        [
+          "Любовный роман"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Dracula",
+      "isbn": "9780141910932",
+      "publisher": "Penguin eBooks",
+      "language": "Английский",
+      "publication_year": 2006,
+      "page_count": 416,
+      "annotation": "Jonathan Harker travels to Transylvania to help a client buy property in England. His diary, Mina’s letters and a doctor’s case notes piece together the Count’s journey to Whitby and the illnesses that follow his arrival.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780141910932.jpg",
+      "authors": [
+        [
+          "Bram Stoker"
+        ]
+      ],
+      "genres": [
+        [
+          "Ужасы"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "The Martian: Young Readers Edition",
+      "isbn": "9781473582330",
+      "publisher": "Cornerstone Digital",
+      "language": "Английский",
+      "publication_year": 2020,
+      "page_count": 400,
+      "annotation": "Left behind when his crew evacuates Mars, botanist Mark Watney must grow food and find a way to contact Earth. This edition for young readers adapts the language and adds classroom activities, discussion questions and an interview with Andy Weir.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781473582330.jpg",
+      "authors": [
+        [
+          "Andy Weir"
+        ]
+      ],
+      "genres": [
+        [
+          "Научная фантастика"
+        ],
+        [
+          "Приключения"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "The Thursday Murder Club",
+      "isbn": "9780241988275",
+      "publisher": "Penguin eBooks",
+      "language": "Английский",
+      "publication_year": 2020,
+      "page_count": 400,
+      "annotation": "Elizabeth, Joyce, Ibrahim and Ron meet on Thursdays at their Kent retirement village to investigate unsolved crimes. When a local developer’s associate is killed, their first live case reaches into the village itself.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780241988275.jpg",
+      "authors": [
+        [
+          "Richard Osman"
+        ]
+      ],
+      "genres": [
+        [
+          "Детектив"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "A Deadly Education",
+      "isbn": "9781473577831",
+      "publisher": "Cornerstone Digital",
+      "language": "Английский",
+      "publication_year": 2020,
+      "page_count": 336,
+      "annotation": "At the Scholomance, monsters feed on young magicians and graduation means fighting a way out. El has a gift for destructive spells she refuses to use. Being repeatedly rescued by the popular Orion Lake only makes choosing her allies harder.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781473577831.jpg",
+      "authors": [
+        [
+          "Naomi Novik"
+        ]
+      ],
+      "genres": [
+        [
+          "Фэнтези"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Educated",
+      "isbn": "9781473538641",
+      "publisher": "Cornerstone Digital",
+      "language": "Английский",
+      "publication_year": 2018,
+      "page_count": 400,
+      "annotation": "Raised in a survivalist family in Idaho, Tara Westover works in her father’s scrapyard before entering a classroom for the first time at seventeen. Her memoir follows the path to Cambridge and the widening rift over how her family remembers its past.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781473538641.jpg",
+      "authors": [
+        [
+          "Tara Westover"
+        ]
+      ],
+      "genres": [
+        [
+          "Мемуары"
+        ],
+        [
+          "Документальная проза"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "A Short History of Nearly Everything 2.0",
+      "isbn": "9781529941067",
+      "publisher": "Transworld Digital",
+      "language": "Английский",
+      "publication_year": 2025,
+      "page_count": 656,
+      "annotation": "How do scientists weigh a planet, date a rock or tell when a species disappeared? Bryson revisits the people and experiments behind those answers, updating his earlier survey to reflect two decades of discoveries about the universe and life on Earth.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781529941067.jpg",
+      "authors": [
+        [
+          "Bill Bryson"
+        ]
+      ],
+      "genres": [
+        [
+          "Научпоп"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Atomic Habits",
+      "isbn": "9781473537804",
+      "publisher": "Cornerstone Digital",
+      "language": "Английский",
+      "publication_year": 2018,
+      "page_count": 320,
+      "annotation": "James Clear breaks a habit into a cue, a craving, a response and a reward. Using examples such as laying out equipment in advance, he shows how to make a desired action easier to repeat and an unwanted one harder to start.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781473537804.jpg",
+      "authors": [
+        [
+          "James Clear"
+        ]
+      ],
+      "genres": [
+        [
+          "Саморазвитие"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "isbn": "9781473597402",
+      "publisher": "Vintage Digital",
+      "language": "Английский",
+      "publication_year": 2022,
+      "page_count": 496,
+      "annotation": "Sam Masur and Sadie Green reconnect in Massachusetts and design a video game together. As their studio grows, questions about who gets credit, who makes decisions and what they owe each other follow them from one game to the next.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781473597402.jpg",
+      "authors": [
+        [
+          "Gabrielle Zevin"
+        ]
+      ],
+      "genres": [
+        [
+          "Современная проза"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "In Cold Blood",
+      "isbn": "9781588361653",
+      "publisher": "Vintage",
+      "language": "Английский",
+      "publication_year": 2001,
+      "page_count": 432,
+      "annotation": "In 1959 four members of the Clutter family are killed in their home in Holcomb, Kansas. Capote moves between the family’s final day, the investigators following sparse leads and the two men travelling across the country after the murders.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9781588361653.jpg",
+      "authors": [
+        [
+          "Truman Capote"
+        ]
+      ],
+      "genres": [
+        [
+          "Документальная проза"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "The Cook You Want to Be: Everyday Recipes to Impress",
+      "isbn": "9781529194999",
+      "publisher": "Ebury Digital",
+      "language": "Английский",
+      "publication_year": 2022,
+      "page_count": 336,
+      "annotation": "Drawing on his Iranian American upbringing and restaurant kitchens, Andy Baraghani uses 120 recipes to teach home cooks how to build flavour. Pomegranate-glazed chicken and beetroot with mint and sesame show how acidity, herbs and texture can shape a dish.",
+      "cover_path": "https://cdn.penguin.co.uk/dam-assets/books/9781529194999/9781529194999-jacket-large.jpg",
+      "authors": [
+        [
+          "Andy Baraghani"
+        ]
+      ],
+      "genres": [
+        [
+          "Кулинария"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Bird by Bird: Some Instructions on Writing and Life",
+      "isbn": "9780307424983",
+      "publisher": "Vintage",
+      "language": "Английский",
+      "publication_year": 2007,
+      "page_count": 272,
+      "annotation": "Anne Lamott starts with the problem of facing a blank page. Through short assignments, rough first drafts and stories from her writing classes, she works through character, dialogue and the difficult business of showing a manuscript to someone else.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780307424983.jpg",
+      "authors": [
+        [
+          "Anne Lamott"
+        ]
+      ],
+      "genres": [
+        [
+          "Письмо и редактура"
+        ],
+        [
+          "Мемуары"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "The Art of War",
+      "isbn": "9780141919683",
+      "publisher": "Penguin eBooks",
+      "language": "Английский",
+      "publication_year": 2008,
+      "page_count": 112,
+      "annotation": "In John Minford’s translation, Sun Tzu examines the costs of conflict and the choices that precede it. The short chapters consider timing, terrain and the limits of a commander’s knowledge. This edition belongs to the Penguin Great Ideas series.",
+      "cover_path": "https://cdn.penguin.co.uk/dam-assets/books/9780141919683/9780141919683-jacket-large.jpg",
+      "authors": [
+        [
+          "Sun Tzu"
+        ]
+      ],
+      "genres": [
+        [
+          "Философия"
+        ],
+        [
+          "Классика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "Nineteen Eighty-Four",
+      "isbn": "9780141992358",
+      "publisher": "Penguin eBooks",
+      "language": "Английский",
+      "publication_year": 2021,
+      "page_count": 224,
+      "annotation": "In Fido Nesti’s graphic adaptation of Orwell’s novel, Winston Smith spends his working days revising old newspapers for the Ministry of Truth. His private diary and a clandestine relationship with Julia put the Party’s hold over everyday life into sharp relief.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780141992358.jpg",
+      "authors": [
+        [
+          "George Orwell"
+        ],
+        [
+          "Fido Nesti"
+        ]
+      ],
+      "genres": [
+        [
+          "Антиутопия"
+        ],
+        [
+          "Научная фантастика"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "catalog.edition",
+    "fields": {
+      "title": "The Secret Garden",
+      "isbn": "9780141923543",
+      "publisher": "Penguin eBooks",
+      "language": "Английский",
+      "publication_year": 2008,
+      "page_count": 368,
+      "annotation": "After her parents die in India, Mary Lennox is sent to her uncle’s house on the Yorkshire moors. A robin leads her to a hidden garden. Restoring it with Dickon gives Mary a reason to draw her isolated cousin Colin outdoors.",
+      "cover_path": "https://cdn2.penguin.com.au/covers/400/9780141923543.jpg",
+      "authors": [
+        [
+          "Frances Hodgson Burnett"
+        ]
+      ],
+      "genres": [
+        [
+          "Детская литература"
+        ],
+        [
+          "Классика"
+        ]
+      ]
     }
   }
 ]

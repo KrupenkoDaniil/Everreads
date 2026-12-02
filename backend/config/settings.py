@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'config',
     'modules.accounts.apps.AccountsConfig',
     'modules.catalog.apps.CatalogConfig',
     'modules.basket.apps.BasketConfig',

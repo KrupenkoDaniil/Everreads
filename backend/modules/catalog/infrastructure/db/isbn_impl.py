@@ -1,46 +1,10 @@
 from django.db import transaction
-from django.db.models import F, Q
+from django.db.models import F
 
 from ...core.domain.edition import EditionId
 from ...core.domain.isbn_request import LookupAttempt
-from ...core.ports.isbn_repo import EditionImportData, EditionImportResult
-from ...models import Author, Edition, Genre, IsbnRequest, IsbnRequestAttempt
+from ...models import IsbnRequest, IsbnRequestAttempt
 from .catalog_impl import DjangoEditionRepository
-
-class DjangoIsbnEditionRepository:
-    @transaction.atomic
-    def import_edition(self, data: EditionImportData) -> EditionImportResult:
-        edition_id = DjangoEditionRepository().find_by_isbn(data.isbn)
-        if edition_id is None:
-            edition, created = Edition.objects.get_or_create(
-                isbn=data.isbn,
-                defaults={
-                    "title": data.title,
-                    "publisher": data.publisher,
-                    "publication_year": data.publication_year,
-                    "language": data.language,
-                    "page_count": data.page_count,
-                    "annotation": data.annotation,
-                    "cover_path": data.cover_url,
-                },
-            )
-            edition_id = edition.pk
-            if created:
-                for name in data.authors:
-                    author = Author.objects.filter(name=name).order_by("pk").first() or Author.objects.create(name=name)
-                    edition.authors.add(author)
-                for name in data.genres:
-                    genre, _ = Genre.objects.get_or_create(name=name)
-                    edition.genres.add(genre)
-                return EditionImportResult.CREATED
-
-        missing_cover = Edition.objects.filter(pk=edition_id).filter(
-            Q(cover_path="") | Q(cover_path__startswith="catalog/covers/")
-        )
-        if missing_cover.update(cover_path=data.cover_url):
-            return EditionImportResult.COVER_ADDED
-        return EditionImportResult.EXISTING
-
 
 class DjangoIsbnRequestRepository:
     def create_request(self, requester_id: int, isbn: str) -> int:

@@ -9,12 +9,13 @@ from django.urls import reverse
 
 from config.wiring import isbn_request_view
 
+from ..core.domain.isbn import normalize_isbn
 from ..infrastructure.integrations.google_books import GoogleBooksLookup
 from ..models import Author, Edition, Genre, IsbnRequest
 
 
 ISBN = "9781441909503"
-ONEGIN_ISBN = "9780520346581"
+BULGAKOV_ISBN = "9785389263024"
 GOOGLE_MATCH = [{"volumeInfo": {"industryIdentifiers": [{"identifier": ISBN}]}}]
 
 
@@ -119,29 +120,43 @@ class IsbnRequestTests(TestCase):
         self.assertContains(catalog, reverse("catalog:detail", args=[edition.pk]))
 
 
-class ClassicsImportTests(TestCase):
-    def test_dry_run_and_repeatable_import_with_remote_covers(self):
-        output = StringIO()
-        call_command("import_classics", "--dry-run", stdout=output)
-        self.assertIn("Проверено изданий и ссылок на обложки: 20", output.getvalue())
-        self.assertFalse(Edition.objects.exists())
+class CatalogDemoTests(TestCase):
+    def test_loaddata_creates_30_editions_with_valid_isbns_and_cover_links(self):
+        call_command("loaddata", "catalog_demo", stdout=StringIO())
+        editions = Edition.objects.prefetch_related("authors", "genres")
+        self.assertEqual(editions.count(), 30)
+        self.assertEqual(editions.filter(language="Русский").count(), 15)
+        self.assertEqual(editions.filter(language="Английский").count(), 15)
+        self.assertGreaterEqual(Genre.objects.count(), 20)
+        for edition in editions:
+            self.assertEqual(normalize_isbn(edition.isbn), edition.isbn)
+            self.assertTrue(edition.cover_path.startswith("https://"))
+            self.assertTrue(edition.authors.all())
+            self.assertTrue(edition.genres.all())
+            if edition.language == "Русский":
+                self.assertTrue(edition.isbn.startswith("9785"))
 
-        call_command("import_classics", stdout=StringIO())
-        self.assertEqual(Edition.objects.count(), 20)
-        self.assertEqual(Edition.objects.filter(cover_path__startswith="https://").count(), 20)
-        edition = Edition.objects.get(isbn=ONEGIN_ISBN)
-        self.assertEqual(edition.authors.get().name, "Александр Пушкин")
-        self.assertTrue(edition.genres.filter(name="Русская классика").exists())
+        edition = editions.get(isbn=BULGAKOV_ISBN)
+        self.assertEqual(edition.publisher, "Азбука")
+        self.assertEqual(edition.authors.get().name, "Михаил Булгаков")
         detail = self.client.get(reverse("catalog:detail", args=[edition.pk]))
         self.assertContains(detail, f'src="{edition.cover_path}"')
-        self.assertContains(detail, "Иллюстрация к произведению от Standard Ebooks")
 
-        call_command("import_classics", stdout=StringIO())
-        self.assertEqual(Edition.objects.count(), 20)
+    def test_loading_twice_reuses_existing_named_rows_and_isbns(self):
+        author = Author.objects.create(name="Михаил Булгаков")
+        genre = Genre.objects.create(name="Классика")
+        existing = Edition.objects.create(title="Существующая карточка", isbn=BULGAKOV_ISBN)
+        unrelated = Edition.objects.create(title="Моё издание", isbn=ISBN, pk=9001)
 
-    def test_import_replaces_removed_local_cover_and_preserves_other_data(self):
-        edition = Edition.objects.create(title="Моё название", isbn=ONEGIN_ISBN, cover_path="catalog/covers/old.jpg")
-        call_command("import_classics", stdout=StringIO())
-        edition.refresh_from_db()
-        self.assertEqual(edition.title, "Моё название")
-        self.assertTrue(edition.cover_path.startswith("https://"))
+        for _ in range(2):
+            call_command("loaddata", "catalog_demo", stdout=StringIO())
+
+        self.assertEqual(Edition.objects.count(), 31)
+        existing.refresh_from_db()
+        self.assertEqual(existing.title, "Мастер и Маргарита")
+        self.assertEqual(existing.authors.get(), author)
+        self.assertSetEqual(set(existing.genres.all()), {genre, Genre.objects.get(name="Фэнтези")})
+        self.assertEqual(Author.objects.filter(name=author.name).count(), 1)
+        self.assertEqual(Genre.objects.filter(name=genre.name).count(), 1)
+        unrelated.refresh_from_db()
+        self.assertEqual(unrelated.title, "Моё издание")
