@@ -69,6 +69,38 @@ class LibraryTests(TestCase):
         self.assertContains(response, "В библиотеке")
         self.assertTrue(LibraryEntry.objects.filter(account=self.reader, edition=self.edition).exists())
 
+    def test_json_add_requires_csrf_and_returns_success_without_duplicates(self):
+        client = Client(enforce_csrf_checks=True, HTTP_ACCEPT="application/json")
+        client.force_login(self.reader)
+        client.get(self.detail)
+        self.assertEqual(client.post(self.add).status_code, 403)
+        csrf = {"csrfmiddlewaretoken": client.cookies["csrftoken"].value}
+
+        with patch.object(DjangoLibraryRepository, "add", side_effect=OperationalError):
+            failure = client.post(self.add, csrf)
+        self.assertEqual(failure.status_code, 503)
+        self.assertIn("error", failure.json())
+
+        for _ in range(2):
+            response = client.post(self.add, csrf)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {"added": True})
+        self.assertEqual(LibraryEntry.objects.filter(account=self.reader, edition=self.edition).count(), 1)
+        self.assertFalse(BasketItem.objects.exists())
+
+    def test_json_guest_add_returns_login_url_and_resumes_the_same_action(self):
+        response = self.client.post(self.add, {"catalog_query": "q=Онегин"}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 401)
+        self.assertFalse(LibraryEntry.objects.exists())
+        login_url = urlsplit(response.json()["login_url"])
+        self.assertEqual(login_url.path, self.login)
+        response = self.client.post(self.login, {
+            "username": self.reader.username, "password": self.password,
+            "next": parse_qs(login_url.query)["next"][0],
+        })
+        self.assertRedirects(response, reverse("catalog:index", query={"q": "Онегин"}))
+        self.assertTrue(LibraryEntry.objects.filter(account=self.reader, edition=self.edition).exists())
+
     def test_private_library_and_login_redirect_cannot_add_without_post(self):
         self.assertRedirects(self.client.get(self.index), f"{self.login}?next={self.index}")
         target = reverse("library:index", query={"add": self.edition.pk})

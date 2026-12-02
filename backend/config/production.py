@@ -1,6 +1,7 @@
 from os import environ
 
 from .settings import *
+from .settings import DEFAULT_FROM_EMAIL, EMAIL_HOST
 from .settings import MIDDLEWARE as BASE_MIDDLEWARE
 from .settings import PROJECT_DIR
 
@@ -30,16 +31,6 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
 
-EMAIL_HOST = environ.get("DJANGO_SMTP_HOST", "")
-ACCOUNT_EMAIL_ENABLED = bool(EMAIL_HOST)
-if ACCOUNT_EMAIL_ENABLED:
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-    EMAIL_PORT = int(environ.get("DJANGO_SMTP_PORT", "587"))
-    EMAIL_HOST_USER = environ.get("DJANGO_SMTP_USER", "")
-    EMAIL_HOST_PASSWORD = environ.get("DJANGO_SMTP_PASSWORD", "")
-    EMAIL_USE_SSL = EMAIL_PORT == 465
-    EMAIL_USE_TLS = not EMAIL_USE_SSL
-    EMAIL_TIMEOUT = 10
-    DEFAULT_FROM_EMAIL = environ["DJANGO_FROM_EMAIL"]
-else:
+ACCOUNT_EMAIL_ENABLED = bool(EMAIL_HOST and DEFAULT_FROM_EMAIL)
+if not ACCOUNT_EMAIL_ENABLED:
     EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"

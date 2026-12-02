@@ -45,52 +45,6 @@ cd backend
 uv run --locked python manage.py runserver
 ```
 
-## Запуск на homeserver
-
-Docker Compose собирает образ из `Dockerfile`. При запуске контейнер собирает статику, применяет миграции и запускает Django через Gunicorn. SQLite хранится в томе `everreads_sqlite`, который сохраняется при пересоздании контейнера. Контейнер использует настройки `config.production` и доступен Caddy на `127.0.0.1:18767`.
-
-Скопируй файлы проекта на сервер или обнови серверную копию до версии с `compose.yaml`. В корне `~/Everreads` при первом запуске создай `.env`.
-
-```bash
-cd ~/Everreads
-test -e .env || install -m 600 .env.example .env
-python -c 'import secrets; print(secrets.token_urlsafe(64))'
-```
-
-Сохрани сгенерированное значение в `DJANGO_SECRET_KEY` и сохрани этот ключ при последующих обновлениях. Без `DJANGO_SMTP_HOST` подтверждение регистрации и восстановление пароля временно недоступны. Чтобы включить отправку писем, заполни `DJANGO_SMTP_HOST`, `DJANGO_SMTP_PORT` и `DJANGO_FROM_EMAIL` по данным почтового провайдера и пересоздай контейнер командой `sudo docker compose up -d --wait`. Если провайдер требует авторизацию, заполни `DJANGO_SMTP_USER` и `DJANGO_SMTP_PASSWORD`. Порт `465` включает SMTP через TLS, для порта `587` используется STARTTLS. Если в пароле есть `$`, укажи значение в одинарных кавычках. `GOOGLE_BOOKS_API_KEY` используется при проверке ISBN.
-
-```bash
-sudo docker compose up -d --build --wait
-sudo docker compose exec web python manage.py check --deploy
-curl -fsS -o /dev/null -w '%{http_code}\n' \
-  -H 'Host: everreads.krupenko.ru' -H 'X-Forwarded-Proto: https' \
-  http://127.0.0.1:18767/catalog/
-```
-
-Ожидаемый ответ каталога — `200`. База первого запуска пуста. Демоиздания можно загрузить в пустую базу командой `sudo docker compose exec web python manage.py loaddata catalog_demo`. Для создания администратора выполни `sudo docker compose exec web python manage.py createsuperuser`. Перед обновлением с миграциями сделай резервную копию SQLite. Команда `docker compose down -v` удаляет том с базой.
-
-`check --deploy` выдаёт предупреждения `W005` и `W021` о настройках HSTS. Текущая политика HSTS действует для `everreads.krupenko.ru` в течение суток.
-
-### DNS и Caddy
-
-В зоне `krupenko.ru` в Selectel добавь запись типа `A` с именем `everreads`, значением `195.191.147.35` и TTL `3600`. Этот адрес ведёт на действующий входной Caddy. [Добавление записи в Selectel](https://docs.selectel.ru/dns-hosting/records/add-record/)
-
-На сервере выполни `sudoedit /etc/caddy/Caddyfile` и добавь блок.
-
-```caddyfile
-everreads.krupenko.ru {
-    redir / /catalog/ 302
-    reverse_proxy 127.0.0.1:18767
-}
-```
-
-```bash
-sudo caddy validate --config /etc/caddy/Caddyfile
-sudo systemctl reload caddy
-```
-
-После появления DNS-записи Caddy получит сертификат для поддомена. Проверь [Everreads](https://everreads.krupenko.ru/) через внешнюю сеть. Корневой адрес должен открыть каталог. Для проверки почты выполни регистрацию с доступным почтовым ящиком и открой ссылку из письма. [Автоматический HTTPS в Caddy](https://caddyserver.com/docs/automatic-https)
-
 ## Устройство проекта
 
 Каталог, аккаунты, библиотека и корзина работают в одном приложении Django и используют одну SQLite. Код каждого модуля хранится в своей папке.

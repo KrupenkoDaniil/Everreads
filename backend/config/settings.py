@@ -101,11 +101,22 @@ LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'catalog:index'
 LOGOUT_REDIRECT_URL = 'catalog:index'
 PASSWORD_RESET_TIMEOUT = 24 * 60 * 60
-ACCOUNT_EMAIL_ENABLED = True
+EMAIL_HOST = environ.get('DJANGO_SMTP_HOST', '').strip()
 
-if DEBUG:
+if EMAIL_HOST:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_PORT = int(environ.get('DJANGO_SMTP_PORT') or 587)
+    EMAIL_HOST_USER = environ.get('DJANGO_SMTP_USER', '')
+    EMAIL_HOST_PASSWORD = environ.get('DJANGO_SMTP_PASSWORD', '')
+    EMAIL_USE_SSL = EMAIL_PORT == 465
+    EMAIL_USE_TLS = not EMAIL_USE_SSL
+    EMAIL_TIMEOUT = 10
+    DEFAULT_FROM_EMAIL = environ.get('DJANGO_FROM_EMAIL', '').strip()
+    ACCOUNT_EMAIL_ENABLED = bool(DEFAULT_FROM_EMAIL)
+else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
     DEFAULT_FROM_EMAIL = 'Everreads <noreply@everreads.local>'
+    ACCOUNT_EMAIL_ENABLED = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {

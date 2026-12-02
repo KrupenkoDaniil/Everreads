@@ -2,7 +2,10 @@
 {% load static %}
 
 {% block title %}{{ edition.title }} — Everreads{% endblock %}
-{% block scripts %}<script defer src="{% static 'site/basket.js' %}"></script>{% endblock %}
+{% block scripts %}
+  <script defer src="{% static 'site/basket.js' %}"></script>
+  <script defer src="{% static 'site/library.js' %}"></script>
+{% endblock %}
 
 {% block content %}
   <article class="wrap book-layout">
@@ -17,9 +20,10 @@
       <p class="stats">Нет оценок</p>
       <div class="actions">
         {% if in_library %}
-          <a class="secondary library-state" href="{% url 'library:index' %}">В библиотеке</a>
+          <a class="library-state" href="{% url 'library:index' %}">В библиотеке</a>
         {% else %}
-          <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}">
+          <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}"
+                data-library-add="{% url 'library:index' %}" data-library-title="{{ edition.title }}">
             {% csrf_token %}
             <button class="primary" type="submit">Добавить в библиотеку</button>
           </form>

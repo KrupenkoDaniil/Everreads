@@ -5,6 +5,7 @@
 {% block scripts %}
   <script defer src="{% static 'site/catalog.js' %}"></script>
   <script defer src="{% static 'site/basket.js' %}"></script>
+  <script defer src="{% static 'site/library.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -91,7 +92,8 @@
                 {% if edition.edition_id in library_edition_ids %}
                   <a class="library-state" href="{% url 'library:index' %}" aria-label="В библиотеке: {{ edition.title }}">В библиотеке</a>
                 {% else %}
-                  <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}">
+                  <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}"
+                        data-library-add="{% url 'library:index' %}" data-library-title="{{ edition.title }}">
                     {% csrf_token %}
                     <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
                     <button class="add library-add" type="submit" aria-label="Добавить в библиотеку «{{ edition.title }}»">Добавить</button>
