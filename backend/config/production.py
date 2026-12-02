@@ -30,12 +30,16 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = environ["DJANGO_SMTP_HOST"]
-EMAIL_PORT = int(environ.get("DJANGO_SMTP_PORT", "587"))
-EMAIL_HOST_USER = environ.get("DJANGO_SMTP_USER", "")
-EMAIL_HOST_PASSWORD = environ.get("DJANGO_SMTP_PASSWORD", "")
-EMAIL_USE_SSL = EMAIL_PORT == 465
-EMAIL_USE_TLS = not EMAIL_USE_SSL
-EMAIL_TIMEOUT = 10
-DEFAULT_FROM_EMAIL = environ["DJANGO_FROM_EMAIL"]
+EMAIL_HOST = environ.get("DJANGO_SMTP_HOST", "")
+ACCOUNT_EMAIL_ENABLED = bool(EMAIL_HOST)
+if ACCOUNT_EMAIL_ENABLED:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_PORT = int(environ.get("DJANGO_SMTP_PORT", "587"))
+    EMAIL_HOST_USER = environ.get("DJANGO_SMTP_USER", "")
+    EMAIL_HOST_PASSWORD = environ.get("DJANGO_SMTP_PASSWORD", "")
+    EMAIL_USE_SSL = EMAIL_PORT == 465
+    EMAIL_USE_TLS = not EMAIL_USE_SSL
+    EMAIL_TIMEOUT = 10
+    DEFAULT_FROM_EMAIL = environ["DJANGO_FROM_EMAIL"]
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"

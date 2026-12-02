@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/manage.py
+!backend/config/
+!backend/config/**
+!backend/modules/
+!backend/modules/**
+!static/
+!static/**
+!templates/
+!templates/**
+**/__pycache__
+**/.env*

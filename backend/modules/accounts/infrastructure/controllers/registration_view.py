@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.hashers import make_password
 from django.db import DatabaseError
@@ -25,6 +26,8 @@ class RegistrationView(FormView):
 
     def form_valid(self, form):
         try:
+            if not settings.ACCOUNT_EMAIL_ENABLED:
+                raise OSError("Account email is disabled.")
             registration.submit_registration(**form.cleaned_data, send_confirmation=self._send_confirmation)
         except RegistrationConflict as error:
             message = {

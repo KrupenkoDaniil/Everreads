@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.forms import PasswordResetForm
 from django.contrib.auth.views import INTERNAL_RESET_SESSION_TOKEN, PasswordResetConfirmView
@@ -24,6 +25,8 @@ class AccountPasswordResetView(FormView):
 
     def form_valid(self, form):
         try:
+            if not settings.ACCOUNT_EMAIL_ENABLED:
+                raise OSError("Account email is disabled.")
             request_password_reset(
                 form.cleaned_data["email"],
                 repository=DjangoPasswordResetRepository(),
