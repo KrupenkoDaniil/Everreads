@@ -2,11 +2,40 @@
 
 Everreads — веб-сервис для поиска электронных изданий и ведения личной библиотеки. Читатели могут сохранять книги в список «Хочу почитать», добавлять их в корзину и подавать заявки на добавление отсутствующих изданий по ISBN. Проект реализован как модульный монолит на Python и Django 5.2 с базой данных SQLite.
 
-## Запуск через Docker на Windows
-
-Команды выполняются в PowerShell из корня проекта после запуска Docker Desktop в режиме Linux-контейнеров. [Установка Docker Desktop для Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+## Запуск через Docker
 
 Для локального запуска по HTTP используется конфигурация `config.preview`. При старте контейнера применяются миграции, а SQLite хранится в именованном томе `everreads-preview-data`.
+
+### Linux (bash/zsh)
+
+Требуется установленный и запущенный Docker Engine или Docker Desktop. Перед сборкой доступ к Docker проверяется командой `docker info`. Если Docker Engine установлен как системная служба systemd и остановлен, запуск выполняется следующими командами:
+
+Запуск docker сервиса
+
+```bash
+sudo systemctl start docker
+docker info
+```
+
+Сборка контейнера
+
+```bash
+sudo docker build -t everreads-preview .
+```
+
+После успешной сборки контейнер запускается следующей командой:
+
+```bash
+sudo docker run -d --name everreads-preview \
+  -p 127.0.0.1:18767:8000 \
+  -v everreads-preview-data:/data \
+  -e DJANGO_SETTINGS_MODULE=config.preview \
+  everreads-preview sh -ec 'python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload'
+```
+
+### Windows (PowerShell)
+
+Команды выполняются в PowerShell из корня проекта после запуска Docker Desktop в режиме Linux-контейнеров. [Установка Docker Desktop для Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 
 ```powershell
 docker build -t everreads-preview .
@@ -17,11 +46,13 @@ docker run -d --name everreads-preview `
   everreads-preview sh -ec 'python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload'
 ```
 
+### Работа с контейнером (Linux и Windows)
+
 После запуска доступны [каталог](http://127.0.0.1:18767/catalog/) и [панель администрирования](http://127.0.0.1:18767/admin/). Журнал запуска доступен через `docker logs everreads-preview`.
 
 Для загрузки демоданных в пустую базу и создания администратора используются команды внутри контейнера.
 
-```powershell
+```text
 docker exec everreads-preview python manage.py loaddata catalog_demo
 docker exec -it everreads-preview python manage.py createsuperuser
 ```
@@ -81,7 +112,7 @@ uv run --locked python manage.py runserver
 Файл `.env` создаётся в корне проекта на основе [`.env.example`](.env.example). Git игнорирует файл `.env`.
 
 - **Google Books.** В проекте Google Cloud включается Books API и создаётся ключ с доступом к нему. Ключ указывается в `GOOGLE_BOOKS_API_KEY`. [Books API в Google Cloud](https://console.cloud.google.com/apis/library/books.googleapis.com) · [Создание ключа](https://docs.cloud.google.com/docs/authentication/api-keys#create)
-- **Почта Mail.ru.** В `DJANGO_SMTP_USER` и `DJANGO_FROM_EMAIL` указывается адрес ящика, в `DJANGO_SMTP_PASSWORD` — пароль для внешнего приложения. Для подключения используются `DJANGO_SMTP_HOST=smtp.mail.ru` и `DJANGO_SMTP_PORT=465`. [Настройка почты Mail.ru](https://help.mail.ru/mail/login/mailer/)
+- **Почта Mail.ru.** В `DJANGO_SMTP_USER` и `DJANGO_FROM_EMAIL` указывается адрес ящика, в `DJANGO_SMTP_PASSWORD` — пароль для внешнего приложения. Для подключения используются `DJANGO_SMTP_HOST=smtp.mail.ru` и `DJANGO_SMTP_PORT=465`. Для вывода писем в терминале нужно удалить `smtp.mail.ru`. [Настройка почты Mail.ru](https://help.mail.ru/mail/login/mailer/)
 
 Запуск из `backend/` с настройками из `.env` выполняется следующей командой.
 
@@ -107,14 +138,14 @@ uv run --locked python manage.py test
 
 Каталог, аккаунты, библиотека и корзина работают в одном проекте Django и используют общую базу SQLite. Код каждого модуля хранится в своей папке.
 
-| Расположение | Назначение |
-| --- | --- |
-| `backend/` | Код сервера, `manage.py` и файлы зависимостей Python. |
-| `backend/config/` | Настройки Django, корневые маршруты и `wiring.py`, где сервисы получают свои адаптеры. |
-| `backend/modules/<модуль>/core/` | Правила предметной области в `domain/`, операции приложения в `services/`, интерфейсы хранилища и внешних сервисов в `ports/`. |
-| `backend/modules/<модуль>/infrastructure/` | Обработчики HTTP в `controllers/` и работа с базой через Django ORM в `db/`. |
-| `backend/modules/<модуль>/` | `models.py` описывает таблицы, `migrations/` хранит историю схемы, `tests/` — тесты модуля. |
-| `templates/` и `static/` | Django-шаблоны страниц, CSS, JavaScript и изображения. |
+| Расположение                               | Назначение                                                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `backend/`                                 | Код сервера, `manage.py` и файлы зависимостей Python.                                                                          |
+| `backend/config/`                          | Настройки Django, корневые маршруты и `wiring.py`, где сервисы получают свои адаптеры.                                         |
+| `backend/modules/<модуль>/core/`           | Правила предметной области в `domain/`, операции приложения в `services/`, интерфейсы хранилища и внешних сервисов в `ports/`. |
+| `backend/modules/<модуль>/infrastructure/` | Обработчики HTTP в `controllers/` и работа с базой через Django ORM в `db/`.                                                   |
+| `backend/modules/<модуль>/`                | `models.py` описывает таблицы, `migrations/` хранит историю схемы, `tests/` — тесты модуля.                                    |
+| `templates/` и `static/`                   | Django-шаблоны страниц, CSS, JavaScript и изображения.                                                                         |
 
 При открытии `/catalog/` Django вызывает `CatalogView`. Представление передаёт фильтры в `CatalogService`, сервис читает издания через адаптер Django ORM, а представление формирует HTML из `templates/catalog/index.html`.
 
