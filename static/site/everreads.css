@@ -366,7 +366,7 @@ select[aria-invalid='true'] {
     content: '';
     flex: 0 0 min(38%, 330px);
     height: 100px;
-    background: url('forest-book-transparent.png') right center / contain no-repeat;
+    background: url('forest-book-transparent.webp') right center / contain no-repeat;
     opacity: 0.43;
     mix-blend-mode: multiply;
 }
@@ -721,8 +721,28 @@ select[aria-invalid='true'] {
     margin-bottom: 12px;
 }
 
+.catalog-status:empty {
+    margin-bottom: 0;
+}
+
 .catalog-status[role='alert'] {
     color: var(--error);
+}
+
+.catalog-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.catalog-pagination a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .catalog-unavailable {

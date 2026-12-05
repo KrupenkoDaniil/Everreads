@@ -3,8 +3,8 @@
 
 {% block title %}{{ edition.title }} — Everreads{% endblock %}
 {% block scripts %}
-  <script defer src="{% static 'site/basket.js' %}"></script>
-  <script defer src="{% static 'site/library.js' %}"></script>
+  <script type="module" src="{% static 'site/basket.js' %}"></script>
+  <script type="module" src="{% static 'site/library.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -50,7 +50,6 @@
           {% if edition.publication_year is not None %}<dt>Год издания</dt><dd>{{ edition.publication_year }}</dd>{% endif %}
           {% if edition.language %}<dt>Язык</dt><dd>{{ edition.language }}</dd>{% endif %}
           {% if edition.page_count is not None %}<dt>Объём</dt><dd>{{ edition.page_count }} стр.</dd>{% endif %}
-          {% if edition.cover_credit %}<dt>Обложка</dt><dd>{{ edition.cover_credit }}</dd>{% endif %}
         </dl>
       </section>
     </div>

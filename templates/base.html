@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Everreads{% endblock %}</title>
+    <link rel="icon" href="{% static 'site/favicon.png' %}" type="image/png">
     <link rel="stylesheet" href="{% static 'site/everreads.css' %}">
     {% if user.is_authenticated %}<script defer src="{% static 'site/profile-menu.js' %}"></script>{% endif %}
     {% block scripts %}{% endblock %}
@@ -12,7 +13,7 @@
   <body>
     <a class="skip" href="#main">К содержанию</a>
     <header class="site-header"><div class="wrap top">
-      <a class="brand" href="{% url 'catalog:index' %}"><img src="{% static 'site/shelf.png' %}" alt="">Everreads</a>
+      <a class="brand" href="{% url 'catalog:index' %}"><img src="{% static 'site/shelf.webp' %}" alt="">Everreads</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="{% url 'catalog:index' %}" {% if request.resolver_match.app_name == 'catalog' %}class="active"{% endif %}>Каталог</a>
         <a href="{% url 'library:index' %}" {% if request.resolver_match.app_name == 'library' %}class="active" aria-current="page"{% endif %}>Моя библиотека</a>
@@ -27,6 +28,7 @@
         {% if active_filters %}
           {% if active_filters.from is not None %}<input type="hidden" name="from" value="{{ active_filters.from }}">{% endif %}
           {% if active_filters.to is not None %}<input type="hidden" name="to" value="{{ active_filters.to }}">{% endif %}
+          {% if catalog_filter.sort.value %}<input type="hidden" name="sort" value="{{ active_filters.sort }}">{% endif %}
           {% for author_id in active_filters.author %}
             <input type="hidden" name="author" value="{{ author_id }}">
           {% endfor %}

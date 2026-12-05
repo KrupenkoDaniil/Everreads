@@ -49,7 +49,8 @@ class BasketTests(TestCase):
         page = new_session.get(self.index)
         self.assertContains(page, '<span class="basket-count" aria-hidden="true">2</span>', html=True)
         self.assertContains(page, "Александр Пушкин")
-        self.assertContains(page, 'src="https://covers.example.test/onegin.jpg"')
+        self.assertNotContains(page, 'src="https://covers.example.test/onegin.jpg"')
+        self.assertContains(page, "Без обложки", count=2)
         self.assertContains(page, f'href="{self.detail}"')
         self.assertEqual([edition.edition_id for edition, _ in page.context["items"]], [self.other_edition.pk, self.edition.pk])
 

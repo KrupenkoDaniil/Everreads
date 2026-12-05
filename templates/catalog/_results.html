@@ -1,0 +1,58 @@
+<div data-catalog-page data-heading="{% if query %}Результаты поиска{% else %}Все издания{% endif %}"
+     data-status="{% if page and editions %}Найдено изданий: {{ page.total_editions }}.{% elif page %}Издания не найдены.{% endif %}">
+  {% if basket_unavailable %}<p class="catalog-status" role="alert">Не удалось проверить состояние корзины.</p>{% endif %}
+  {% if library_unavailable %}<p class="catalog-status" role="alert">Не удалось проверить личную библиотеку.</p>{% endif %}
+  {% if catalog_filter.errors %}
+    <p class="catalog-empty">Исправьте параметры каталога, чтобы увидеть издания.</p>
+  {% elif editions %}
+    <div class="catalog-grid">
+      {% for edition, author_names in editions_with_authors %}
+        <article class="card">
+          <a class="book-link" href="{% url 'catalog:detail' edition_id=edition.edition_id %}">
+            {% include "catalog/_cover.html" with cover_width=96 cover_height=144 %}
+            <h3 title="{{ edition.title }}">{{ edition.title }}</h3>
+          </a>
+          {% if author_names %}<p class="edition-authors byline">{{ author_names }}</p>{% endif %}
+          {% if edition.publication_year is not None %}<p class="card-year">{{ edition.publication_year }}</p>{% endif %}
+          <div class="card-actions">
+            <div class="purchase-row">
+              <span class="card-score">Нет оценок</span>
+              {% if edition.edition_id in basket_edition_ids %}
+                <a class="buy basket-state" href="{% url 'basket:index' %}" aria-label="В корзине: {{ edition.title }}">В корзине</a>
+              {% else %}
+                <form method="post" action="{% url 'basket:add' edition_id=edition.edition_id %}" data-basket-add data-basket-title="{{ edition.title }}">
+                  {% csrf_token %}
+                  <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
+                  <button class="buy" type="submit" aria-label="Купить «{{ edition.title }}»">Купить</button>
+                </form>
+              {% endif %}
+            </div>
+            {% if edition.edition_id in library_edition_ids %}
+              <a class="library-state" href="{% url 'library:index' %}" aria-label="В библиотеке: {{ edition.title }}">В библиотеке</a>
+            {% else %}
+              <form method="post" action="{% url 'library:add' edition_id=edition.edition_id %}"
+                    data-library-add="{% url 'library:index' %}" data-library-title="{{ edition.title }}">
+                {% csrf_token %}
+                <input type="hidden" name="catalog_query" value="{{ request.GET.urlencode }}">
+                <button class="add library-add" type="submit" aria-label="Добавить в библиотеку «{{ edition.title }}»">Добавить</button>
+              </form>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if page.total_pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Страницы каталога">
+        {% if page.previous %}<a class="link" href="{% querystring page=page.previous %}">Предыдущая</a>{% endif %}
+        <span>Страница {{ page.number }} из {{ page.total_pages }}</span>
+        {% if page.next %}<a class="link" href="{% querystring page=page.next %}">Следующая</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="catalog-empty">
+      {% if has_filters %}<h3>Нет изданий, подходящих под выбранные условия.</h3><p>Измените запрос или снимите фильтры.</p>
+      {% elif query %}<h3>По запросу ничего не найдено.</h3><p>Попробуйте другое название, имя автора или ISBN.</p>
+      {% else %}<h3>В каталоге пока нет изданий.</h3>{% endif %}
+    </div>
+  {% endif %}
+</div>

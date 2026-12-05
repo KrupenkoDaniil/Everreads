@@ -1,14 +1,29 @@
 from collections.abc import Iterable
+from dataclasses import dataclass
 from typing import Protocol
 
+from ..catalog_sort import CatalogSort
 from ..domain.author import Author, AuthorId
 from ..domain.edition import Edition, EditionId, Genre
+
+
+@dataclass(frozen=True)
+class EditionPage:
+    editions: list[Edition]
+    number: int
+    total_pages: int
+    total_editions: int
+    previous: int | None
+    next: int | None
 
 
 class EditionRepository(Protocol):
     def list_editions(
         self,
         *,
+        page: int,
+        page_size: int,
+        order: CatalogSort,
         terms: tuple[str, ...] = (), # search queries
         # filters
         year_from: int | None = None, 
@@ -18,7 +33,7 @@ class EditionRepository(Protocol):
         publishers: tuple[str, ...] = (),
         genres: tuple[Genre, ...] = (),
         languages: tuple[str, ...] = (),
-    ) -> Iterable[Edition]: ...
+    ) -> EditionPage: ...
 
     def get_edition(self, edition_id: EditionId) -> Edition | None: ...
 

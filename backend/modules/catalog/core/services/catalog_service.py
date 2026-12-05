@@ -1,20 +1,12 @@
-from unicodedata import normalize
-
 from ..catalog_sort import CatalogSort
 from ..domain.author import Author, AuthorId
 from ..domain.edition import Edition, EditionId, Genre
-from ..ports.catalog_repo import AuthorRepository, EditionRepository
-
-
-_RUSSIAN_ALPHABET = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
-_TITLE_COLLATION = str.maketrans(_RUSSIAN_ALPHABET, "".join(sorted(_RUSSIAN_ALPHABET)))
-
-
-def _title_key(edition: Edition) -> str:
-    return normalize("NFC", edition.title.casefold()).translate(_TITLE_COLLATION)
+from ..ports.catalog_repo import AuthorRepository, EditionPage, EditionRepository
 
 
 class CatalogService:
+    page_size = 12
+
     def __init__(self, repository: EditionRepository, authors: AuthorRepository) -> None:
         self.repository = repository
         self.authors = authors
@@ -23,6 +15,7 @@ class CatalogService:
         self,
         query: str = "",
         *,
+        page: int = 1,
         year_from: int | None = None,
         year_to: int | None = None,
         author_ids: tuple[AuthorId, ...] = (),
@@ -31,9 +24,12 @@ class CatalogService:
         genres: tuple[Genre, ...] = (),
         languages: tuple[str, ...] = (),
         order: CatalogSort = CatalogSort.TITLE_ASC,
-    ) -> list[Edition]:
+    ) -> EditionPage:
         terms = tuple(query.casefold().split())
-        editions = self.repository.list_editions(
+        return self.repository.list_editions(
+            page=page,
+            page_size=self.page_size,
+            order=order,
             terms=terms,
             year_from=year_from,
             year_to=year_to,
@@ -43,15 +39,6 @@ class CatalogService:
             genres=genres,
             languages=languages,
         )
-        if order in (CatalogSort.YEAR_ASC, CatalogSort.YEAR_DESC):
-            direction = -1 if order == CatalogSort.YEAR_DESC else 1
-
-            def year_key(edition: Edition) -> tuple[bool, int, str]:
-                year = edition.publication_year
-                return (year is None, 0 if year is None else direction * year, _title_key(edition))
-
-            return sorted(editions, key=year_key)
-        return sorted(editions, key=_title_key, reverse=order == CatalogSort.TITLE_DESC)
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         return self.repository.get_edition(edition_id)

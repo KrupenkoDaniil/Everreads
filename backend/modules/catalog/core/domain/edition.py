@@ -21,7 +21,6 @@ class Edition:
     page_count: int | None = None
     annotation: str | None = None
     cover_url: str | None = None
-    cover_credit: str | None = None
 
     def __post_init__(self) -> None:
         if not self.title.strip():

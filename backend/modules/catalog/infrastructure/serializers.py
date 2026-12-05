@@ -19,7 +19,6 @@ def edition_data(edition: Edition, author_names: str, *, in_basket: bool, in_lib
         "page_count": edition.page_count,
         "annotation": edition.annotation,
         "cover_url": edition.cover_url,
-        "cover_credit": edition.cover_credit,
         "in_basket": in_basket,
         "in_library": in_library,
         "urls": {

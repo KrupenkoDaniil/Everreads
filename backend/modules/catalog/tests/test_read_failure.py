@@ -27,10 +27,12 @@ class CatalogReadFailureTests(TestCase):
             with self.subTest(url=url):
                 with patch.object(repository, method, side_effect=OperationalError("Read failed")):
                     unavailable = self.client.get(url)
+                    fragment = self.client.get(url, HTTP_ACCEPT="text/vnd.everreads.catalog-results+html")
 
                 self.assertContains(unavailable, "Не удалось загрузить каталог.", status_code=503)
                 self.assertContains(unavailable, f'href="{escape(url)}">Повторить запрос</a>', status_code=503)
                 self.assertNotContains(unavailable, 'class="catalog-empty"', status_code=503)
+                self.assertEqual(fragment.status_code, 503)
 
                 retried = self.client.get(url)
 

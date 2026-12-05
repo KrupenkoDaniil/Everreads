@@ -1,4 +1,7 @@
+from django.core.management import call_command
+from django.db import connection
 from django.test import TestCase
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils.html import escape
 
@@ -9,6 +12,62 @@ from ..models import Genre as GenreModel
 
 
 class CatalogViewTests(TestCase):
+    def test_pagination_slices_the_filtered_and_sorted_database_query(self):
+        editions = EditionModel.objects.bulk_create([
+            EditionModel(title=f"Каталог {index:02d}", isbn=f"97851710{index:05d}", publication_year=2025)
+            for index in range(25)
+        ])
+        EditionModel.objects.create(title="Каталог исключён", isbn="9785171000100", publication_year=2024)
+        url = reverse("catalog:index")
+        filters = {"q": "каталог", "from": 2025, "sort": "titleDesc"}
+
+        with CaptureQueriesContext(connection) as queries:
+            response = self.client.get(url, {**filters, "page": 2})
+
+        self.assertEqual(
+            [edition.edition_id for edition in response.context["editions"]],
+            [row.pk for row in reversed(editions[1:13])],
+        )
+        self.assertEqual(response.context["page"].total_editions, 25)
+        self.assertContains(response, "Страница 2 из 3")
+        next_url = reverse("catalog:index", query={**filters, "page": 3}).removeprefix(url)
+        self.assertContains(response, f'href="{escape(next_url)}"')
+        self.assertTrue(any("LIMIT 12 OFFSET 12" in query["sql"] for query in queries))
+
+    def test_live_search_returns_only_the_catalog_fragment(self):
+        edition = EditionModel.objects.create(title="Ведьмак", isbn="9785171000019")
+        url = reverse("catalog:index")
+
+        response = self.client.get(url, {"q": "ВЕДЬМАК"}, HTTP_ACCEPT="text/vnd.everreads.catalog-results+html")
+
+        self.assertTemplateUsed(response, "catalog/_results.html")
+        self.assertTemplateNotUsed(response, "base.html")
+        self.assertEqual(response.headers["Content-Type"], "text/vnd.everreads.catalog-results+html")
+        self.assertIn("Accept", response.headers["Vary"])
+        self.assertContains(response, reverse("catalog:detail", args=[edition.pk]))
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, "Найдено изданий: 1.")
+
+    def test_demo_catalog_uses_local_webp_covers_with_lazy_loading(self):
+        call_command("loaddata", "catalog_demo", verbosity=0)
+        source_urls = dict(EditionModel.objects.values_list("isbn", "cover_path"))
+        url = reverse("catalog:index")
+        for number, expected_count in ((1, 12), (2, 12), (3, 6)):
+            with self.subTest(page=number):
+                catalog = self.client.get(url, {"page": number})
+                self.assertContains(catalog, 'loading="lazy"', count=expected_count)
+                for edition in catalog.context["editions"]:
+                    self.assertContains(catalog, f'src="/static/catalog/covers/{edition.isbn}.webp"')
+                    self.assertNotContains(catalog, source_urls[edition.isbn])
+
+        book = EditionModel.objects.get(isbn="9785001393856")
+        book.cover_path = ""
+        book.save(update_fields=["cover_path"])
+        detail = self.client.get(reverse("catalog:detail", args=[book.pk]))
+        self.assertContains(detail, f'src="/static/catalog/covers/{book.isbn}.webp"')
+        self.assertContains(detail, 'loading="lazy"', count=1)
+        self.assertNotContains(detail, source_urls[book.isbn])
+
     def test_guest_can_open_catalog(self):
         title = "Ведьмак. Последнее желание"
         first = EditionModel.objects.create(title=title, isbn="9785171000019", publication_year=2022)
@@ -357,15 +416,15 @@ class CatalogViewTests(TestCase):
 
         catalog = self.client.get(reverse("catalog:index"))
         self.assertTemplateUsed(catalog, "catalog/_cover.html")
-        self.assertContains(catalog, cover_src)
+        self.assertNotContains(catalog, cover_src)
         self.assertContains(catalog, f">{first.name}, {second.name}</p>", count=1)
-        self.assertContains(catalog, "Без обложки", count=1)
+        self.assertContains(catalog, "Без обложки", count=2)
 
         detail = self.client.get(reverse("catalog:detail", kwargs={"edition_id": book.pk}))
-        self.assertContains(detail, cover_src)
+        self.assertNotContains(detail, cover_src)
         self.assertContains(detail, first.name)
         self.assertContains(detail, second.name)
-        self.assertNotContains(detail, "Без обложки")
+        self.assertContains(detail, "Без обложки")
 
         empty = self.client.get(reverse("catalog:detail", kwargs={"edition_id": incomplete.pk}))
         self.assertContains(empty, "Без обложки")

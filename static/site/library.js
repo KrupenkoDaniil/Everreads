@@ -1,3 +1,5 @@
+import { currentActionForm, sendEditionAction, showActionError } from "./action-request.js";
+
 (() => {
   if (typeof fetch !== "function") return;
 
@@ -5,23 +7,13 @@
   let signingIn = false;
 
   async function addToLibrary(form, button, data) {
-    let errorMessage = "Не удалось подтвердить добавление в библиотеку. Попробуйте ещё раз.";
     try {
       if (signingIn) return;
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
-      });
-      const result = await response.json();
-      if (response.status === 401 && result.login_url) {
+      const { loginUrl } = await sendEditionAction(form, data, value => value?.added === true);
+      if (loginUrl) {
         signingIn = true;
-        window.location.assign(result.login_url);
+        window.location.assign(loginUrl);
         return;
-      }
-      if (!response.ok || result.added !== true) {
-        errorMessage = result.error || errorMessage;
-        throw new Error(errorMessage);
       }
 
       const link = document.createElement("a");
@@ -29,15 +21,12 @@
       link.className = "library-state";
       link.textContent = "В библиотеке";
       link.setAttribute("aria-label", `В библиотеке: ${form.dataset.libraryTitle}`);
-      const hadFocus = document.activeElement === button;
-      form.replaceWith(link);
+      const current = currentActionForm(form);
+      const hadFocus = current.contains(document.activeElement);
+      current.replaceWith(link);
       if (hadFocus) link.focus();
-    } catch {
-      const error = document.createElement("p");
-      error.className = "library-add-error";
-      error.setAttribute("role", "alert");
-      error.textContent = errorMessage;
-      form.append(error);
+    } catch (cause) {
+      showActionError(form, "library-add-error", cause, "Не удалось подтвердить добавление в библиотеку. Попробуйте ещё раз.");
     } finally {
       form.removeAttribute("aria-busy");
       button.removeAttribute("aria-disabled");

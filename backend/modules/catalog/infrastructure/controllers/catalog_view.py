@@ -3,6 +3,8 @@ from collections.abc import Callable
 from django.db import DatabaseError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.utils.decorators import method_decorator
+from django.views.decorators.vary import vary_on_headers
 
 from modules.accounts.core.domain.account import AccountId
 
@@ -10,6 +12,9 @@ from ...core.domain.author import AuthorId
 from ...core.domain.edition import EditionId, Genre
 from ...core.services.catalog_service import CatalogService
 from ..forms import CatalogFilterForm
+
+
+_RESULTS_MEDIA_TYPE = "text/vnd.everreads.catalog-results+html"
 
 
 class CatalogView:
@@ -28,8 +33,15 @@ class CatalogView:
         self.library_contains = library_contains
         self.library_edition_ids = library_edition_ids
 
+    @method_decorator(vary_on_headers("Accept"))
     def index(self, request: HttpRequest) -> HttpResponse:
         query = request.GET.get("q", "").strip()
+        fragment = request.get_preferred_type(("text/html", _RESULTS_MEDIA_TYPE)) == _RESULTS_MEDIA_TYPE
+        try:
+            page_number = max(1, int(request.GET.get("page", "1")))
+        except ValueError:
+            page_number = 1
+
         try:
             authors = self.service.list_authors()
             catalog_filter = CatalogFilterForm(
@@ -40,11 +52,12 @@ class CatalogView:
                 languages=self.service.list_languages(),
             )
             active_filters = {}
-            editions = []
+            page = None
             if catalog_filter.is_valid():
                 active_filters = catalog_filter.cleaned_data
-                editions = self.service.list_editions(
+                page = self.service.list_editions(
                     query,
+                    page=page_number,
                     year_from=active_filters["from"],
                     year_to=active_filters["to"],
                     author_ids=tuple(AuthorId(value) for value in active_filters["author"]),
@@ -55,11 +68,15 @@ class CatalogView:
                     order=active_filters["sort"],
                 )
         except DatabaseError:
+            if fragment:
+                return HttpResponse(status=503)
             return self._render_unavailable(request, "Не удалось загрузить каталог.")
 
+        editions = page.editions if page else []
         author_names_by_id = {author.author_id: author.name for author in authors}
         context = {
             "editions": editions,
+            "page": page,
             "editions_with_authors": [
                 (edition, self._format_author_names(edition.author_ids, author_names_by_id))
                 for edition in editions
@@ -81,6 +98,8 @@ class CatalogView:
                 context["library_edition_ids"] = set(self.library_edition_ids(account_id))
             except DatabaseError:
                 context["library_unavailable"] = True
+        if fragment:
+            return render(request, "catalog/_results.html", context, content_type=_RESULTS_MEDIA_TYPE)
         return render(request, "catalog/index.html", context)
 
     def detail(self, request: HttpRequest, edition_id: int) -> HttpResponse:

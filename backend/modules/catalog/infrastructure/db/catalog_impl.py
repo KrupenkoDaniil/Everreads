@@ -1,29 +1,38 @@
-from urllib.parse import urlsplit
+from django.contrib.staticfiles import finders
+from django.core.paginator import Paginator
+from django.db.models import Exists, F, Func, OuterRef, TextField, Value
+from django.db.models.functions import Replace, StrIndex, Upper
+from django.db.models.lookups import GreaterThan
+from django.templatetags.static import static
 
-from django.core.exceptions import ValidationError
-from django.core.validators import URLValidator
-from django.db.models import TextField, Value
-from django.db.models.functions import Replace, Upper
-
+from ...core.catalog_sort import CatalogSort, title_sort_key
 from ...core.domain.author import Author, AuthorId
 from ...core.domain.edition import Edition, EditionId, Genre
 from ...core.domain.isbn import isbn10_equivalent
+from ...core.ports.catalog_repo import EditionPage
 from ...models import Author as AuthorModel
 from ...models import Edition as EditionModel
 from ...models import Genre as GenreModel
 
 
-_validate_cover_url = URLValidator(schemes=("http", "https"))
-_cover_credits = {
-    "standardebooks.org": "Иллюстрация к произведению от Standard Ebooks",
-    "upload.wikimedia.org": "Иллюстрация к произведению из Wikimedia Commons",
-}
+def register_catalog_functions(sender, connection, **kwargs) -> None:
+    if connection.vendor == "sqlite":
+        connection.connection.create_function("catalog_casefold", 1, str.casefold, deterministic=True)
+        connection.connection.create_function("catalog_title_key", 1, title_sort_key, deterministic=True)
+
+
+def _contains_term(field: str, term: str) -> GreaterThan:
+    folded = Func(field, function="catalog_casefold", output_field=TextField())
+    return GreaterThan(StrIndex(folded, Value(term)), Value(0))
 
 
 class DjangoEditionRepository:
     def list_editions(
         self,
         *,
+        page: int,
+        page_size: int,
+        order: CatalogSort,
         terms: tuple[str, ...] = (),
         year_from: int | None = None,
         year_to: int | None = None,
@@ -32,16 +41,15 @@ class DjangoEditionRepository:
         publishers: tuple[str, ...] = (),
         genres: tuple[Genre, ...] = (),
         languages: tuple[str, ...] = (),
-    ) -> list[Edition]:
-        
-        rows = EditionModel.objects.order_by("pk").prefetch_related("authors", "genres")
+    ) -> EditionPage:
+        rows = EditionModel.objects.prefetch_related("authors", "genres")
 
         if year_from is not None:
             rows = rows.filter(publication_year__gte=year_from)
         if year_to is not None:
             rows = rows.filter(publication_year__lte=year_to)
         if author_ids:
-            rows = rows.filter(authors__in=author_ids).distinct() # Filter by author IDs and remove repetitions
+            rows = rows.filter(authors__in=author_ids).distinct()
         if isbn:
             rows = rows.filter(isbn__contains=isbn)
         if publishers:
@@ -51,11 +59,32 @@ class DjangoEditionRepository:
         if languages:
             rows = rows.filter(language__in=languages)
 
-        return [
-            self._to_domain(row) # map for service to work with domain objects
-            for row in rows
-            if not terms or self._matches_terms(row, terms)
-        ]
+        for term in terms:
+            matching_authors = EditionModel.authors.through.objects.filter(
+                _contains_term("author__name", term), edition_id=OuterRef("pk"),
+            )
+            rows = rows.filter(_contains_term("title", term) | _contains_term("isbn", term) | Exists(matching_authors))
+
+        title_key = Func("title", function="catalog_title_key", output_field=TextField())
+        if order == CatalogSort.YEAR_ASC:
+            rows = rows.order_by(F("publication_year").asc(nulls_last=True), title_key, "pk")
+        elif order == CatalogSort.YEAR_DESC:
+            rows = rows.order_by(F("publication_year").desc(nulls_last=True), title_key, "pk")
+        elif order == CatalogSort.TITLE_DESC:
+            rows = rows.order_by(title_key.desc(), "pk")
+        else:
+            rows = rows.order_by(title_key, "pk")
+
+        paginator = Paginator(rows, page_size)
+        selected = paginator.get_page(page)
+        return EditionPage(
+            editions=[self._to_domain(row) for row in selected.object_list],
+            number=selected.number,
+            total_pages=paginator.num_pages,
+            total_editions=paginator.count,
+            previous=selected.previous_page_number() if selected.has_previous() else None,
+            next=selected.next_page_number() if selected.has_next() else None,
+        )
 
     def get_edition(self, edition_id: EditionId) -> Edition | None:
         row = EditionModel.objects.prefetch_related("authors", "genres").filter(pk=edition_id).first()
@@ -90,25 +119,14 @@ class DjangoEditionRepository:
         rows = EditionModel.objects.exclude(language="").order_by("language")
         return list(rows.values_list("language", flat=True).distinct())
 
-    # Find matches with words from input query     
-    @staticmethod
-    def _matches_terms(row: EditionModel, terms: tuple[str, ...]) -> bool:
-        fields = (
-            row.title.casefold(),
-            row.isbn.casefold(),
-            *(author.name.casefold() for author in row.authors.all()),
-        )
-        # If term is found in any field, return True for that term. If all terms are found, return True.
-        return all(any(term in field for field in fields) for term in terms) 
-
-    # Map database row to domain object
     @staticmethod
     def _to_domain(row: EditionModel) -> Edition:
-        cover_url = row.cover_path.strip()
-        try:
-            _validate_cover_url(cover_url)
-        except ValidationError:
-            cover_url = None
+        cover_url = None
+        cover_isbn = row.isbn.replace("-", "")
+        if cover_isbn.isascii() and cover_isbn.isdecimal():
+            asset_path = f"catalog/covers/{cover_isbn}.webp"
+            if finders.find(asset_path):
+                cover_url = static(asset_path)
 
         return Edition(
             edition_id=EditionId(row.pk),
@@ -122,7 +140,6 @@ class DjangoEditionRepository:
             page_count=row.page_count,
             annotation=row.annotation or None,
             cover_url=cover_url,
-            cover_credit=_cover_credits.get(urlsplit(cover_url).hostname) if cover_url else None,
         )
 
 

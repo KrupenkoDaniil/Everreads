@@ -140,7 +140,7 @@ class CatalogDemoTests(TestCase):
         self.assertEqual(edition.publisher, "Азбука")
         self.assertEqual(edition.authors.get().name, "Михаил Булгаков")
         detail = self.client.get(reverse("catalog:detail", args=[edition.pk]))
-        self.assertContains(detail, f'src="{edition.cover_path}"')
+        self.assertContains(detail, f'src="/static/catalog/covers/{edition.isbn}.webp"')
 
     def test_loading_twice_reuses_existing_named_rows_and_isbns(self):
         author = Author.objects.create(name="Михаил Булгаков")
