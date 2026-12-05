@@ -20,6 +20,14 @@ async function promisePool(functions, n) {
     return results;
 }
 
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+ 
+const functions = [
+  () => sleep(300).then(() => 1),
+  () => sleep(200).then(() => 2),
+  () => sleep(100).then(() => 3),
+];
+
 function allSettled(promises) {
     const outcomes = Array.from(promises, (promise) =>
         Promise.resolve(promise).then(
@@ -31,8 +39,8 @@ function allSettled(promises) {
     return Promise.all(outcomes);
 }
 
-async function main(params) {
-    const results = await allSettled([ promisePool(functions, 2) ]);
+function main(params) {
+    const results = allSettled([promisePool(functions, 2)]);
     console.log(results);
 }
 
