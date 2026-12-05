@@ -39,8 +39,8 @@ function allSettled(promises) {
     return Promise.all(outcomes);
 }
 
-function main(params) {
-    const results = allSettled([promisePool(functions, 2)]);
+async function main(params) {
+    const results = await allSettled([promisePool(functions, 2)]);
     console.log(results);
 }
 
