@@ -26,12 +26,13 @@
         body: data,
       });
       const result = await response.json();
+      errorMessage = result.error || errorMessage;
       if (response.status === 401 && result.login_url) {
         signingIn = true;
         window.location.assign(result.login_url);
         return;
       }
-      if (!response.ok || !Number.isInteger(result.basket_count)) {
+      if (!response.ok || !Number.isInteger(result.basket_count)) { //? Если http 500, пользователь увидет соответ. сообщение из result
         errorMessage = result.error || errorMessage;
         throw new Error(errorMessage);
       }
